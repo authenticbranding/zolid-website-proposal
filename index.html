@@ -108,15 +108,7 @@ h2.wide{max-width:30ch}
 .tbl th{text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 20px;border-bottom:2px solid var(--char)}
 .tbl td{padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
 .tbl td:first-child{font-weight:600}
-.tbl.imp td:nth-child(2){color:var(--amber-d);font-weight:700}
 .tbl a{color:var(--muted);font-size:13px;white-space:nowrap}
-
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(244,242,238,.14);margin-top:40px}
-.num{background:var(--char);padding:30px 28px}
-.num b{font-family:var(--head);font-weight:800;font-size:76px;line-height:1;display:block;letter-spacing:-.04em}
-.num b small{font-size:.42em;letter-spacing:0}
-.num b.r{color:#ff8a72}
-.num span{display:block;margin-top:12px;font-size:18px;line-height:1.4;color:rgba(244,242,238,.8)}
 
 .longwrap{display:flex;gap:46px;align-items:center}
 .autoscroll img{animation:scrollme 18s ease-in-out infinite alternate}
@@ -132,50 +124,10 @@ h2.wide{max-width:30ch}
 .tog.on{background:var(--char);color:var(--paper)}
 .togbar{display:flex;gap:8px;margin:28px 0 12px;flex-wrap:wrap}
 
-.stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:40px}
-.stk{background:var(--white);padding:22px 26px;border-radius:6px;box-shadow:0 14px 30px -16px rgba(0,0,0,.3);font-size:19px;font-weight:500;line-height:1.38}
-.stk:nth-child(odd){transform:rotate(-1deg)}.stk:nth-child(even){transform:rotate(.8deg)}
-.stk q{quotes:"\201C" "\201D"}
-.stk small{display:block;font-family:var(--hand);font-size:26px;color:var(--red);margin-top:10px;line-height:1.05;font-weight:700}
-.stk.ok small{color:var(--amber-d)}
-
-.flow{display:flex;align-items:stretch;margin-top:40px}
-.fnode{flex:1;background:rgba(244,242,238,.06);border:1px solid rgba(244,242,238,.2);padding:24px;border-radius:6px;font-size:18px;line-height:1.4}
-.fnode b{display:block;font-family:var(--head);font-weight:800;font-size:56px;margin-bottom:10px;color:var(--amber);letter-spacing:-.03em;line-height:1}
-.fnode a{display:block;margin-top:10px;font-size:13px;color:rgba(244,242,238,.55)}
-.farrow{width:44px;flex:none;display:grid;place-items:center;font-size:24px;color:var(--amber)}
 .closing{margin-top:28px;font-size:20px;line-height:1.5;max-width:70ch}
 .dark .closing{color:rgba(244,242,238,.88)}
 
-.ba{position:relative;overflow:hidden;user-select:none;--x:50%;border-radius:8px;box-shadow:0 40px 80px -40px rgba(20,22,21,.6);background:#fff}
-.ba>img{width:100%;display:block}
-.ba .after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#212322}
-.ba .knob{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:var(--amber);transform:translateX(-50%);z-index:6;pointer-events:none}
-.ba .knob::after{content:"\27F7";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--amber);color:var(--char);display:grid;place-items:center;font-size:20px;font-weight:700}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:7}
-.ba .lab{position:absolute;bottom:14px;z-index:5;font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px}
-.ba .lab.l{left:14px;background:var(--amber);color:var(--char)}
-.ba .lab.r{right:14px;background:var(--red);color:#fff}
-
-.gantt{margin-top:36px;display:grid;grid-template-columns:380px repeat(4,1fr);font-size:17px}
-.gantt .h{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);padding:10px 8px;border-bottom:2px solid var(--char)}
-.gantt .n{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.3}
-.gantt .c{border-bottom:1px solid var(--line);position:relative}
-.gantt .b{position:absolute;top:12px;bottom:12px;border-radius:4px;background:var(--char);z-index:1}
-.gantt .b.you{background:var(--amber)}
-.gantt .b.ms{background:var(--red);width:16px!important;border-radius:50%;top:50%;bottom:auto;height:16px;transform:translate(-50%,-50%)}
-.legend{display:flex;gap:24px;margin-top:18px;font-size:15px;color:var(--muted)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-
 .subhead{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:12px}
-
-.ck{display:grid;grid-template-columns:1fr 1fr;gap:4px 56px;margin-top:40px}
-.ck div{display:flex;gap:16px;font-size:21px;line-height:1.35;padding:18px 0;border-bottom:1px solid rgba(244,242,238,.16);align-items:flex-start}
-.ck div::before{content:"";width:24px;height:24px;border:2px solid var(--amber);border-radius:4px;flex:none;margin-top:2px}
-.ck b{color:var(--amber);font-weight:600}
-
-.cover-bg{position:absolute;inset:0;background-position:60% 40%;background-size:cover;opacity:.5}
-.cover-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--char) 18%,rgba(33,35,34,.25) 85%)}
 
 .bars{display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .barrow{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:16px;font-size:17px}
@@ -200,63 +152,8 @@ h2.wide{max-width:30ch}
 
 .comp{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
 .cc{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 24px 50px -32px rgba(0,0,0,.5);display:flex;flex-direction:column}
-.cc .shot{aspect-ratio:16/10;background-size:cover;background-position:top center}
 .cc .bd{padding:20px 22px 24px;font-size:16px;line-height:1.45;display:flex;flex-direction:column;gap:6px;flex:1}
 .cc h4{font-family:var(--head);font-weight:800;font-size:23px;letter-spacing:-.02em}
-.cc .pg{font-size:13.5px;color:var(--muted);margin-bottom:6px}
-.cc .take b{color:var(--amber-d)}
-
-.house{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
-.house .roof{grid-column:1/-1;background:var(--char);color:var(--paper);padding:30px 34px;border-radius:6px}
-.house .roof div{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1.1}
-.pillar{background:var(--white);border-top:4px solid var(--amber);padding:22px 24px;border-radius:0 0 6px 6px;font-size:16.5px;line-height:1.45}
-.pillar b{display:block;font-size:14px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.pillar strong{font-family:var(--head);font-size:21px;display:block;letter-spacing:-.01em;line-height:1.25}
-.split70{display:flex;height:50px;border-radius:4px;overflow:hidden;margin-top:28px;font-size:15px;font-weight:600}
-.split70 div{display:flex;align-items:center;padding:0 18px}
-
-/* MVP map */
-.mvp{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:40px;align-items:stretch}
-.mvp .now{background:var(--char);color:var(--paper);border-radius:8px;padding:34px 36px}
-.mvp .later{border:2px dashed #b9b4aa;border-radius:8px;padding:34px 36px}
-.mvp h3{font-family:var(--head);font-weight:800;font-size:30px;letter-spacing:-.02em;margin-bottom:22px}
-.mvp .now h3{color:var(--amber)}
-.mvp .later h3{color:var(--muted)}
-.pg5{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pg5 div{background:rgba(244,242,238,.08);border-radius:6px;padding:18px 18px 20px;font-size:15.5px;line-height:1.4;color:rgba(244,242,238,.78)}
-.pg5 div b{display:block;font-family:var(--head);font-size:20px;color:var(--paper);margin-bottom:6px;letter-spacing:-.01em}
-.pg5 .wide{grid-column:1/-1;background:var(--amber);color:var(--char)}
-.pg5 .wide b{color:var(--char)}
-.lt{list-style:none;display:flex;flex-direction:column;gap:14px;font-size:19px;line-height:1.35}
-.lt li{display:flex;gap:14px;align-items:baseline}
-.lt li::before{content:"+";font-family:var(--head);font-weight:800;color:var(--amber-d);font-size:22px}
-.refs{display:flex;gap:28px;margin-top:26px;font-size:16px;color:var(--muted);align-items:center}
-.refs b{color:var(--char)}
-
-/* directions */
-.dtabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}
-.dpane{display:none}
-.dpane.on{display:grid;grid-template-columns:900px 1fr;gap:56px;align-items:center}
-.mini{aspect-ratio:16/10;position:relative;overflow:hidden}
-.pc2{font-size:18px;line-height:1.45}
-.pc2 h4{font-family:var(--head);font-weight:800;font-size:34px;line-height:1.08;margin-bottom:16px;letter-spacing:-.03em}
-.pc2 p{margin-bottom:10px}
-.pc2 p b{color:var(--amber-d)}
-.verdict{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;padding:8px 14px;border-radius:20px;background:var(--amber);color:var(--char)}
-.verdict.alt{background:var(--white);color:var(--char)}
-
-/* journey */
-.taps{margin-top:40px;display:flex;flex-direction:column;gap:36px}
-.path .lbl{font-size:17px;font-weight:600;margin-bottom:14px;display:flex;gap:14px;align-items:baseline}
-.path .lbl b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.03em}
-.steps{display:flex;gap:8px}
-.step{flex:1;min-width:0;background:rgba(244,242,238,.07);border:1px solid rgba(244,242,238,.18);padding:14px 13px 16px;font-size:15.5px;line-height:1.32;border-radius:4px}
-.step i{font-style:normal;display:block;font-family:var(--head);font-weight:800;font-size:22px;margin-bottom:4px}
-.path.bad .step{border-color:rgba(210,68,44,.5)}
-.path.bad .step i{color:#ff8a72}
-.step.pain{background:rgba(210,68,44,.2)}
-.path.good .step{background:rgba(245,175,43,.12);border-color:rgba(245,175,43,.55)}
-.path.good .step i{color:var(--amber)}
 
 /* ===== Website concept mocks ===== */
 .mock{display:flex;flex-direction:column;gap:12px}
@@ -270,147 +167,168 @@ h2.wide{max-width:30ch}
 .vp .sizer{position:relative;overflow:hidden}
 .zw,.zm{position:absolute;left:0;top:0;transform-origin:top left}
 
-.zw{width:1280px;font-family:'Montserrat',sans-serif;color:var(--char);background:#fff}
-.zw .nav{display:flex;align-items:center;gap:40px;padding:28px 64px;font-size:15px;font-weight:600;position:absolute;left:0;right:0;top:0;z-index:3;color:#fff}
-.zw .nav img{height:30px;width:auto}
-.zw .nav .sp{margin-left:auto}
-.zw .nav.solid{position:relative;background:var(--char)}
-.zw .btn{display:inline-flex;align-items:center;gap:12px;background:var(--amber);color:var(--char);font-weight:700;padding:19px 30px;font-size:17px}
-.zw .btn.sm{padding:13px 20px;font-size:14px}
-.zw .btn.ink{background:var(--char);color:#fff}
-.zw .lnk{font-weight:700;font-size:17px;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:7px}
-.zw .hero{position:relative;height:780px;background:#111 center/cover;color:#fff;display:flex;align-items:flex-end;padding:0 64px 88px}
-.zw .hero::before{content:"";position:absolute;inset:0;background:rgba(17,19,18,.58)}
-.zw .hero .in{position:relative;max-width:1000px}
-.zw .h1{font-size:70px;font-weight:800;line-height:.98;letter-spacing:-.045em}
-.zw .hero p{font-family:Inter,sans-serif;font-size:22px;line-height:1.5;margin:30px 0 40px;max-width:640px;color:rgba(255,255,255,.9)}
-.zw .acts{display:flex;align-items:center;gap:36px}
-.zw .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;background:var(--char);color:#fff;padding:52px 64px}
-.zw .proof b{font-size:60px;font-weight:800;letter-spacing:-.045em;color:var(--amber);display:block;line-height:1}
-.zw .proof span{display:block;font-family:Inter,sans-serif;font-size:17px;color:rgba(255,255,255,.78);margin-top:10px}
-.zw .sec{padding:128px 64px}
-.zw .sec.gray{background:var(--paper)}
-.zw .sec.dk{background:var(--char);color:#fff}
-.zw .h2{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.02;max-width:780px}
-.zw .sub{font-family:Inter,sans-serif;font-size:19px;line-height:1.55;color:#4a4d4a;max-width:560px;margin-top:20px}
-.zw .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
-.zw .cases{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:340px 340px;gap:16px}
-.zw .case{position:relative;overflow:hidden;background:#222 center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:36px}
-.zw .case:first-child{grid-row:span 2}
-.zw .case::before{content:"";position:absolute;inset:0;background:rgba(17,19,18,.5)}
-.zw .case>*{position:relative}
-.zw .case .tag{font-size:16px;font-weight:700;color:var(--amber)}
-.zw .case b{font-size:88px;font-weight:800;letter-spacing:-.05em;line-height:.95;margin-top:10px}
-.zw .case:not(:first-child) b{font-size:64px}
-.zw .case span{font-family:Inter,sans-serif;font-size:17px;color:rgba(255,255,255,.9);margin-top:10px;max-width:420px;line-height:1.45}
-.zw .case em{font-style:normal;font-weight:700;font-size:16px;margin-top:20px;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px}
-.zw .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
-.zw .card{background:#fff;padding:52px 48px}
-.zw .card.k{background:var(--char);color:#fff}
-.zw .card .for{font-size:16px;font-weight:700;color:var(--amber-d)}
-.zw .card.k .for{color:var(--amber)}
-.zw .card h5{font-size:40px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:12px 0 18px}
-.zw .card p{font-family:Inter,sans-serif;font-size:18px;line-height:1.55;opacity:.88;max-width:440px}
-.zw .how{display:grid;grid-template-columns:500px 1fr;gap:80px;align-items:center}
-.zw .how .ph{height:600px;background:#333 center/cover}
-.zw .how ol{list-style:none;margin-top:40px;display:flex;flex-direction:column;gap:26px}
-.zw .how li{font-family:Inter,sans-serif;font-size:17px;line-height:1.5;color:#4a4d4a}
-.zw .how li b{display:block;font-family:Montserrat,sans-serif;font-size:28px;letter-spacing:-.03em;color:var(--char);margin-bottom:2px}
-.zw .founder{display:grid;grid-template-columns:420px 1fr;gap:80px;align-items:center}
-.zw .founder .ph{aspect-ratio:4/5;background:#333 center/cover}
-.zw .founder blockquote{font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
-.zw .founder cite{display:block;font-style:normal;font-family:Inter,sans-serif;font-size:17px;margin-top:28px;color:rgba(255,255,255,.75)}
-.zw .founder cite b{color:#fff}
-.zw .also{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-.zw .also>div>div{aspect-ratio:4/5;background:#ccc center/cover}
-.zw .also p{font-size:15px;font-weight:600;margin-top:12px}
-.zw .cta{background:var(--amber);padding:120px 64px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:end}
-.zw .cta .h2{font-size:64px;max-width:820px}
-.zw .cta p{font-family:Inter,sans-serif;font-size:19px;margin-top:20px}
-.zw .foot{background:#151716;color:rgba(255,255,255,.65);padding:64px 64px 40px;font-size:14px}
-.zw .foot img{height:72px;width:auto;margin-bottom:40px}
-.zw .foot div{display:flex;justify-content:space-between}
-/* case study page */
-.zw .art{padding:96px 64px 64px;display:grid;grid-template-columns:1fr 300px;gap:80px;align-items:end}
-.zw .art .h1{color:var(--char);font-size:72px}
-.zw .meta{font-family:Inter,sans-serif;font-size:16px;line-height:1.9;color:#4a4d4a}
-.zw .meta b{color:var(--char);font-weight:600}
-.zw .bigph{height:600px;background:#222 center/cover;margin:0 64px}
-.zw .res3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0 64px;background:var(--char);color:#fff;padding:48px}
-.zw .res3 b{font-size:64px;font-weight:800;letter-spacing:-.045em;color:var(--amber);display:block;line-height:1}
-.zw .res3 span{display:block;font-family:Inter,sans-serif;font-size:17px;margin-top:10px;color:rgba(255,255,255,.8)}
-.zw .story{padding:120px 64px;display:grid;grid-template-columns:320px 640px;gap:24px 96px}
-.zw .story h6{font-size:28px;font-weight:800;letter-spacing:-.03em;padding-top:4px}
-.zw .story p{font-family:Inter,sans-serif;font-size:22px;line-height:1.6;margin-bottom:56px}
-.zw .draft{background:#FFF4DB;padding:0 4px}
-.zw .next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
-.zw .next a{display:grid;grid-template-columns:240px 1fr;background:#fff;text-decoration:none}
-.zw .next .im{background:#333 center/cover;min-height:220px}
-.zw .next .tx{padding:32px}
-.zw .next .tx span{font-size:15px;font-weight:700;color:var(--amber-d)}
-.zw .next .tx b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+/* ===== Revised slides, Dec 2026. mt = Montserrat only (official brand font) ===== */
+.mt{--sans:var(--head);--mono:var(--head);font-family:var(--head)}
+.mt .kicker{letter-spacing:.05em;font-weight:700}
+.frame.tight{padding-top:44px;padding-bottom:44px}
+.cover-side{position:absolute;right:0;top:0;bottom:0;width:34%;background:var(--amber);display:grid;place-items:center}
+.cover-side img{width:44%}
+.rule{width:120px;height:5px;background:var(--amber);margin-bottom:32px}
+.tbl.cmp2{font-size:19px}
+.tbl.cmp2 td{padding:19px 22px}
+.tbl.cmp2 td:first-child{font-weight:500;color:var(--muted)}
+.tbl.cmp2 td:last-child{font-weight:600;border-left:4px solid var(--amber)}
+.tbl.cmp2 small{font-weight:400;font-size:15px;color:var(--muted)}
+.tbl.onk{background:transparent;font-size:19px}
+.tbl.onk th{color:rgba(244,242,238,.65);border-bottom-color:var(--amber)}
+.tbl.onk td{padding:14px 20px;border-bottom-color:rgba(244,242,238,.16)}
+.tbl.onk td:first-child{color:var(--amber);font-weight:700}
+.why{display:grid;grid-template-columns:1.25fr 1fr;gap:16px 20px;margin-top:40px}
+.why .wh{font-size:15px;font-weight:700;color:rgba(244,242,238,.65)}
+.why .wf{background:rgba(244,242,238,.06);border:1px solid rgba(244,242,238,.2);border-radius:6px;padding:26px 30px;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;font-size:20px;line-height:1.4}
+.why .wf b{font-weight:800;font-size:62px;letter-spacing:-.04em;color:var(--amber);line-height:1}
+.why .wr{background:var(--amber);color:var(--char);border-radius:6px;padding:26px 30px;display:flex;align-items:center;font-size:23px;font-weight:700;line-height:1.3}
+.tbl.prio{margin-top:18px;font-size:16.5px}
+.tbl.prio td,.tbl.prio th{padding:11px 18px}
+.tbl.prio td:first-child{font-weight:800;font-size:19px;white-space:nowrap}
+.tbl.prio td:nth-child(2){font-weight:600}
+.tbl.prio i{font-style:normal;background:var(--amber);border-radius:4px;padding:3px 8px;font-size:14px;margin-right:12px}
+.obj{margin-top:18px;background:var(--char);color:var(--paper);border-radius:6px;padding:16px 24px;font-size:22px;font-weight:600}
+.obj b{color:var(--amber)}
+.guide5{display:grid;grid-template-columns:1.5fr .9fr .9fr 1.35fr 1.1fr;gap:12px}
+.guide5 div{background:var(--white);border-top:4px solid var(--char);padding:12px 16px 14px;font-size:14px;line-height:1.4}
+.guide5 .y{background:var(--amber)}
+.guide5 b{display:block;font-size:16px;font-weight:800;margin-bottom:3px}
+.concl{margin-top:26px;background:var(--char);color:var(--paper);border-radius:6px;padding:16px 24px;font-size:19px;line-height:1.35}
+.futr{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:16px;font-size:15.5px;line-height:1.45;color:#3b3e3b}
+.futr span{display:block;font-weight:700;color:var(--char)}
+.pin.good{background:var(--amber);color:var(--char);animation:none;box-shadow:0 0 0 5px rgba(245,175,43,.35),0 2px 8px rgba(0,0,0,.35)}
+.cmpg.split.rev{grid-template-columns:900px 1fr;gap:52px}
+.cmpg h2{font-size:38px}
+.cmpg .bar{height:24px}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cmpg .sub2 .pin{width:28px;height:28px;font-size:14px}
+.cmpg .notes{gap:13px;margin-top:20px}
+.cmpg .notes li{font-size:16px;line-height:1.35}
+.cmpg .notes b{font-weight:600}
+.cmpg .notes em{display:block;font-style:normal;color:var(--muted);margin-top:2px}
+.cmpg .src{margin-top:16px;font-size:12.5px}
+.roof{background:var(--char);color:var(--paper);padding:30px 34px;border-radius:6px;margin-top:32px}
+.roof div{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.cc{border-top:5px solid var(--amber)}
+.cc .bd{font-size:18px;gap:10px;padding:26px 24px 30px}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.stc{background:var(--white);border-radius:8px;border-top:6px solid var(--char);padding:20px 24px 24px;font-size:16px;line-height:1.4;box-shadow:0 24px 50px -34px rgba(0,0,0,.5)}
+.stc i{font-style:normal;font-weight:800;color:var(--amber-d);font-size:17px}
+.stc h4{font-weight:800;font-size:30px;letter-spacing:-.03em;margin:2px 0 12px}
+.stc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.stc li{padding-left:16px;position:relative}
+.stc li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;background:var(--amber)}
+.stc p+p{margin-top:14px}.stc p+ul{margin-top:10px}
+.stc p b{display:block;margin-bottom:3px}
+.ctab{margin-top:18px;background:var(--amber);border-radius:8px;padding:20px 28px;font-size:18px;font-weight:500;line-height:1.4}
+.ctab b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.langs{display:flex;gap:18px;align-items:center;margin-top:16px;font-size:17px}
+.pill{background:var(--char);color:var(--paper);border-radius:20px;padding:8px 18px;font-size:15px}
+.pill b{color:var(--amber)}
+.farrow{width:44px;flex:none;display:grid;place-items:center;font-size:24px;color:var(--amber)}
+.jr{display:flex;align-items:stretch;margin-top:48px}
+.jc{flex:1;background:rgba(244,242,238,.06);border:1px solid rgba(244,242,238,.2);border-radius:8px;padding:18px 18px 26px}
+.jv{height:190px;background:rgba(0,0,0,.28);border-radius:5px;display:grid;place-items:center;margin-bottom:22px}
+.jbtn{background:var(--amber);color:var(--char);font-weight:800;font-size:21px;padding:17px 26px;border-radius:4px}
+.jc i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--char);font-weight:800;display:grid;place-items:center;font-size:16px}
+.jc b{display:block;font-size:23px;line-height:1.2;margin-top:14px;letter-spacing:-.02em}
+.scope{display:flex;flex-direction:column;gap:12px;margin-top:34px}
+.scope div{display:grid;grid-template-columns:56px 460px 1fr;gap:24px;align-items:center;background:var(--white);border-left:6px solid var(--amber);border-radius:0 6px 6px 0;padding:19px 28px}
+.scope svg{width:44px;height:44px;fill:none;stroke:var(--char);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.scope b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.scope span{font-size:18px;line-height:1.4}
+.nx4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.nx4 div{background:var(--paper);border-radius:8px;padding:28px 26px 34px;font-size:18px;line-height:1.45}
+.nx4 i{font-style:normal;font-weight:800;font-size:40px;letter-spacing:-.04em;color:var(--amber-d)}
+.nx4 b{display:block;font-size:23px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px;font-weight:800}
+.nxend{display:flex;justify-content:space-between;align-items:center;margin-top:44px;font-size:26px;letter-spacing:-.01em}
+.nxend img{height:46px;width:auto}
 
-/* mobile mock */
+/* ===== Homepage concept ===== */
+.zw{width:1280px;font-family:Montserrat,sans-serif;color:var(--char);background:#fff}
+.zw .nav{display:flex;align-items:center;gap:34px;padding:22px 56px;font-size:16px;font-weight:600;background:var(--char);color:#fff}
+.zw .nav img{height:78px;width:auto;margin:-24px auto -24px -28px}
+.zw .btn,.zm .btn{display:inline-block;background:var(--amber);color:var(--char);font-weight:700;padding:17px 28px;font-size:17px}
+.zw .btn.sm{padding:12px 20px;font-size:15px}
+.zw .hero{background:var(--char);color:#fff;display:grid;grid-template-columns:1fr 500px;gap:56px;align-items:center;padding:40px 56px 44px}
+.zw .h1{font-size:50px;font-weight:800;line-height:1.06;letter-spacing:-.035em}
+.zw .hero p{font-size:19px;line-height:1.5;margin:22px 0 28px;color:rgba(255,255,255,.82)}
+.zw .hero .ph{height:400px;background:#333 30% 0/auto 116%}
+.zw .figs{background:var(--char);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);padding:0 56px 44px}
+.zw .figs div{border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.zw .figs b{display:block;font-size:46px;font-weight:800;color:var(--amber);letter-spacing:-.04em;line-height:1.1}
+.zw .figs span{font-size:17px}
+.zw .sec{padding:64px 56px}
+.zw .gray{background:var(--paper)}
+.zw .dk{background:var(--char);color:#fff}
+.zw .h2{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:28px}
+.zw .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.zw .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.zw .adv{background:#fff;border:1px solid var(--line);padding:24px}
+.zw .adv::before{content:"";display:block;width:36px;height:6px;background:var(--amber);margin-bottom:18px}
+.zw .adv b,.zw .stepx b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.02em;margin-bottom:10px}
+.zw .adv span,.zw .stepx span{font-size:16px;line-height:1.5}
+.zw .pj{background:var(--char);color:#fff}
+.zw .pj .ph{height:210px;background:#3b3f3c center/cover}
+.phx{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#3b3f3c 0 14px,#424643 14px 28px)!important;color:rgba(255,255,255,.85);font-size:15px;padding:12px}
+.zw .pj .tx{padding:22px 24px 26px;display:flex;flex-direction:column;min-height:250px}
+.zw .pj .tx b{font-size:22px;letter-spacing:-.02em}
+.zw .pj .tx strong{font-size:42px;font-weight:800;color:var(--amber);letter-spacing:-.04em;line-height:1.15;margin-top:4px}
+.zw .pj .tx span{font-size:16px;line-height:1.45}
+.zw .pj .tx small{font-size:15px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:8px}
+.zw .pj .tx em,.zw .more{font-style:normal;font-weight:700;font-size:16px;color:var(--amber);margin-top:auto;padding-top:18px}
+.zw .stepx i{font-style:normal;display:block;font-size:32px;font-weight:800;color:var(--amber-d);margin-bottom:8px}
+.zw .op .ph{height:210px;background:#ccc center/cover}
+.zw .op b{display:block;margin-top:14px;font-size:18px}
+.zw .more.k{color:var(--char);display:block;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px;padding-top:26px}
+.zw .abt{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center}
+.zw .abt .ph{height:290px;background:#333 center 20%/cover}
+.zw .abt .h2{margin-bottom:10px}
+.zw .abt h5{font-size:24px;color:var(--amber);margin-bottom:14px}
+.zw .abt p{font-size:18px;line-height:1.55;max-width:720px;color:rgba(255,255,255,.85)}
+.zw .abt .more{display:block}
+.zw .intl{display:grid;grid-template-columns:1fr 600px;gap:40px;align-items:center}
+.zw .intl .h2{margin-bottom:8px}
+.zw .intl b{font-size:40px;font-weight:800;color:var(--amber-d);letter-spacing:-.03em}
+.mapx{display:grid;place-items:center;background:#dedfd9;color:var(--muted);font-size:17px;min-height:150px;text-align:center;padding:12px}
+.zw .fin{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.zw .fin .h2{margin-bottom:8px}
+.zw .fin p{font-size:18px}
 .zm{width:375px;font-family:Montserrat,sans-serif;background:#fff;color:var(--char)}
-.zm .hero{height:700px;background:#111 center/cover;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 24px 40px}
-.zm .hero::before{content:"";position:absolute;inset:0;background:rgba(17,19,18,.6)}
-.zm .hero>*{position:relative}
-.zm .top{position:absolute;left:0;right:0;top:0;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.zm .top img{height:22px;width:auto!important}
-.zm .burger{width:24px;height:14px;border-top:2px solid #fff;border-bottom:2px solid #fff;position:relative}
-.zm .burger::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #fff}
-.zm .h1{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.045em}
-.zm p{font-size:16px;line-height:1.5;margin:18px 0 26px;color:rgba(255,255,255,.88);font-family:Inter,sans-serif}
-.zm .btn{display:block;text-align:center;background:var(--amber);color:var(--char);font-weight:700;padding:17px;font-size:16px}
-.zm .lnk{display:block;text-align:center;margin-top:18px;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:5px}
-.zm .proof{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;background:var(--char);color:#fff;padding:32px 24px}
-.zm .proof b{font-size:36px;font-weight:800;color:var(--amber);display:block;letter-spacing:-.04em;line-height:1}
-.zm .proof span{font-size:13.5px;opacity:.78;font-family:Inter,sans-serif}
-.zm .sec{padding:64px 24px}
-.zm .sec.gray{background:var(--paper)}
-.zm .h2{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.04;margin-bottom:28px}
-.zm .case{height:340px;background:#222 center/cover;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;margin-bottom:12px}
-.zm .case::before{content:"";position:absolute;inset:0;background:rgba(17,19,18,.5)}
-.zm .case>*{position:relative}
-.zm .case small{font-size:13px;font-weight:700;color:var(--amber)}
-.zm .case b{font-size:52px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:6px}
-.zm .case span{font-size:14px;opacity:.9;font-family:Inter,sans-serif;margin-top:6px}
-.zm .card{background:#fff;padding:28px 24px;margin-bottom:12px}
-.zm .card.k{background:var(--char);color:#fff}
-.zm .card h5{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
-.zm .card p{color:inherit;opacity:.82;margin:0;font-size:15px}
-.zm .sticky{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:var(--char);color:#fff;padding:6px 6px 6px 12px;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:11px;font-weight:600;font-family:Montserrat,sans-serif}
-.zm .sticky b{background:var(--amber);color:var(--char);padding:9px 12px;font-size:11px}
-
-/* booking stepper */
-.bk{font-family:Inter,sans-serif;height:100%;display:flex;flex-direction:column;background:#fff;font-size:13px}
-.bk .top{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center}
-.bk .top img{height:18px;width:auto!important}
-.bk .bar2{display:flex;gap:5px;padding:0 18px 14px}
-.bk .bar2 i{flex:1;height:3px;background:var(--steel);border-radius:2px}
-.bk .bar2 i.on{background:var(--amber)}
-.bk .body{flex:1;padding:6px 18px;overflow:hidden}
-.bk h5{font-family:Montserrat,sans-serif;font-weight:800;font-size:23px;line-height:1.1;margin-bottom:8px;letter-spacing:-.03em}
-.bk .q{font-size:13px;font-weight:600;color:var(--char);margin:16px 0 8px}
-.bk .opts{display:flex;flex-wrap:wrap;gap:6px}
-.bk .o{background:var(--paper);padding:9px 12px;font-size:12.5px}
-.bk .o.on{background:var(--char);color:#fff}
-.bk input{width:100%;border:1.5px solid var(--line);padding:10px;font:inherit;font-size:13px}
-.bk .vid{aspect-ratio:16/10;background:#222 center/cover;position:relative;margin:10px 0 12px}
-.bk .vid::after{content:"\25B6";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--amber);color:var(--char);display:grid;place-items:center;font-size:17px}
-.bk .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.bk .cal button{background:var(--paper);padding:8px 0;font-size:12px;line-height:1.25}
-.bk .cal button.on{background:var(--char);color:#fff}
-.bk .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
-.bk .slots button{background:var(--paper);padding:9px 0;font-size:12.5px}
-.bk .slots button.on{background:var(--amber);font-weight:700}
-.bk .foot{padding:14px 18px 18px;display:flex;align-items:center;gap:10px;background:var(--paper)}
-.bk .foot small{font-size:11.5px;color:var(--muted)}
-.bk .foot button{margin-left:auto;background:var(--char);color:#fff;padding:12px 18px;font-size:13px;font-weight:700}
-.bk .foot button[disabled]{background:#a5a7a4}
-.bk .done{text-align:center;padding-top:44px}
-.bk .done .ok{width:64px;height:64px;border-radius:50%;background:var(--amber);display:grid;place-items:center;margin:0 auto 18px;font-size:30px;font-weight:800}
-.bk .sumr{background:var(--paper);padding:14px;margin-top:16px;text-align:left;font-size:13px;line-height:1.6}
+.zm .dk{background:var(--char);color:#fff}
+.zm .gray{background:var(--paper)}
+.zm .top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 14px;font-size:13px;font-weight:600}
+.zm .top img{height:56px;width:auto!important;margin:-12px 0 -12px -18px}
+.zm .hero{padding:0 20px 28px}
+.zm .hero .ph{height:130px;background:#333 center/cover;margin-bottom:20px}
+.zm .h1{font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.04em}
+.zm .hero p{font-size:15.5px;line-height:1.5;margin:14px 0 20px;color:rgba(255,255,255,.85)}
+.zm .f{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--amber);margin-top:24px}
+.zm .sec{padding:32px 20px}
+.zm .h2{font-size:25px;font-weight:800;letter-spacing:-.035em;margin-bottom:16px}
+.zm .adv{background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);padding:15px 16px;font-weight:700;font-size:16px;margin-bottom:8px}
+.zm .pj{background:var(--char);color:#fff;display:grid;grid-template-columns:120px 1fr;margin-bottom:10px;min-height:104px}
+.zm .pj .ph{background:#3b3f3c center/cover}
+.zm .pj .tx{padding:16px}
+.zm .pj b{display:block;font-size:15.5px}
+.zm .pj strong{font-size:23px;color:var(--amber);letter-spacing:-.03em}
+.zm ol{list-style:none;font-weight:700;font-size:16px;line-height:2.05}
+.zm ol i{font-style:normal;color:var(--amber-d);margin-right:10px}
+.zm .o2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zm .o2 div{height:120px;background:#ccc center/cover}
+.zm .ab{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;font-size:14.5px;line-height:1.5}
+.zm .ab .ph{height:130px;background:#333 center 20%/cover}
+.zm .ab b{display:block;font-size:19px;color:var(--amber)}
+.zm .lk{display:block;margin-top:16px;font-weight:700;font-size:15px;color:var(--amber)}
+.zm .mapx{min-height:80px;font-size:14px}
+.zm .phx{font-size:12px}
+.zm .pj:last-child .ph{background-size:auto 240%!important}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -421,77 +339,97 @@ h2.wide{max-width:30ch}
 <div class="count" id="count"></div>
 
 <!-- 1 COVER -->
-<section class="s dark" data-t="Cover">
-  <div class="cover-bg" style="background-image:url(img/z-team.jpg)"></div>
+<section class="s mt" data-t="Cover" style="background:var(--white)">
+  <div class="cover-side" aria-hidden="true"><img src="img/iso-black.png" alt=""></div>
   <div class="frame">
-    <div style="max-width:900px">
-      <img src="img/logo-white.png" alt="Zolid" style="height:64px;width:auto;margin-bottom:56px">
-      <div class="kicker">Website proposal · December 2026</div>
-      <h1>A website that explains Zolid.</h1>
-      <p class="lede" style="font-size:24px">What fails today, and a lean first version we can launch fast and grow.</p>
+    <div style="max-width:820px">
+      <img src="img/logo-black.png" alt="Zolid" style="height:84px;width:auto;margin-bottom:64px">
+      <div class="rule"></div>
+      <h1>Rethinking Zolid’s website.</h1>
+      <p class="lede" style="font-size:26px;max-width:34ch">What needs to change, why it matters and how we propose to improve it.</p>
     </div>
     <div class="hint">Scroll or use the arrow keys</div>
   </div>
 </section>
 
-<!-- 2 FINDINGS -->
-<section class="s" data-t="Findings">
+<!-- 2 CURRENT AND PROPOSED -->
+<section class="s mt" data-t="Current and proposed">
   <div class="frame">
-    <div class="kicker bad">Findings</div>
-    <h2 class="wide">Visitors can't tell what Zolid does, or why to call.</h2>
-    <table class="tbl">
-      <tr><th style="width:46%">Today</th><th>The problem</th></tr>
-      <tr><td>Headline: "Engineering solutions that move your ideas forward"</td><td>Could be any firm. No product, no client type.</td></tr>
-      <tr><td>One single page</td><td>Google can't rank Zolid for anything.</td></tr>
-      <tr><td>No figures, clients or results</td><td>2,100+ projects stay invisible.</td></tr>
-      <tr><td>Projects in a carousel that doesn't open</td><td>No problem, no result, no story.</td></tr>
-      <tr><td>"10+ years" on the site, "13+" in the deck</td><td>Mixed facts weaken trust.</td></tr>
-      <tr><td>"Let's talk!" and a blank message box</td><td>No reason to write, no next step.</td></tr>
-      <tr><td>6.8 s to load on mobile</td><td>Google's target is 2.5 s.</td></tr>
+    <div class="kicker">Website review</div>
+    <h2 class="wide">Current website &amp; proposed changes</h2>
+    <table class="tbl cmp2">
+      <tr><th style="width:44%">Current website</th><th>Proposed changes</th></tr>
+      <tr><td>Main headline: “Engineering solutions that move your ideas forward.”</td><td>“When standard solutions don’t work, we design and build what does.”</td></tr>
+      <tr><td>Menu: About us · Featured Projects · Our Mindset</td><td>Home · Services · Projects · About; Book a Call CTA; EN / ES selector.</td></tr>
+      <tr><td>Featured Projects: Image carousel.</td><td>Selected Projects and Other Projects, with individual project descriptions and results.</td></tr>
+      <tr><td>“10+ years of hands-on experience”</td><td>“13+ years of experience” <small>(founder’s product development experience; confirm before publication).</small></td></tr>
+      <tr><td>Contact: “Any Project in Mind?” / “Let's talk!”</td><td>“Book a Call”: Augusto’s 30-second video, short questionnaire and <span style="white-space:nowrap">15-minute</span> meeting with Augusto.</td></tr>
     </table>
-    <p class="src">Audit of zoliddesign.com, 1 Dec 2026, Playwright and Lighthouse 12 (mobile).</p>
+    <p class="src">Current copy: <a href="https://www.zoliddesign.com/" target="_blank" rel="noopener">zoliddesign.com</a> (reviewed 2 Dec 2026). Company figures and technical improvements are covered in later slides.</p>
   </div>
 </section>
 
-<!-- 3 NUMBERS -->
-<section class="s dark" data-t="Measured">
+<!-- 3 PERFORMANCE AND USABILITY -->
+<section class="s dark mt" data-t="Performance and usability">
   <div class="frame">
-    <div class="kicker bad">Measured</div>
-    <h2 class="wide">The site hides what makes Zolid credible.</h2>
-    <div class="nums">
-      <div class="num"><b class="r">1</b><span>page. Every menu link jumps down the same page.</span></div>
-      <div class="num"><b class="r">0</b><span>headings in the code.</span></div>
-      <div class="num"><b class="r">0<small> / 11</small></b><span>images with alt text.</span></div>
-      <div class="num"><b class="r">6.8<small>s</small></b><span>to load the main image on mobile.</span></div>
-      <div class="num"><b>300<small>×375</small></b><span>pixels per project photo. Too small.</span></div>
-      <div class="num"><b>1.9<small>MB</small></b><span>for one background image.</span></div>
-      <div class="num"><b>3</b><span>typefaces. The brand uses one.</span></div>
-      <div class="num"><b>48<small>px</small></b><span>of sideways scroll on desktop.</span></div>
-    </div>
-    <p class="src">Lighthouse 12 mobile: Performance 64, FCP 4.6 s, LCP 6.8 s. Single lab run.</p>
+    <div class="kicker">Measured</div>
+    <h2 class="wide">Website performance and usability</h2>
+    <table class="tbl onk">
+      <tr><th style="width:40%">Current finding</th><th>What we will change</th></tr>
+      <tr><td>1 page</td><td>Create separate pages for services, projects and company information.</td></tr>
+      <tr><td>6.8 sec for main content on mobile</td><td>Reduce loading time by optimizing media and page assets.</td></tr>
+      <tr><td>11 images without descriptions</td><td>Add image descriptions for accessibility and search.</td></tr>
+      <tr><td>No coded headings</td><td>Organize content with proper page titles and headings.</td></tr>
+      <tr><td>Small project photos</td><td>Use clearer, high-quality project images.</td></tr>
+      <tr><td>Large image files</td><td>Compress images without visibly reducing quality.</td></tr>
+      <tr><td>3 fonts</td><td>Use Montserrat consistently.</td></tr>
+      <tr><td>Horizontal scrolling on desktop</td><td>Fix layout on desktop and mobile.</td></tr>
+    </table>
+    <p class="src">Lighthouse 12, mobile, 1 Dec 2026, single lab run. Findings were not independently retested.</p>
   </div>
 </section>
 
-<!-- 4 BUYERS -->
-<section class="s dark" data-t="How buyers choose">
+<!-- 4 WHY IT MATTERS -->
+<section class="s dark mt" data-t="Why it matters">
   <div class="frame">
-    <div class="kicker">Why it matters</div>
-    <h2 class="wide">Buyers decide before they call.</h2>
-    <p class="lede">A referral sends them to the site. The site has to confirm it.</p>
-    <div class="flow">
-      <div class="fnode"><b>~70%</b>of the buying process happens before first contact.<a href="https://www.businesswire.com/news/home/20241009142556/en/6sense-Launches-2024-Buyer-Experience-Report-Unveiling-Global-B2B-Buyer-Trends" target="_blank" rel="noopener">6sense, 2024</a></div>
-      <div class="farrow">→</div>
-      <div class="fnode"><b>81%</b>already have a favorite vendor when they first talk to one.<a href="https://www.businesswire.com/news/home/20241009142556/en/6sense-Launches-2024-Buyer-Experience-Report-Unveiling-Global-B2B-Buyer-Trends" target="_blank" rel="noopener">6sense, 2024</a></div>
-      <div class="farrow">→</div>
-      <div class="fnode"><b>67%</b>prefer to buy without a sales rep.<a href="https://www.gartner.com/en/newsroom/press-releases/2026-03-09-gartner-sales-survey-finds-67-percent-of-b2b-buyers-prefer-a-rep-free-experience" target="_blank" rel="noopener">Gartner, 2026</a></div>
-      <div class="farrow">→</div>
-      <div class="fnode"><b>17%</b>of buying time is spent with suppliers.<a href="https://www.gartner.com/en/sales/insights/b2b-buying-journey" target="_blank" rel="noopener">Gartner</a></div>
+    <div class="kicker">Why the website matters for Zolid</div>
+    <h2 class="wide">From a recommendation to a potential client.</h2>
+    <div class="why">
+      <div class="wh">Research finding</div><div class="wh">Relevance to Zolid</div>
+      <div class="wf"><b>51.9%</b><span>of respondents had ruled out a referred firm before speaking with it.</span></div><div class="wr">A recommendation alone does not guarantee a meeting.</div>
+      <div class="wf"><b>43.6%</b><span>cited unclear services, expertise or capabilities as a reason for ruling out a referral.</span></div><div class="wr">Show exactly what Zolid does, with real examples.</div>
     </div>
-    <p class="closing">The site must do what Augusto does in a first meeting: name the problem, show proof, offer a next step.</p>
+    <p class="closing">The website should help potential clients understand Zolid’s services, trust its experience and book a meeting.</p>
+    <p class="src">Source: Hinge Research Institute, <a href="https://hingemarketing.com/uploads/hinge-research-referral-marketing.pdf" target="_blank" rel="noopener">Referral Marketing for Professional Services Firms</a> (2015), 523 firms, including architecture, engineering and construction. Historical cross-industry evidence, not Zolid’s conversion data.</p>
   </div>
 </section>
 
-<!-- 5 HERO DESKTOP -->
+<!-- 5 WHAT IT NEEDS TO ACHIEVE -->
+<section class="s mt" data-t="What it needs to achieve">
+  <div class="frame tight">
+    <div class="kicker">Proposed direction for Zolid’s website</div>
+    <h2 class="wide" style="font-size:46px;max-width:none">What the new website needs to achieve</h2>
+    <table class="tbl prio">
+      <tr><th style="width:21%">Priority</th><th style="width:26%">What the new website needs to achieve</th><th>How we will achieve it</th></tr>
+      <tr><td><i>01</i>Clarity</td><td>Explain what Zolid does.</td><td>Present services, capabilities and the problems Zolid can solve.</td></tr>
+      <tr><td><i>02</i>Trust</td><td>Demonstrate experience.</td><td>Show real projects, delivery times, measurable results and the founder’s 13+ years of experience (subject to confirmation).</td></tr>
+      <tr><td><i>03</i>Differentiation</td><td>Explain why Zolid.</td><td>Highlight personalized solutions, full dedication, founder involvement and reliable delivery times.</td></tr>
+      <tr><td><i>04</i>Conversion</td><td>Make it easy to get in touch.</td><td>Add Book a Call: Augusto’s 30-second video, short questionnaire and 15-minute meeting with Augusto.</td></tr>
+    </table>
+    <div class="obj"><b>Objective:</b> Generate more qualified meetings with potential clients.</div>
+    <div class="subhead" style="margin:20px 0 10px">How this guides the website structure</div>
+    <div class="guide5">
+      <div><b>Home</b>Introduces Zolid’s value, figures, competitive advantages, selected projects, work process, other projects and founder.</div>
+      <div><b>Services</b>Explains the full scope and process.</div>
+      <div><b>Projects</b>Presents individual case studies.</div>
+      <div><b>About</b>Builds trust through company history, the founder, specialist teams and international reach.</div>
+      <div class="y"><b>Book a Call</b>Leads to the introduction video, questionnaire and meeting.</div>
+    </div>
+    <p class="src" style="margin-top:16px;font-size:12px;max-width:none">Strategic approach inspired by Alex Hormozi’s Value Equation ($100M Offers, 2021), adapted to Zolid’s business model.</p>
+  </div>
+</section>
+
+<!-- 6 FIRST SCREEN -->
 <section class="s steel" data-t="First screen">
   <div class="frame">
     <div class="split rev">
@@ -505,7 +443,7 @@ h2.wide{max-width:30ch}
         </div></div>
       <div>
         <div class="kicker bad">Homepage</div>
-        <h2>It doesn't say what Zolid does.</h2>
+        <h2>Zolid’s value proposition is not clear.</h2>
         <ol class="notes">
           <li><span>Generic headline</span></li>
           <li><span>Abstract render, off-brand colors</span></li>
@@ -517,7 +455,7 @@ h2.wide{max-width:30ch}
   </div>
 </section>
 
-<!-- 6 MOBILE -->
+<!-- 7 MOBILE SCROLL -->
 <section class="s" data-t="Mobile scroll">
   <div class="frame">
     <div class="split" style="grid-template-columns:520px 1fr">
@@ -535,7 +473,7 @@ h2.wide{max-width:30ch}
   </div>
 </section>
 
-<!-- 7 PROJECTS -->
+<!-- 8 PROJECTS TODAY -->
 <section class="s steel" data-t="Projects today">
   <div class="frame">
     <div class="split rev">
@@ -559,7 +497,7 @@ h2.wide{max-width:30ch}
   </div>
 </section>
 
-<!-- 8 CARD TOGGLE -->
+<!-- 9 SAME PROJECT, TWO CARDS -->
 <section class="s" data-t="Same project, two cards">
   <div class="frame">
     <div class="split" style="grid-template-columns:520px 1fr;gap:72px">
@@ -576,22 +514,6 @@ h2.wide{max-width:30ch}
   </div>
 </section>
 
-<!-- 9 COPY -->
-<section class="s steel" data-t="Copy">
-  <div class="frame">
-    <div class="kicker bad">Copy</div>
-    <h2 class="wide">It claims a lot and proves nothing.</h2>
-    <div class="stickers">
-      <div class="stk"><q>an international design &amp; engineering lab with 10+ years of hands-on experience</q><small>the deck says 13+</small></div>
-      <div class="stk"><q>tailor-made products, machines, and systems that solve complex, real-world problems</q><small>which ones? name three</small></div>
-      <div class="stk"><q>Our process is client-centered and constraint-driven</q><small>show it with a real project</small></div>
-      <div class="stk ok"><q>With our own rapid prototyping lab, we move quickly from concept to working proof-of-concepts</q><small>best line on the site. show the lab</small></div>
-      <div class="stk"><q>We integrate industrial design, engineering, electronics, and software</q><small>a skill list, not a reason</small></div>
-      <div class="stk"><q>Any project in mind? Let's Talk!</q><small>talk about what? then what?</small></div>
-    </div>
-  </div>
-</section>
-
 <!-- 10 CONTACT -->
 <section class="s" data-t="Contact">
   <div class="frame">
@@ -601,7 +523,6 @@ h2.wide{max-width:30ch}
           <span class="pin" style="left:33%;top:12%">1</span>
           <span class="pin" style="left:50%;top:53%">2</span>
           <span class="pin" style="left:14%;top:62.5%">3</span>
-          <span class="pin" style="left:96.3%;top:94%">4</span>
           <div class="scrawl on-dark" style="left:52%;top:30%;transform:rotate(-4deg)">then what?</div>
         </div></div>
       <div>
@@ -611,357 +532,199 @@ h2.wide{max-width:30ch}
           <li><span>No call length, outcome or reply time</span></li>
           <li><span>A blank message box</span></li>
           <li><span>"Submit", then silence</span></li>
-          <li><span>A Peru WhatsApp on a Barcelona site</span></li>
         </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11 SEARCH -->
-<section class="s steel" data-t="Search">
-  <div class="frame">
-    <div class="kicker bad">Search</div>
-    <h2 class="wide">With one page, only people who know the name find Zolid.</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;align-items:center">
+<!-- 11 GOOGLE VISIBILITY -->
+<section class="s steel" data-t="Google Visibility">
+  <div class="frame tight">
+    <div class="kicker bad">Google Visibility</div>
+    <h2 class="wide">Zolid has limited content for Google searches.</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:32px;align-items:start">
       <div>
-        <div class="subhead">Pages on Google</div>
+        <div class="subhead">Website pages compared to competitors</div>
         <div class="bars">
           <div class="barrow"><span>i-mas, Spain</span><div class="t"><i style="width:100%"></i></div><b>730</b></div>
           <div class="barrow"><span>PEZY, NL</span><div class="t"><i style="width:50%"></i></div><b>366</b></div>
           <div class="barrow"><span>LINK, Finland</span><div class="t"><i style="width:25%"></i></div><b>181</b></div>
           <div class="barrow z"><span style="font-weight:700">Zolid</span><div class="t"><i style="width:.3%"></i></div><b>1</b></div>
         </div>
-        <p class="src">Public sitemaps, 1 Dec 2026. Google ignores #anchors as pages. <a href="https://developers.google.com/search/docs/crawling-indexing/url-structure" target="_blank" rel="noopener">Google Search Central</a></p>
+        <p class="src">Historical page count from public sitemaps, 1 Dec 2026. It does not measure Google indexing, rankings or search traffic. Google ignores #anchors as pages. <a href="https://developers.google.com/search/docs/crawling-indexing/url-structure" target="_blank" rel="noopener">Google Search Central</a></p>
       </div>
-      <div class="serp">
+      <div><div class="subhead">Example of a potential search result</div><div class="serp">
         <div class="q">custom medical device prototype engineering</div>
         <div class="res gone"><div class="u">www.zoliddesign.com</div><div class="ti">Zolid Design &amp; Engineering</div><div class="de">Engineering solutions that move your ideas forward.</div></div>
         <div class="res" style="border-top:1px solid #eee;margin-top:8px"><div class="u">www.zoliddesign.com › projects › masi-ventilator</div><div class="ti">MASI: a working ventilator in 10 days | Zolid</div><div class="de">How Zolid designed and built an emergency ventilator during COVID-19. 275 units delivered in Peru.</div></div>
         <p class="hand" style="color:var(--amber-d);font-size:26px;margin-top:8px">one case study page can rank on its own</p>
-      </div>
+      </div></div>
     </div>
+    <div class="concl"><b>Creating individual pages for services and projects gives Zolid more opportunities to appear in relevant Google searches.</b></div>
+    <div class="futr"><div><span>Initial redesign</span>Includes individual project case studies. Ongoing content creation is a future opportunity, not part of the initial scope.</div><div><span>Future recommendation</span>Publish technical articles, industry insights and additional case studies over time to strengthen Zolid’s search visibility and positioning.</div></div>
   </div>
 </section>
 
-<!-- 12 SPEED -->
-<section class="s" data-t="Speed and build">
+<!-- 12 WEBSITE PERFORMANCE -->
+<section class="s" data-t="Website performance">
   <div class="frame">
-    <div class="kicker bad">Speed</div>
-    <h2 class="wide">Slow on mobile, off-brand in the code.</h2>
+    <div class="kicker bad">Website performance</div>
+    <h2 class="wide">Slow loading times and inconsistent branding.</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:40px;align-items:start">
       <div>
-        <div class="subhead">Main image load, mobile</div>
+        <div class="subhead">Mobile loading time</div>
         <div class="gauge">
           <div class="track"><div style="width:31.25%;background:#9cc69b"></div><div style="width:18.75%;background:#f3d36b"></div><div style="width:50%;background:#f0a99b"></div><span class="mark" style="left:85%"></span></div>
           <div class="lbls" style="position:relative;height:16px"><span style="position:absolute;left:0">0 s</span><span style="position:absolute;left:31.25%;transform:translateX(-50%)">2.5 s</span><span style="position:absolute;left:50%;transform:translateX(-50%)">4 s</span><span style="position:absolute;right:0">8 s</span></div>
           <p class="hand" style="color:var(--red);font-size:30px;margin:14px 0 0 70%">Zolid: 6.8 s</p>
         </div>
         <table class="tbl" style="margin-top:20px">
-          <tr><th>Lighthouse</th><th>Today</th><th>Target</th></tr>
-          <tr><td>Performance</td><td style="color:var(--red);font-weight:700">64</td><td>90+</td></tr>
-          <tr><td>First paint</td><td style="color:var(--red);font-weight:700">4.6 s</td><td>1.8 s</td></tr>
-          <tr><td>Main image</td><td style="color:var(--red);font-weight:700">6.8 s</td><td>2.5 s</td></tr>
+          <tr><th>Mobile performance</th><th>Current website</th><th>Target</th></tr>
+          <tr><td>Overall performance score</td><td style="color:var(--red);font-weight:700">64/100</td><td>90+</td></tr>
+          <tr><td>Time to see the first content</td><td style="color:var(--red);font-weight:700">4.6 sec</td><td>1.8 sec</td></tr>
+          <tr><td>Time to see the main content</td><td style="color:var(--red);font-weight:700">6.8 sec</td><td>2.5 sec</td></tr>
         </table>
       </div>
-      <ol class="notes" style="margin-top:0">
-        <li><span><b>Oversized images.</b> An 8,018 px PNG on every phone.</span></li>
-        <li><span><b>Three typefaces.</b> The brand sets Montserrat.</span></li>
-        <li><span><b>Off-brand colors.</b> Navy and violet instead of charcoal and amber.</span></li>
-        <li><span><b>No headings, no alt text.</b> Nothing for Google or screen readers.</span></li>
-      </ol>
+      <div><div class="subhead">Key findings</div><ol class="notes" style="margin-top:0">
+        <li><span><b>Heavy images:</b> Large image files slow down the website.</span></li>
+        <li><span><b>Inconsistent fonts:</b> The website uses three different fonts instead of Montserrat, Zolid’s official font.</span></li>
+        <li><span><b>Inconsistent colors:</b> The website uses blue and purple instead of Zolid’s charcoal and yellow.</span></li>
+        <li><span><b>Limited SEO and accessibility:</b> Missing page headings and image descriptions make it harder for Google and screen readers to understand the content.</span></li>
+      </ol></div>
+    </div>
+    <p class="src">Source: Google Lighthouse 12, mobile, 1 Dec 2026 (single lab run). Targets are recommended benchmarks, not guaranteed results.</p>
+  </div>
+</section>
+
+<!-- 13 I-MAS -->
+<section class="s steel" data-t="i-mas">
+  <div class="frame tight">
+    <div class="split rev cmpg">
+      <div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>i-mas.com/en</span></div><div class="ann"><img src="img/comp-imas-home.jpg" alt="i-mas homepage, first screen"><span class="pin good" style="left:42%;top:30%">1</span><span class="pin good" style="left:36%;top:86%">2</span><span class="pin good" style="left:78.5%;top:11.5%">3</span></div></div>
+        <div class="sub2"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Further down: Areas of expertise</span></div><div class="ann"><img src="img/comp-imas-areas.jpg" alt="i-mas homepage, areas of expertise section"><span class="pin good" style="left:80%;top:36%">4</span></div></div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Further down: Projects</span></div><div class="ann"><img src="img/comp-imas-projects.jpg" alt="i-mas homepage, projects section"><span class="pin good" style="left:52%;top:82%">5</span></div></div></div>
+      </div>
+      <div>
+        <div class="kicker">Competitor analysis · i-mas</div>
+        <h2>Services are easy to find.</h2>
+        <ol class="notes good"><li><span><b>The headline names what it improves: products, processes and team.</b><em>For Zolid: say what it solves in the first line.</em></span></li><li><span><b>Six services are links on the first screen.</b><em>For Zolid: show services from the start.</em></span></li><li><span><b>The contact button stays in the menu.</b><em>For Zolid: keep Book a Call always visible.</em></span></li><li><span><b>Each service uses the client’s words and shows its steps.</b><em>For Zolid: explain services by client need.</em></span></li><li><span><b>Real projects, with one line on what each one does.</b><em>For Zolid: add delivery times and results too.</em></span></li></ol>
+        <p class="src">Screenshots of the official website, <a href="https://i-mas.com/" target="_blank" rel="noopener">i-mas.com</a> (English version), 2 Dec 2026.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 13 COMPETITORS -->
-<section class="s steel" data-t="Competitors">
-  <div class="frame">
-    <div class="kicker">Competitors</div>
-    <h2 class="wide">One idea from each. Copy none.</h2>
-    <div class="comp">
-      <div class="cc"><div class="shot" style="background-image:url(img/ref-imas.jpg)"></div><div class="bd"><h4>i-mas</h4><div class="pg">Spain · 730 pages</div><div class="take"><b>Take:</b> services listed in the first screen.</div></div></div>
-      <div class="cc"><div class="shot" style="background-image:url(img/ref-pezy.jpg)"></div><div class="bd"><h4>PEZY</h4><div class="pg">Netherlands · 366 pages</div><div class="take"><b>Take:</b> client cases inside the hero.</div></div></div>
-      <div class="cc"><div class="shot" style="background-image:url(img/ref-link.jpg)"></div><div class="bd"><h4>LINK Design</h4><div class="pg">Finland · 181 pages</div><div class="take"><b>Take:</b> the lab has a name.</div></div></div>
-      <div class="cc"><div class="shot" style="background-image:url(img/ref-viernes.jpg)"></div><div class="bd"><h4>Viernes</h4><div class="pg">Barcelona · local rival</div><div class="take"><b>Take:</b> process in plain stages.</div></div></div>
+<!-- 14 PROTOFY -->
+<section class="s" data-t="Protofy">
+  <div class="frame tight">
+    <div class="split rev cmpg">
+      <div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>protofy.xyz</span></div><div class="ann"><img src="img/comp-protofy-home.jpg" alt="Protofy homepage, first screen"><span class="pin good" style="left:44.5%;top:37%">1</span><span class="pin good" style="left:31%;top:93.5%">2</span><span class="pin good" style="left:74%;top:11%">3</span></div></div>
+        <div class="sub2"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Further down: How it works</span></div><div class="ann"><img src="img/comp-protofy-how.jpg" alt="Protofy homepage, How it works section"><span class="pin good" style="left:36%;top:11%">4</span></div></div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Further down: project card opened</span></div><div class="ann"><img src="img/comp-protofy-result.jpg" alt="Protofy homepage, project card opened"><span class="pin good" style="left:61%;top:91%">5</span></div></div></div>
+      </div>
+      <div>
+        <div class="kicker">Competitor analysis · Protofy</div>
+        <h2>Real examples make it easy to understand.</h2>
+        <ol class="notes good"><li><span><b>The headline says what the company offers.</b><em>For Zolid: state clearly what it designs and builds.</em></span></li><li><span><b>Two buttons tell visitors how to start.</b><em>For Zolid: make Book a Call the one clear step.</em></span></li><li><span><b>EN / ES selector and contact in the menu.</b><em>For Zolid: launch in both languages.</em></span></li><li><span><b>Three steps, explained with one real job.</b><em>For Zolid: explain How we work with a real project.</em></span></li><li><span><b>Cards show the challenge, the solution and, in most, a result.</b><em>For Zolid: show the result in every case study.</em></span></li></ol>
+        <p class="src">Screenshots of the official website, <a href="https://protofy.xyz/" target="_blank" rel="noopener">protofy.xyz</a>, 2 Dec 2026. Reference for communication: Protofy sells an AI agent platform.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 14 MESSAGE -->
-<section class="s" data-t="Message">
+<!-- 15 VALUE PROPOSITION -->
+<section class="s" data-t="Value proposition">
   <div class="frame">
     <div class="kicker">Positioning</div>
-    <h2 class="wide">One promise. Everything else proves it.</h2>
-    <div class="house">
-      <div class="roof"><div>When standard solutions don't work, we design and build what does.</div></div>
-      <div class="pillar"><b>For</b><strong>Teams with a problem no catalog solves</strong></div>
-      <div class="pillar"><b>Offer</b><strong>Assessment or full development</strong></div>
-      <div class="pillar"><b>Why Zolid</b><strong>Founder-led, own prototyping lab</strong></div>
-      <div class="pillar"><b>Proof</b><strong>2,100+ projects, three flagship results</strong></div>
+    <h2 class="wide">Zolid’s value proposition and competitive advantages</h2>
+    <div class="roof"><div>When standard solutions don’t work, we design and build what does.</div></div>
+    <div class="subhead" style="margin:28px 0 0">What makes Zolid different</div>
+    <div class="comp" style="margin-top:14px">
+      <div class="cc"><div class="bd"><h4>Personalized Solutions</h4><div>Custom products designed around each client’s specific needs.</div></div></div>
+      <div class="cc"><div class="bd"><h4>Full Dedication</h4><div>Dedicated specialist teams working on one project at a time.</div></div></div>
+      <div class="cc"><div class="bd"><h4>Founder Involvement</h4><div>Direct involvement of the founder throughout every project.</div></div></div>
+      <div class="cc"><div class="bd"><h4>Reliable Delivery Times</h4><div>Meeting agreed deadlines, backed by real project timelines and results.</div></div></div>
     </div>
-    <div class="split70"><div style="width:70%;background:var(--char);color:var(--paper)">70% engineering and product development</div><div style="width:30%;background:var(--amber)">30% creative work</div></div>
-    <p class="src">From the Zolid Marketing Analysis, Nov 2026. Figures need Augusto's approval.</p>
+    <p class="closing" style="max-width:100ch;font-size:18px">These four competitive advantages should be communicated throughout the new website and supported by real project examples, particularly measurable results and development timelines.</p>
   </div>
 </section>
 
-<!-- 15 MVP -->
-<section class="s steel" data-t="Start small">
-  <div class="frame">
+<!-- 16 WEBSITE STRUCTURE -->
+<section class="s steel mt" data-t="Website structure">
+  <div class="frame tight">
     <div class="kicker">The proposal</div>
-    <h2 class="wide">Start with five pages. Grow from there.</h2>
-    <div class="mvp">
-      <div class="now"><h3>Version 1</h3>
-        <div class="pg5">
-          <div class="wide"><b>Landing page</b>Who Zolid is, proof, one action: book a call.</div>
-          <div><b>MASI</b>Case study</div>
-          <div><b>MIRU</b>Case study</div>
-          <div><b>LED rack</b>Case study</div>
-          <div class="wide" style="background:var(--paper)"><b>Book a call</b>Two questions, a time slot, done.</div>
-        </div>
-      </div>
-      <div class="later"><h3>Later, as it works</h3>
-        <ul class="lt"><li>One new case study a month</li><li>Spanish version</li><li>Service pages</li><li>Industry pages</li><li>Insights from Augusto's LinkedIn</li></ul>
-      </div>
+    <h2 class="wide">Proposed website structure</h2>
+    <div class="st4">
+      <div class="stc"><i>01</i><h4>Home</h4><ul><li>Value proposition</li><li>Company figures</li><li>Competitive advantages</li><li>Selected Projects (MASI, MIRU and Electromechanical Rack)</li><li>How we work</li><li>Other Projects</li><li>About us and international reach</li><li>Final Book a Call CTA</li></ul></div>
+      <div class="stc"><i>02</i><h4>Services</h4><p><b>What we do</b>Technical Assessment, Development, Manufacturing and Implementation (the last two when required).</p><p><b>How we work</b>Technical assessment (scope and quotation), development (design, prototyping and testing), manufacturing and implementation (when required).</p></div>
+      <div class="stc"><i>03</i><h4>Projects</h4><p><b>Selected Projects and Other Projects</b>Individual case studies covering:</p><ul><li>Challenges</li><li>Solutions</li><li>Delivery times</li><li>Measurable results</li></ul></div>
+      <div class="stc"><i>04</i><h4>About</h4><ul><li>Company history and experience</li><li>Augusto’s photograph and professional background</li><li>Specialist teams</li><li>Direct founder involvement</li><li>International reach</li></ul></div>
     </div>
-    <div class="refs"><span>Model: <b>acquisition.com</b> and <b>kingkong.co</b>. One landing, one action, case studies as content.</span></div>
+    <div class="ctab"><b>Main CTA: Book a Call</b>Augusto’s 30-second introduction video, short project questionnaire, then scheduling a 15-minute meeting with Augusto.</div>
+    <div class="langs"><span class="pill"><b>EN</b> / ES</span><span><b>Website languages:</b> English and Spanish, both available from launch.</span></div>
   </div>
 </section>
 
-<!-- 16 DIRECTIONS -->
-<section class="s" data-t="Visual direction">
+<!-- 17 PROPOSED HOMEPAGE -->
+<section class="s steel mt" data-t="Proposed homepage">
+  <div class="frame tight">
+    <div class="kicker">Design direction</div>
+    <h2 class="wide">Proposed homepage design</h2>
+    <div style="display:flex;gap:48px;margin-top:22px;align-items:flex-start">
+      <div class="mock" style="width:1010px;flex:none"><div class="subhead" style="margin:0">Desktop / Full homepage</div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>zoliddesign.com</span></div>
+        <div class="vp" id="vpHome" style="height:540px"></div></div><div class="tip">Scroll inside to explore</div></div>
+      <div class="mock" style="align-items:center"><div class="subhead" style="margin:0">Mobile / Responsive</div><div class="phone" style="width:262px"><div class="scr vp" style="height:552px" id="vpMob"></div></div></div>
+    </div>
+    <p class="src" style="margin-top:12px;max-width:none">Mobile preview is abbreviated: the live site keeps all desktop content and links. Figures, timelines, founder experience and map locations to be validated before publication.</p>
+  </div>
+</section>
+
+<!-- 18 BOOK A CALL -->
+<section class="s dark mt" data-t="Book a Call">
   <div class="frame">
-    <div class="kicker">Visual direction</div>
-    <h2 class="wide">Three looks. We recommend Workshop.</h2>
-    <div class="dtabs"><button class="tog on" data-d="ws">Workshop</button><button class="tog" data-d="bp">Blueprint</button><button class="tog" data-d="pf">Proof first</button></div>
-    <div class="dpane on" id="d-ws">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Workshop</span></div>
-        <div class="mini" style="background:#151716 url(img/z-lab.jpg) center/cover;color:#fff">
-          <div style="position:absolute;inset:0;background:rgba(21,23,22,.62)"></div>
-          <div style="position:absolute;left:48px;top:30px;right:48px;display:flex;align-items:center;gap:28px;font:600 12px Montserrat,sans-serif"><img src="img/logo-white.png" style="height:22px;width:auto" alt=""><span style="margin-left:auto">Projects</span><span>How we work</span><span style="background:#F5AF2B;color:#212322;padding:9px 14px;font-weight:700">Book a call</span></div>
-          <div style="position:absolute;left:48px;bottom:56px;max-width:560px">
-            <div style="font:800 46px/1 Montserrat,sans-serif;letter-spacing:-.045em">When standard solutions don't work, we design and build what does.</div>
-            <div style="font:400 15px/1.5 Inter,sans-serif;margin-top:16px;color:rgba(255,255,255,.88);max-width:420px">Custom products, machines and systems. Led by founder Augusto Berg.</div>
-            <div style="margin-top:22px"><span style="background:#F5AF2B;color:#212322;font:700 13px Montserrat,sans-serif;padding:13px 18px;display:inline-block">Book a 15-min call</span></div>
-          </div>
-        </div></div>
-      <div class="pc2"><h4>Workshop</h4>
-        <p>Dark, real lab photos, amber only on actions.</p>
-        <p><b>Why:</b> shows Zolid builds physical things.</p>
-        <p><b>Needs:</b> a half-day photo shoot.</p>
-        <span class="verdict">Recommended</span></div>
-    </div>
-    <div class="dpane" id="d-bp">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Blueprint</span></div>
-        <div class="mini" style="background:#F4F2EE;color:#212322">
-          <div style="position:absolute;left:48px;top:30px;right:48px;display:flex;align-items:center;gap:28px;font:600 12px Montserrat,sans-serif"><img src="img/logo-black.png" style="height:20px;width:auto" alt=""><span style="margin-left:auto">Projects</span><span>How we work</span><span style="background:#212322;color:#fff;padding:9px 14px;font-weight:700">Book a call</span></div>
-          <div style="position:absolute;left:48px;top:120px;width:380px">
-            <div style="font:800 42px/1.02 Montserrat,sans-serif;letter-spacing:-.045em">We design and build what catalogs can't.</div>
-            <div style="font:400 15px/1.5 Inter,sans-serif;margin-top:16px;color:#4a4d4a">Custom products, machines and systems, from first sketch to a tested build.</div>
-          </div>
-          <div style="position:absolute;right:0;top:84px;bottom:0;width:420px;background:#fff url(img/z-masi.jpg) center/cover"></div>
-          <div style="position:absolute;right:24px;bottom:20px;background:#fff;font:600 12px Inter,sans-serif;padding:8px 12px">MASI emergency ventilator</div>
-        </div></div>
-      <div class="pc2"><h4>Blueprint</h4>
-        <p>Light paper ground, product shots, technical calm.</p>
-        <p><b>Why:</b> speaks to engineers, needs few photos.</p>
-        <p><b>Risk:</b> looks like most engineering firms.</p>
-        <span class="verdict alt">Alternative</span></div>
-    </div>
-    <div class="dpane" id="d-pf">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Proof first</span></div>
-        <div class="mini" style="background:#fff;color:#212322">
-          <div style="position:absolute;left:48px;top:30px;right:48px;display:flex;align-items:center;gap:28px;font:600 12px Montserrat,sans-serif"><img src="img/logo-black.png" style="height:20px;width:auto" alt=""><span style="margin-left:auto">Projects</span><span>How we work</span><span style="background:#212322;color:#fff;padding:9px 14px;font-weight:700">Book a call</span></div>
-          <div style="position:absolute;left:48px;top:100px;right:48px">
-            <div style="font:800 40px/1.02 Montserrat,sans-serif;letter-spacing:-.045em;max-width:560px;margin-bottom:24px">2,100+ custom projects. Three of them:</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-              <div style="height:250px;background:url(img/z-masi.jpg) center/cover;position:relative"><div style="position:absolute;left:0;right:0;bottom:0;background:#F5AF2B;padding:12px 14px;font:800 32px/1 Montserrat,sans-serif;letter-spacing:-.04em">10 days<div style="font:500 12px Inter,sans-serif;letter-spacing:0;margin-top:4px">MASI, idea to prototype</div></div></div>
-              <div style="height:250px;background:#212322;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end"><div style="font:800 56px/1 Montserrat,sans-serif;letter-spacing:-.05em;color:#F5AF2B">−43%</div><div style="font:500 12px Inter,sans-serif;margin-top:6px">MIRU, assembly time</div></div>
-              <div style="height:250px;background:url(img/z-rack.jpg) center/cover;position:relative"><div style="position:absolute;left:0;right:0;bottom:0;background:#fff;padding:12px 14px;font:800 32px/1 Montserrat,sans-serif;letter-spacing:-.04em">2 months<div style="font:500 12px Inter,sans-serif;letter-spacing:0;margin-top:4px">LED rack, idea to system</div></div></div>
-            </div>
-          </div>
-        </div></div>
-      <div class="pc2"><h4>Proof first</h4>
-        <p>White, results as the biggest type.</p>
-        <p><b>Why:</b> fastest trust for a cold visitor.</p>
-        <p><b>Use:</b> as the projects block inside Workshop.</p>
-        <span class="verdict alt">Folded into Workshop</span></div>
+    <div class="kicker">Book a Call</div>
+    <h2 class="wide">Customer journey</h2>
+    <div class="jr">
+      <div class="jc"><div class="jv"><span class="jbtn">Book a Call</span></div><i>1</i><b>Book a Call</b></div>
+      <div class="farrow">→</div>
+      <div class="jc"><div class="jv" style="background:#222 url(img/z-augusto-video.jpg) center/cover" role="img" aria-label="Augusto, founder of Zolid"></div><i>2</i><b>Augusto’s 30-second video</b></div>
+      <div class="farrow">→</div>
+      <div class="jc"><div class="jv"><svg viewBox="0 0 120 90" width="130" aria-hidden="true"><g fill="none" stroke="#F5AF2B" stroke-width="3"><rect x="14" y="8" width="92" height="16" rx="3"/><rect x="14" y="34" width="92" height="16" rx="3"/><rect x="14" y="60" width="58" height="16" rx="3"/></g><rect x="80" y="60" width="26" height="16" rx="3" fill="#F5AF2B"/></svg></div><i>3</i><b>Short questionnaire</b></div>
+      <div class="farrow">→</div>
+      <div class="jc"><div class="jv"><svg viewBox="0 0 120 90" width="130" aria-hidden="true"><g fill="none" stroke="#F5AF2B" stroke-width="3"><rect x="22" y="14" width="76" height="66" rx="5"/><path d="M22 34h76M42 6v16M78 6v16"/></g><g fill="rgba(244,242,238,.35)"><rect x="32" y="42" width="11" height="11"/><rect x="54" y="42" width="11" height="11"/><rect x="77" y="42" width="11" height="11"/><rect x="32" y="60" width="11" height="11"/></g><rect x="54" y="60" width="11" height="11" fill="#F5AF2B"/></svg></div><i>4</i><b>Schedule a 15-minute call with Augusto</b></div>
     </div>
   </div>
 </section>
 
-<!-- 17 LANDING -->
-<section class="s steel" data-t="Landing page">
+<!-- 19 SCOPE -->
+<section class="s mt" data-t="Scope">
   <div class="frame">
-    <div class="kicker">Landing page</div>
-    <h2 class="wide">Say it, prove it, one next step.</h2>
-    <div style="display:flex;gap:48px;margin-top:32px;align-items:flex-start">
-      <div class="mock" style="width:1010px;flex:none"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>zoliddesign.com</span></div>
-        <div class="vp" id="vpHome" style="height:556px"></div></div><div class="tip">Scroll inside to explore</div></div>
-      <div class="mock" style="align-items:center"><div class="phone" style="width:262px"><div class="scr vp" style="height:540px" id="vpMob"></div></div></div>
+    <div class="kicker">Scope of the website redesign</div>
+    <h2 class="wide">What we will work on</h2>
+    <div class="scope">
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="7" width="40" height="32" rx="3"/><path d="M4 16h40M10 11.5h.1M15 11.5h.1"/></svg><b>Website design and development</b><span>Home, Services, Projects and About.</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h14l4 5h18v22H6z"/><path d="M15 29l5 5 12-10"/></svg><b>Individual project case studies</b><span>Including MASI, MIRU and Electromechanical Rack.</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="32" rx="3"/><path d="M6 19h36M15 4v9M33 4v9M18 30l5 5 8-9"/></svg><b>Book a Call</b><span>30-second introduction video, short questionnaire and 15-minute meeting calendar integration.</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c12 12 12 26 0 38M24 5c-12 12-12 26 0 38"/></svg><b>English and Spanish versions</b><span>From launch.</span></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="4"/><path d="M21 39h6M19 24l4 4 7-8"/></svg><b>Mobile optimization</b><span>Image and loading performance, SEO foundations and accessibility.</span></div>
     </div>
+    <p class="src">Ongoing articles and additional case studies are future opportunities, not part of this initial redesign.</p>
   </div>
 </section>
 
-<!-- 18 ORDER -->
-<section class="s" data-t="Landing order">
+<!-- 20 NEXT STEPS -->
+<section class="s amber mt" data-t="Next steps">
   <div class="frame">
-    <div class="split" style="grid-template-columns:460px 1fr;gap:80px">
-      <div>
-        <div class="kicker">Landing order</div>
-        <h2>Each block answers the buyer's next question.</h2>
-      </div>
-      <table class="tbl" style="margin-top:0">
-        <tr><th>Block</th><th>Question</th></tr>
-        <tr><td>Promise and one button</td><td>Can they solve my problem?</td></tr>
-        <tr><td>Proof bar</td><td>Are they serious?</td></tr>
-        <tr><td>Three results</td><td>Have they done this before?</td></tr>
-        <tr><td>Two ways to start</td><td>What can I hire them for?</td></tr>
-        <tr><td>How we work</td><td>What will it be like?</td></tr>
-        <tr><td>Augusto</td><td>Who will I deal with?</td></tr>
-        <tr><td>Book a call</td><td>What happens next?</td></tr>
-      </table>
+    <div class="kicker">Next steps</div>
+    <h2 class="wide" style="font-size:60px;max-width:24ch">Moving forward with Zolid’s new website</h2>
+    <div class="nx4">
+      <div><i>01</i><b>Proposal approval</b><span>Validate the scope, website structure and visual direction.</span></div>
+      <div><i>02</i><b>Content &amp; materials</b><span>Gather photographs, confirm project metrics and company figures, and prepare Augusto’s video.</span></div>
+      <div><i>03</i><b>Design &amp; development</b><span>Build the approved website and booking journey in both languages.</span></div>
+      <div><i>04</i><b>Review &amp; launch</b><span>Validate content, functionality, mobile layout and performance before publication.</span></div>
     </div>
-  </div>
-</section>
-
-<!-- 19 BEFORE AFTER -->
-<section class="s dark" data-t="Before and after">
-  <div class="frame">
-    <div class="kicker">Before and after</div>
-    <h2 class="wide">Same first screen. Drag to compare.</h2>
-    <div style="display:grid;grid-template-columns:1000px 1fr;gap:56px;margin-top:36px;align-items:center">
-      <div class="ba" id="ba1" style="aspect-ratio:16/10;--x:82%">
-        <img src="img/now-home-desk.jpg" alt="Current hero" style="height:100%;object-fit:cover;object-position:top">
-        <div class="after"><div class="vp" id="vpAfter" style="position:absolute;inset:0"></div></div>
-        <span class="lab l">Proposed</span><span class="lab r">Today</span>
-        <div class="knob"></div><input type="range" min="0" max="100" value="82" aria-label="Compare proposed and today">
-      </div>
-      <ol class="notes good" style="margin-top:0">
-        <li><span>A promise with a real situation</span></li>
-        <li><span>A real Zolid photo</span></li>
-        <li><span>One clear button</span></li>
-        <li><span>Proof right below</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- 20 CASE STUDY -->
-<section class="s" data-t="Case study">
-  <div class="frame">
-    <div class="split" style="grid-template-columns:420px 1fr;gap:64px">
-      <div>
-        <div class="kicker">Case study</div>
-        <h2>Case studies are the blog.</h2>
-        <p class="lede">Problem, what we built, result. Each one ranks on Google and gets shared on LinkedIn.</p>
-        <p class="ev"><b>73%</b> trust expert content over marketing to judge a supplier. <a href="https://www.edelman.com/expertise/Business-Marketing/2024-b2b-thought-leadership-report" target="_blank" rel="noopener">Edelman and LinkedIn, 2024</a></p>
-      </div>
-      <div class="mock"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>zoliddesign.com/projects/masi-ventilator</span></div>
-        <div class="vp" id="vpCase" style="height:640px"></div></div><div class="tip">Scroll inside to explore</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 21 BOOKING -->
-<section class="s steel" data-t="Book a call">
-  <div class="frame">
-    <div class="split" style="grid-template-columns:520px 1fr;gap:80px">
-      <div>
-        <div class="kicker">Book a call</div>
-        <h2>From interest to a booked call in four taps.</h2>
-        <p class="lede">A hello from Augusto, two questions, a time slot. Try it.</p>
-        <p class="src">Prototype. Nothing is sent.</p>
-      </div>
-      <div style="display:flex;justify-content:center"><div class="phone"><div class="scr" id="stepper"></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 22 JOURNEY -->
-<section class="s dark" data-t="Journey">
-  <div class="frame">
-    <div class="kicker">Referral to call</div>
-    <h2 class="wide">Eight steps today. Four proposed.</h2>
-    <div class="taps">
-      <div class="path bad"><div class="lbl" style="color:#ff8a72"><b>8</b> today</div>
-        <div class="steps">
-          <div class="step"><i>1</i>Hears of Zolid</div>
-          <div class="step"><i>2</i>Opens the site</div>
-          <div class="step pain"><i>3</i>Vague headline</div>
-          <div class="step pain"><i>4</i>No proof</div>
-          <div class="step pain"><i>5</i>Projects don't open</div>
-          <div class="step"><i>6</i>Blank message box</div>
-          <div class="step pain"><i>7</i>Waits for a reply</div>
-          <div class="step"><i>8</i>Emails to find a time</div>
-        </div></div>
-      <div class="path good"><div class="lbl" style="color:var(--amber)"><b>4</b> proposed</div>
-        <div class="steps">
-          <div class="step"><i>1</i>Hears of Zolid or finds a case on Google</div>
-          <div class="step"><i>2</i>Sees promise and results</div>
-          <div class="step"><i>3</i>Answers two questions</div>
-          <div class="step"><i>4</i>Picks a time, gets an invite</div>
-          <div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div><div class="step" style="visibility:hidden"></div>
-        </div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 23 IMPACT -->
-<section class="s" data-t="Expected impact">
-  <div class="frame">
-    <div class="kicker">Expected impact</div>
-    <h2 class="wide">Each change moves one number.</h2>
-    <table class="tbl imp">
-      <tr><th style="width:34%">Change</th><th style="width:24%">Number</th><th>Evidence</th></tr>
-      <tr><td>Clear first screen</td><td>Clicks to book</td><td>57% of attention is above the fold. <a href="https://www.nngroup.com/articles/scrolling-and-attention/" target="_blank" rel="noopener">NN/g</a></td></tr>
-      <tr><td>Case studies with results</td><td>Booked calls</td><td>81% pick a vendor before talking. <a href="https://www.businesswire.com/news/home/20241009142556/en/6sense-Launches-2024-Buyer-Experience-Report-Unveiling-Global-B2B-Buyer-Trends" target="_blank" rel="noopener">6sense</a></td></tr>
-      <tr><td>Real pages, not anchors</td><td>Search visits</td><td>Fragments don't count as pages. <a href="https://developers.google.com/search/docs/crawling-indexing/url-structure" target="_blank" rel="noopener">Google</a></td></tr>
-      <tr><td>Faster mobile</td><td>Bounce rate</td><td>0.1 s faster, 8.3% less bounce on lead pages. <a href="https://www.deloitte.com/ie/en/services/consulting/research/milliseconds-make-millions.html" target="_blank" rel="noopener">Deloitte</a></td></tr>
-      <tr><td>One set of facts</td><td>Trust</td><td>69% find conflicts between site and seller. <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-sales-survey-finds-61-percent-of-b2b-buyers-prefer-a-rep-free-buying-experience" target="_blank" rel="noopener">Gartner</a></td></tr>
-    </table>
-    <p class="src">General studies, not a forecast. We set a baseline at launch and report at 30, 60 and 90 days.</p>
-  </div>
-</section>
-
-<!-- 24 TIMELINE -->
-<section class="s steel" data-t="Timeline">
-  <div class="frame">
-    <div class="kicker">Timeline</div>
-    <h2 class="wide">Live in four weeks.</h2>
-    <div class="gantt" id="gantt"></div>
-    <div class="legend"><span><i style="background:var(--amber)"></i>Zolid</span><span><i style="background:var(--char)"></i>Us</span><span><i style="background:var(--red);border-radius:50%"></i>Approval</span></div>
-    <p class="closing" style="font-size:18px">Built in Framer. The current site stays live until launch.</p>
-  </div>
-</section>
-
-<!-- 25 NEEDS -->
-<section class="s dark" data-t="What we need">
-  <div class="frame">
-    <div class="kicker">What we need</div>
-    <h2 class="wide">Six things to start.</h2>
-    <div class="ck">
-      <div><span><b>Approved figures.</b> Years, projects, clients, countries.</span></div>
-      <div><span><b>Permissions</b> for client names and photos.</span></div>
-      <div><span><b>Good photos</b> of MASI, MIRU and the LED rack.</span></div>
-      <div><span><b>One 45-minute interview</b> with Augusto.</span></div>
-      <div><span><b>Access</b> to Framer and the domain.</span></div>
-      <div><span><b>Augusto's calendar</b> for bookings.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 26 NEXT -->
-<section class="s amber" data-t="Next step">
-  <div class="frame">
-    <div class="kicker">Next step</div>
-    <h1 style="max-width:16ch;font-size:84px">Approve the direction. We start.</h1>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;max-width:1200px">
-      <div style="border-top:3px solid var(--char);padding-top:16px;font-size:21px;line-height:1.4"><b>Review</b><br>with Augusto.</div>
-      <div style="border-top:3px solid var(--char);padding-top:16px;font-size:21px;line-height:1.4"><b>Approve</b><br>figures and Workshop.</div>
-      <div style="border-top:3px solid var(--char);padding-top:16px;font-size:21px;line-height:1.4"><b>Kickoff</b><br>and access.</div>
-    </div>
-    <img src="img/logo-black.png" alt="Zolid" style="position:absolute;right:120px;bottom:72px;height:46px;width:auto">
+    <div class="nxend"><b>Next decision: approval of the proposed direction.</b><img src="img/logo-black.png" alt="Zolid"></div>
   </div>
 </section>
 
@@ -997,13 +760,14 @@ const CARD={
    <div style="width:300px;height:375px;background:url(${I('z-vent.jpg')}) center/cover;border-radius:6px;border:1px solid #F5AF2B"></div>
    <div style="color:#fff;font-size:17px">Medical</div></div>`,
  new:`<div style="position:absolute;inset:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);font-family:Montserrat;display:flex;flex-direction:column">
-   <div style="height:320px;background:url(${I('z-masi.jpg')}) center/cover"></div>
-   <div style="padding:30px 32px;flex:1;display:flex;flex-direction:column">
-     <div style="font:700 14px Montserrat;color:#B97C0B">Healthcare</div>
-     <div style="font-weight:800;font-size:32px;letter-spacing:-.035em;line-height:1.05;margin-top:6px">MASI: a working ventilator in 10 days</div>
-     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px">
-       <div><b style="font-size:40px;letter-spacing:-.045em">275</b><div style="font:400 14px Inter,sans-serif;color:#555">ventilators delivered in Peru</div></div>
-       <div><b style="font-size:40px;letter-spacing:-.045em">300+</b><div style="font:400 14px Inter,sans-serif;color:#555">patients in the clinical study</div></div>
+   <div style="height:292px;background:url(${I('z-masi-production.jpg')}) center/cover" role="img" aria-label="MASI ventilator production facility"></div>
+   <div style="padding:24px 32px 26px;flex:1;display:flex;flex-direction:column">
+     <div style="font:700 14px Montserrat;color:#B97C0B">Healthcare · COVID-19</div>
+     <div style="font-weight:800;font-size:27px;letter-spacing:-.03em;line-height:1.1;margin-top:6px">MASI: Emergency ventilator development during COVID-19</div>
+     <div style="margin-top:16px;background:#F5AF2B;border-radius:6px;padding:12px 18px;display:flex;align-items:center;gap:18px"><b style="font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap">10 days</b><span style="font-size:16px;font-weight:600;line-height:1.25">From initial concept to a working prototype</span></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
+       <div><b style="font-size:30px;letter-spacing:-.04em">275</b><div style="font:400 14px Inter,sans-serif;color:#555">ventilators delivered in Peru</div></div>
+       <div><b style="font-size:30px;letter-spacing:-.04em">300+</b><div style="font:400 14px Inter,sans-serif;color:#555">patients in the clinical study</div></div>
      </div>
      <div style="margin-top:auto;font-weight:700;font-size:16px;text-decoration:underline;text-decoration-color:#F5AF2B;text-decoration-thickness:3px;text-underline-offset:6px">Read the case study</div>
    </div></div>`};
@@ -1011,51 +775,31 @@ const NOTE={now:'a name and a category',new:'a problem, results, a link'};
 function card(k){document.getElementById('cardbox').innerHTML=CARD[k];const n=document.getElementById('cardnote');n.textContent=NOTE[k];n.style.color=k==='now'?'var(--red)':'var(--amber-d)';document.querySelectorAll('[data-card]').forEach(b=>b.classList.toggle('on',b.dataset.card===k))}
 document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>card(b.dataset.card));card('now');
 
-/* direction tabs */
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.dpane').forEach(p=>p.classList.toggle('on',p.id==='d-'+b.dataset.d))});
-
-/* website concepts */
-const BTN='Book a 15-min call';
-const NAV=`<div class="nav"><img src="${I('logo-white.png')}" alt="Zolid"><span class="sp">Projects</span><span>How we work</span><span>About</span><span class="btn sm">${BTN}</span></div>`;
-const HERO=`<div class="hero" style="background-image:url(${I('z-lab.jpg')})">${NAV}<div class="in"><div class="h1">When standard solutions don't work, we design and build what does.</div><p>Custom products, machines and systems, from first sketch to a tested build. Led by founder Augusto Berg.</p><div class="acts"><span class="btn">${BTN}</span><span class="lnk">See the projects</span></div></div></div>`;
-const PROOF=`<div class="proof"><div><b>13+</b><span>years</span></div><div><b>2,100+</b><span>projects delivered</span></div><div><b>350+</b><span>clients</span></div><div><b>14</b><span>countries</span></div></div>`;
-const CASES=`<div class="cases">
-  <div class="case" style="background-image:url(${I('z-masi.jpg')})"><span class="tag">Healthcare</span><b>10 days</b><span>From idea to a working ventilator prototype. 275 delivered in Peru.</span><em>Read the MASI case</em></div>
-  <div class="case" style="background:#2C2F2D"><span class="tag">Manufacturing</span><b>−43%</b><span>Assembly time at MIRU, from 53 to 30 minutes.</span><em>Read the MIRU case</em></div>
-  <div class="case" style="background-image:url(${I('z-rack.jpg')})"><span class="tag">Commercial spaces</span><b>2 months</b><span>From idea to a working retractable LED rack.</span><em>Read the LED rack case</em></div>
- </div>`;
-const HOME=HERO+PROOF+`
-<div class="sec"><div class="sh"><div class="h2">Three problems no catalog could solve.</div></div>${CASES}</div>
-<div class="sec gray"><div class="h2">Two ways to start.</div>
- <div class="two"><div class="card"><div class="for">Not sure what you need yet</div><h5>Technical assessment</h5><p>We define the problem, the options and the best way forward. Quoted by hours.</p></div>
- <div class="card k"><div class="for">You know what has to exist</div><h5>Full development</h5><p>Design, engineering, prototypes, testing and build. One team for your project.</p></div></div></div>
-<div class="sec"><div class="how"><div class="ph" style="background-image:url(${I('z-team.jpg')})"></div><div><div class="h2">Built and tested in our own lab.</div>
- <ol><li><b>Understand</b>Questions first. What isn't working, and why.</li><li><b>Design and engineer</b>Mechanics, electronics and software.</li><li><b>Prototype and test</b>In our lab, in real conditions.</li><li><b>Build</b>Manufacture, install, hand over.</li></ol></div></div></div>
-<div class="sec dk"><div class="founder"><div class="ph" style="background-image:url(${I('z-augusto.jpg')})"></div><div><blockquote>"I start with questions, to find out what is really not working."</blockquote><cite><b>Augusto Berg Acosta</b>, founder. Draft quote, to approve.</cite></div></div></div>
-<div class="sec gray"><div class="h2">We also build for artists and brands.</div><div class="also"><div><div style="background-image:url(${I('z-violin2.jpg')})"></div><p>Electric violin</p></div><div><div style="background-image:url(${I('z-dress.jpg')})"></div><p>3D-printed dress</p></div><div><div style="background-image:url(${I('z-glass.jpg')})"></div><p>Glass live display</p></div><div><div style="background-image:url(${I('z-phone.jpg')})"></div><p>Concept telephone</p></div></div></div>
-<div class="cta"><div><div class="h2">Tell us what isn't working.</div><p>15 minutes with Augusto. No cost.</p></div><span class="btn ink">${BTN}</span></div>
-<div class="foot"><img src="${I('logo-white.png')}" alt="Zolid"><div><span>Zolid Design &amp; Engineering · Barcelona</span><span>Projects · How we work · About · Book a call</span></div></div>`;
-const MOB=`<div class="hero" style="background-image:url(${I('z-lab.jpg')})"><div class="top"><img src="${I('logo-white.png')}" alt=""><div class="burger"></div></div><div class="h1">When standard solutions don't work, we design and build what does.</div><p>Custom products, machines and systems. Led by Augusto Berg.</p><span class="btn">${BTN}</span><span class="lnk">See the projects</span></div>
-<div class="proof"><div><b>2,100+</b><span>projects</span></div><div><b>350+</b><span>clients</span></div><div><b>14</b><span>countries</span></div><div><b>13+</b><span>years</span></div></div>
-<div class="sec"><div class="h2">Three problems no catalog could solve.</div>
-<div class="case" style="background-image:url(${I('z-masi.jpg')})"><small>Healthcare</small><b>10 days</b><span>idea to working ventilator</span></div>
-<div class="case" style="background:#2C2F2D"><small>Manufacturing</small><b>−43%</b><span>assembly time at MIRU</span></div>
-<div class="case" style="background-image:url(${I('z-rack.jpg')})"><small>Commercial spaces</small><b>2 months</b><span>idea to working LED rack</span></div></div>
-<div class="sec gray"><div class="h2">Two ways to start.</div><div class="card"><h5>Technical assessment</h5><p>Define the problem and the way forward.</p></div><div class="card k"><h5>Full development</h5><p>Design, prototype, test and build.</p></div></div>
-<div style="height:70px"></div>`;
-const CASE=`<div class="nav solid"><img src="${I('logo-white.png')}" alt="Zolid"><span class="sp">Projects</span><span>How we work</span><span>About</span><span class="btn sm">${BTN}</span></div>
-<div class="art"><div class="h1">MASI: a working ventilator in 10 days.</div><div class="meta"><b>Industry</b> Healthcare<br><b>Where</b> Peru<br><b>Scope</b> Design, prototype, validation</div></div>
-<div class="bigph" style="background-image:url(${I('z-masi.jpg')})"></div>
-<div class="res3"><div><b>10 days</b><span>idea to working prototype</span></div><div><b>275</b><span>ventilators delivered</span></div><div><b>300+</b><span>patients in the clinical study</span></div></div>
-<div class="story">
- <h6>The problem</h6><p>COVID-19 left Peru short of ventilators. A device had to be designed and built locally, fast. <span class="draft">Detail to write with Augusto.</span></p>
- <h6>What we built</h6><p>An emergency ventilator, engineered and prototyped in our lab. <span class="draft">Key decisions and constraints, with Augusto.</span></p>
- <h6>The result</h6><p>A working prototype in 10 days, 275 units delivered and a clinical study with more than 300 patients.</p>
-</div>
-<div class="sec gray"><div class="h2">More cases</div><div class="next">
- <a><div class="im" style="background:#2C2F2D;display:grid;place-items:center;color:#F5AF2B;font-size:56px;font-weight:800;letter-spacing:-.05em">−43%</div><div class="tx"><span>Manufacturing</span><b>MIRU: assembly time cut by 43%</b></div></a>
- <a><div class="im" style="background-image:url(${I('z-rack.jpg')})"></div><div class="tx"><span>Commercial spaces</span><b>A retractable LED rack in two months</b></div></a></div></div>
-<div class="cta"><div><div class="h2">Facing a deadline standard equipment can't meet?</div><p>15 minutes with Augusto. No cost.</p></div><span class="btn ink">${BTN}</span></div>`;
+/* homepage concept */
+const ADV=[['Personalized Solutions','Custom products designed around each client’s specific needs.'],['Full Dedication','Dedicated specialist teams working on one project at a time.'],['Founder Involvement','Direct involvement of the founder throughout every project.'],['Reliable Delivery Times','Meeting agreed deadlines, backed by real project timelines and results.']];
+const PJ=[['MASI','10 days','Working prototype','275 ventilators • 300+ clinical study patients','z-masi-production.jpg','center'],['MIRU','4 months','Portable laboratory','−43% assembly time • Yield: 10% to 90%',null,''],['Electromechanical Rack','2 months','Working system','600 kg design load • 11 safety sensors','z-rack.jpg','top;background-size:110%']];
+const WORK=[['Technical Assessment','Scope and quotation'],['Development','Design, prototype, test'],['Manufacturing','When required'],['Implementation','When required: integrate and validate']];
+const OTH=[['Concept electric violin','z-violin2.jpg','center'],['3D-printed modular dress','z-dress.jpg','50% 22%'],['Concept telephone','z-phone.jpg','center;background-size:contain;background-repeat:no-repeat;background-color:#e9f3f5']];
+const ph=(p,l)=>p[4]?`<div class="ph" style="background-image:url(${I(p[4])});background-position:${p[5]}"></div>`:`<div class="ph phx">${l}</div>`;
+const CTA='Book a Call';
+const HOME=`<div class="nav"><img src="${I('logo-white.png')}" alt="Zolid"><span>Home</span><span>Services</span><span>Projects</span><span>About</span><span>EN / ES</span><span class="btn sm">${CTA}</span></div>
+<div class="hero"><div><div class="h1">When standard solutions don’t work, we design and build what does.</div><p>From concept to a tested product, with a dedicated team of specialists and direct involvement from our founder.</p><span class="btn">${CTA}</span></div><div class="ph" style="background-image:url(${I('z-lab.jpg')})"></div></div>
+<div class="figs"><div><b>13+</b><span>Years of experience</span></div><div><b>80+</b><span>Industries</span></div><div><b>14</b><span>Countries</span></div></div>
+<div class="sec gray"><div class="h2">Why work with Zolid?</div><div class="g4">${ADV.map(a=>`<div class="adv"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></div>
+<div class="sec"><div class="h2">Selected projects</div><div class="g3">${PJ.map(p=>`<div class="pj">${ph(p,p[0]+' project photograph (to be supplied)')}<div class="tx"><b>${p[0]}</b><strong>${p[1]}</strong><span>${p[2]}</span><small>${p[3]}</small><em>Read the case study</em></div></div>`).join('')}</div></div>
+<div class="sec gray"><div class="h2">How we work</div><div class="g4">${WORK.map((w,i)=>`<div class="stepx"><i>0${i+1}</i><b>${w[0]}</b><span>${w[1]}</span></div>`).join('')}</div></div>
+<div class="sec"><div class="h2">Other projects</div><div class="g3">${OTH.map(o=>`<div class="op"><div class="ph" style="background-image:url(${I(o[1])});background-position:${o[2]}"></div><b>${o[0]}</b></div>`).join('')}</div><span class="more k">View all projects →</span></div>
+<div class="sec dk"><div class="abt"><div class="ph" style="background-image:url(${I('z-augusto.jpg')})"></div><div><div class="h2">About us</div><h5>Augusto Berg | Founder of Zolid</h5><p>13+ years of experience in product development. Leading Zolid since 2014, working with clients and specialist teams.</p><span class="more">Learn more about Zolid →</span></div></div></div>
+<div class="sec gray"><div class="intl"><div><div class="h2">International experience</div><b>14 countries</b></div><div class="mapx">World map: confirmed countries only</div></div></div>
+<div class="sec dk"><div class="fin"><div><div class="h2">Tell us about your project.</div><p>15-minute call with Augusto</p></div><span class="btn">${CTA}</span></div></div>`;
+const MOB=`<div class="dk"><div class="top"><img src="${I('logo-white.png')}" alt="Zolid"><span>EN / ES &nbsp; Menu</span></div><div class="hero"><div class="ph" style="background-image:url(${I('z-lab.jpg')})"></div><div class="h1">When standard solutions don’t work, we design and build what does.</div><p>From concept to a tested product, with dedicated specialists and direct founder involvement.</p><span class="btn">${CTA}</span><div class="f"><span>13+ years</span><span>80+ industries</span><span>14 countries</span></div></div></div>
+<div class="sec gray"><div class="h2">Why work with Zolid?</div>${ADV.map(a=>`<div class="adv">${a[0]}</div>`).join('')}</div>
+<div class="sec"><div class="h2">Selected projects</div>${PJ.map(p=>`<div class="pj">${ph(p,'Photo to be supplied')}<div class="tx"><b>${p[0]}</b><strong>${p[1]}</strong></div></div>`).join('')}</div>
+<div class="sec gray"><div class="h2">How we work</div><ol>${WORK.map((w,i)=>`<li><i>0${i+1}</i>${w[0]}</li>`).join('')}</ol></div>
+<div class="sec"><div class="h2">Other projects</div><div class="o2">${OTH.slice(0,2).map(o=>`<div style="background-image:url(${I(o[1])});background-position:${o[2]}"></div>`).join('')}</div></div>
+<div class="sec dk"><div class="h2">About us</div><div class="ab"><div class="ph" style="background-image:url(${I('z-augusto.jpg')})"></div><div><b>Augusto Berg</b>Founder of Zolid<br>13+ years in product development</div></div><span class="lk">Learn more about Zolid</span></div>
+<div class="sec gray"><div class="h2">International experience</div><div class="mapx">World map | 14 countries</div></div>
+<div class="sec dk"><div class="h2">Tell us about your project.</div><span class="btn">${CTA}</span></div>`;
 
 function mount(id,cls,html,w,auto){
  const vp=document.getElementById(id);const sz=document.createElement('div');sz.className='sizer';
@@ -1078,38 +822,6 @@ function mount(id,cls,html,w,auto){
 }
 mount('vpHome','zw',HOME,1280,true);
 mount('vpMob','zm',MOB,375,true);
-document.getElementById('vpMob').parentElement.insertAdjacentHTML('beforeend','<div class="zm" style="position:absolute;inset:auto 0 0 0;width:auto;top:auto;background:transparent;transform:none;pointer-events:none"><div class="sticky"><span>Custom engineering</span><b>Book a call</b></div></div>');
-mount('vpAfter','zw',HERO+PROOF,1280,false);
-mount('vpCase','zw',CASE,1280,true);
-
-/* before/after slider */
-document.querySelectorAll('.ba input').forEach(r=>r.oninput=()=>r.parentElement.style.setProperty('--x',r.value+'%'));
-
-/* booking stepper */
-const B={step:0,ind:null,need:null,day:null,slot:null};
-const IND=['Manufacturing','Healthcare','Commercial spaces','Product company','Other'];
-const NEED=['A new product or machine','Improve existing equipment','Prototyping or testing','Not sure yet'];
-const DAYS=[['Mon','7'],['Tue','8'],['Wed','9'],['Thu','10'],['Fri','11']];
-const SLOTS=['09:30','11:00','16:00'];
-function stepper(){let body='',ok=true,lab='Continue';
- if(B.step===0){body=`<h5>Hi, I'm Augusto.</h5><div style="color:var(--muted);font-size:13px;line-height:1.45">A 30-second hello before you book.</div><div class="vid" style="background-image:url(${I('z-augusto-video.jpg')})"></div><div style="font-size:13px;line-height:1.45;color:var(--muted)">In 15 minutes we look at your challenge and agree the next step.</div>`}
- if(B.step===1){body=`<h5>Your project</h5><div class="q">Industry</div><div class="opts">${IND.map((x,i)=>`<button class="o ${B.ind===i?'on':''}" data-ind="${i}">${x}</button>`).join('')}</div><div class="q">What do you need?</div><div class="opts">${NEED.map((x,i)=>`<button class="o ${B.need===i?'on':''}" data-need="${i}">${x}</button>`).join('')}</div>`;ok=B.ind!==null&&B.need!==null}
- if(B.step===2){body=`<h5>Pick a time</h5><div class="q">December 2026</div><div class="cal">${DAYS.map((d,i)=>`<button class="${B.day===i?'on':''}" data-day="${i}">${d[0]}<br><b>${d[1]}</b></button>`).join('')}</div>${B.day!==null?`<div class="slots">${SLOTS.map((t,i)=>`<button class="${B.slot===i?'on':''}" data-slot="${i}">${t}</button>`).join('')}</div>`:''}<div class="q">Work email</div><input type="email" placeholder="name@company.com" aria-label="Work email">`;ok=B.day!==null&&B.slot!==null;lab='Book the call'}
- if(B.step===3){body=`<div class="done"><div class="ok">✓</div><h5>You're booked.</h5><div style="font-size:13px;color:var(--muted)">A calendar invite is on its way.</div><div class="sumr"><b>${DAYS[B.day][0]} ${DAYS[B.day][1]} Dec · ${SLOTS[B.slot]}</b><br>15 min with Augusto Berg<br>${IND[B.ind]} · ${NEED[B.need]}</div></div>`;lab='Start again'}
- document.getElementById('stepper').innerHTML=`<div class="bk"><div class="top"><img src="${I('logo-black.png')}" alt="Zolid"><span style="font-size:12.5px">${B.step>0&&B.step<3?'<button data-back>← Back</button>':'Book a call'}</span></div><div class="bar2">${[0,1,2,3].map(i=>`<i class="${i<=B.step?'on':''}"></i>`).join('')}</div><div class="body">${body}</div><div class="foot"><small>Step ${Math.min(B.step+1,4)} of 4</small><button data-next ${ok?'':'disabled'}>${lab}</button></div></div>`}
-document.getElementById('stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.ind!==undefined)B.ind=+d.ind;if(d.need!==undefined)B.need=+d.need;if(d.day!==undefined){B.day=+d.day;B.slot=null}if(d.slot!==undefined)B.slot=+d.slot;
- if(b.hasAttribute('data-back'))B.step--;
- if(b.hasAttribute('data-next')){if(B.step===3)Object.assign(B,{step:0,ind:null,need:null,day:null,slot:null});else B.step++}
- stepper()});
-stepper();
-
-/* gantt */
-(function(){const g=document.getElementById('gantt');const W=4;
- const rows=[['Kickoff, figures, photos, access',0,1,'you'],['Interview with Augusto',0.5,1,'you'],['Landing copy and wireframe',0.5,1.5,''],['Visual design, desktop and mobile',1.5,2.5,''],['Design approval',2.5,2.5,'ms'],['Three case studies',1.5,3,''],['Build in Framer, booking, analytics',2.5,3.5,''],['Tests and launch',3.5,4,''],['Launch',4,4,'ms']];
- let h='<div class="h">Work</div>'+Array.from({length:W},(_,i)=>`<div class="h">Week ${i+1}</div>`).join('');
- rows.forEach(([n,a,b,c])=>{h+=`<div class="n">${n}</div>`;h+=`<div class="c" style="grid-column:2 / span ${W}"><div class="b ${c}" style="left:${a/W*100}%;width:${Math.max(b-a,0)/W*100}%"></div></div>`});
- g.innerHTML=h})();
 </script>
 </body>
 </html>
