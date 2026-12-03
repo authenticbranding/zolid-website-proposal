@@ -590,7 +590,7 @@ h2.wide{max-width:30ch}
       <div><div class="subhead">Example of a potential search result</div><div class="serp">
         <div class="q">custom medical device prototype engineering</div>
         <div class="res gone"><div class="u">www.zoliddesign.com</div><div class="ti">Zolid Design &amp; Engineering</div><div class="de">Engineering solutions that move your ideas forward.</div></div>
-        <div class="res" style="border-top:1px solid #eee;margin-top:8px"><div class="u">www.zoliddesign.com › projects › masi-ventilator</div><div class="ti">MASI: a working ventilator in 10 days | Zolid</div><div class="de">How Zolid designed and built an emergency ventilator during COVID-19. 275 units delivered in Peru.</div></div>
+        <div class="res" style="border-top:1px solid #eee;margin-top:8px"><div class="u">www.zoliddesign.com › projects › masi-ventilator</div><div class="ti">MASI: Ventilator development and manufacturing | Zolid</div><div class="de">Ventilator development and manufacturing during COVID-19. Working prototype in 10 days. 275 units delivered in Peru.</div></div>
         <p class="hand" style="color:var(--amber-d);font-size:26px;margin-top:8px">one case study page can rank on its own</p>
       </div></div>
     </div>
@@ -796,7 +796,7 @@ const CARD={
    <div style="height:292px;background:url(${I('z-masi-production.jpg')}) center/cover" role="img" aria-label="MASI ventilator production facility"></div>
    <div style="padding:24px 32px 26px;flex:1;display:flex;flex-direction:column">
      <div style="font:700 14px Montserrat;color:#B97C0B">Healthcare · COVID-19</div>
-     <div style="font-weight:800;font-size:27px;letter-spacing:-.03em;line-height:1.1;margin-top:6px">MASI: Emergency ventilator development during COVID-19</div>
+     <div style="font-weight:800;font-size:27px;letter-spacing:-.03em;line-height:1.1;margin-top:6px">MASI: Ventilator development and manufacturing during COVID-19</div>
      <div style="margin-top:16px;background:#F5AF2B;border-radius:6px;padding:12px 18px;display:flex;align-items:center;gap:18px"><b style="font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap">10 days</b><span style="font-size:16px;font-weight:600;line-height:1.25">From initial concept to a working prototype</span></div>
      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
        <div><b style="font-size:30px;letter-spacing:-.04em">275</b><div style="font:400 14px Inter,sans-serif;color:#555">ventilators delivered in Peru</div></div>
@@ -810,7 +810,7 @@ document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>card(b.dataset
 
 /* homepage concept */
 const ADV=[['Personalized Solutions','Custom products designed around each client’s specific needs.'],['Full Dedication','Dedicated specialist teams working on one project at a time.'],['Founder Involvement','Direct involvement of the founder throughout every project.'],['Reliable Delivery Times','Meeting agreed deadlines, backed by real project timelines and results.']];
-const PJ=[['MASI','10 days','Working prototype','275 ventilators • 300+ clinical study patients','z-masi-production.jpg','center','Ventilator development and manufacturing during COVID-19'],['MIRU','4 months','Portable laboratory','−43% assembly time • Yield: 10% to 90%','z-miru.jpg','50% 46%','Development of new electrochromic technology'],['Electromechanical LED rack','2 months','Working system','600 kg design load • 11 safety sensors','z-rack-led.jpg','50% 40%','Custom-built system developed in a two month sprint']];
+const PJ=[['MASI','10 days','Working prototype','275 ventilators • 300+ clinical study patients','z-masi-production.jpg','center','Ventilator development and manufacturing during COVID-19'],['MIRU','4 months','','−43% assembly time • Yield: 10% to 90%','z-miru.jpg','50% 46%','Development of new electrochromic technology'],['Electromechanical LED rack','2 months','Working system','600 kg design load • 11 safety sensors','z-rack-led.jpg','50% 40%','Custom-built system developed in a two month sprint']];
 const ic=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),layers:ic('<path d="m12 4 9 4.7-9 4.7-9-4.7z"/><path d="m3 14 9 4.7 9-4.7"/>'),coins:ic('<ellipse cx="9" cy="6" rx="6" ry="2.6"/><path d="M3 6v5c0 1.4 2.7 2.6 6 2.6M15 6v3"/><ellipse cx="15" cy="12" rx="6" ry="2.6"/><path d="M9 12v5c0 1.4 2.7 2.6 6 2.6s6-1.200 6-2.6v-5"/>'),clock:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),swap:ic('<path d="M4 8h15l-3-3M20 16H5l3 3"/>'),pen:ic('<path d="m5 19 1-4L16 5l3 3L9 18z"/>'),fac:ic('<path d="M4 20V11l4 3v-3l4 3v-3l4 3V4h4v16z"/>'),wrench:ic('<path d="M14.500 6.500a4 4 0 0 1 5-2l-2.500 2.700 1.700 1.700L21.300 6.500a4 4 0 0 1-5.300 5L8 19.500a2 2 0 0 1-3-3l8-8a4 4 0 0 1 1.500-2z"/>'),arrow:ic('<path d="M4 12h16M14 6l6 6-6 6"/>')};
 const SCOPE=[['pen','Development','Design, engineering, prototyping and validation.'],['fac','Manufacturing','One-off products or production series.'],['wrench','Implementation','Installation, operational verification and user training, when required.']];
@@ -823,21 +823,21 @@ const ph=(p,l)=>p[4]?`<div class="ph" style="background-image:url(${I(p[4])});ba
 const CTA='Book a Call';
 const HOME=`<div class="nav"><img src="${I('logo-white.png')}" alt="Zolid"><span>Home</span><span>Services</span><span>Projects</span><span>About</span><span>EN / ES</span><span class="btn sm">${CTA}</span></div>
 <div class="hero"><div><div class="h1">When standard solutions don’t work, we design and build what does.</div><p>From concept to a tested product, with a dedicated team of specialists and direct involvement from our founder.</p><span class="btn">${CTA}</span></div>${vid('cover-car','hv')}</div>
-<div class="figs"><div><b>13+</b><span>Years of experience</span></div><div><b>80+</b><span>Industries</span></div><div><b>14</b><span>Countries</span></div></div>
+<div class="figs"><div><b>13+</b><span>Years of experience</span></div><div><b>80+</b><span>Industries</span></div><div><b>15</b><span>Countries</span></div></div>
 <div class="sec gray"><div class="h2">Why work with Zolid?</div><div class="g4">${ADV.map(a=>`<div class="adv"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></div>
-<div class="sec"><div class="h2">Selected projects</div><div class="g3">${PJ.map(p=>`<div class="pj">${ph(p,'')}<div class="tx"><b>${p[0]}</b><p>${p[6]}</p><strong>${p[1]}</strong><span>${p[2]}</span><small>${p[3]}</small><em>Read the case study</em></div></div>`).join('')}</div></div>
+<div class="sec"><div class="h2">Selected projects</div><div class="g3">${PJ.map(p=>`<div class="pj">${ph(p,'')}<div class="tx"><b>${p[0]}</b><p>${p[6]}</p><strong>${p[1]}</strong>${p[2]?`<span>${p[2]}</span>`:''}<small>${p[3]}</small><em>Read the case study</em></div></div>`).join('')}</div></div>
 <div class="sec dk"><div class="h2">How we work and quote projects</div>${QW}</div>
 <div class="sec"><div class="h2">Other projects</div><div class="g3">${OTH.map(o=>`<div class="op"><div class="ph" style="background-image:url(${I(o[1])});background-position:${o[2]}"></div><b>${o[0]}</b></div>`).join('')}</div><span class="more k">View all projects →</span></div>
 <div class="sec gray"><div class="abt"><div class="ph" style="background-image:url(${I('z-augusto.jpg')})"></div><div><div class="h2">About us</div><h5>Augusto Berg | Founder of Zolid</h5><p>13+ years of experience in product development. Leading Zolid since 2014, working with clients and specialist teams.</p><span class="more">Learn more about Zolid →</span></div></div></div>
-<div class="intl">${vid('world-map','mv')}<div class="it"><div class="h2">International experience</div><b>14 countries</b></div></div>
+<div class="intl">${vid('world-map','mv')}<div class="it"><div class="h2">International experience</div><b>15 countries</b></div></div>
 <div class="sec am"><div class="fin"><div><div class="h2">Tell us about your project.</div><p>15-minute call with Augusto</p></div><span class="btn">${CTA}</span></div></div>`;
-const MOB=`<div class="dk"><div class="top"><img src="${I('logo-white.png')}" alt="Zolid"><span>EN / ES &nbsp; Menu</span></div><div class="hero">${vid('cover-car','hv')}<div class="h1">When standard solutions don’t work, we design and build what does.</div><p>From concept to a tested product, with dedicated specialists and direct founder involvement.</p><span class="btn">${CTA}</span><div class="f"><span>13+ years</span><span>80+ industries</span><span>14 countries</span></div></div></div>
+const MOB=`<div class="dk"><div class="top"><img src="${I('logo-white.png')}" alt="Zolid"><span>EN / ES &nbsp; Menu</span></div><div class="hero">${vid('cover-car','hv')}<div class="h1">When standard solutions don’t work, we design and build what does.</div><p>From concept to a tested product, with dedicated specialists and direct founder involvement.</p><span class="btn">${CTA}</span><div class="f"><span>13+ years</span><span>80+ industries</span><span>15 countries</span></div></div></div>
 <div class="sec gray"><div class="h2">Why work with Zolid?</div>${ADV.map(a=>`<div class="adv">${a[0]}</div>`).join('')}</div>
 <div class="sec"><div class="h2">Selected projects</div>${PJ.map(p=>`<div class="pj">${ph(p,'')}<div class="tx"><b>${p[0]}</b><p>${p[6]}</p><strong>${p[1]}</strong></div></div>`).join('')}</div>
 <div class="sec dk"><div class="h2">How we work and quote projects</div>${QW}</div>
 <div class="sec"><div class="h2">Other projects</div><div class="o2">${OTH.slice(0,2).map(o=>`<div style="background-image:url(${I(o[1])});background-position:${o[2]}"></div>`).join('')}</div></div>
 <div class="sec gray"><div class="h2">About us</div><div class="ab"><div class="ph" style="background-image:url(${I('z-augusto.jpg')})"></div><div><b>Augusto Berg</b>Founder of Zolid<br>13+ years in product development</div></div><span class="lk">Learn more about Zolid</span></div>
-<div class="intl"><div class="it"><div class="h2">International experience</div><b>14 countries</b></div>${vid('world-map','mv')}</div>
+<div class="intl"><div class="it"><div class="h2">International experience</div><b>15 countries</b></div>${vid('world-map','mv')}</div>
 <div class="sec am"><div class="h2">Tell us about your project.</div><span class="btn">${CTA}</span></div>`;
 
 function mount(id,cls,html,w,auto){
