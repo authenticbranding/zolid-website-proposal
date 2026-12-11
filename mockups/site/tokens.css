@@ -1,0 +1,55 @@
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/jetbrains-mono-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/montserrat-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/montserrat-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(../../fonts/montserrat-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/montserrat-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/montserrat-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.5rem;
+  --text-display-s: clamp(2.25rem, 2.2vw + 1.4rem, 3.5rem); --text-display: clamp(2.25rem, 2.6vw + 1.3rem, 4rem);
+  --text-section: clamp(1.875rem, 1.5vw + 1.2rem, 2.875rem); --text-title: clamp(1.125rem, 0.4vw + 0.95rem, 1.375rem); --text-lead: clamp(1.0625rem, 0.3vw + 0.95rem, 1.25rem);
+  --text-figure: clamp(2.5rem, 2.4vw + 1.4rem, 4rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(58% 0.19 27); --color-success: oklch(62% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 96px; --section-gap: 128px; --section-gap-l: 160px;
+  --nav-h: 72px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif; --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace; --font-mono: var(--font-outlier);
+  --display-weight: 600;
+  --radius-card: 4px; --radius-media: 6px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.025em;
+  /* brand: charcoal #212322 and amber #F5AF2B, from the Zolid brand manual */
+  --brand-charcoal: oklch(25.4% 0.003 165);
+  --brand-amber: oklch(80.1% 0.156 77);
+  --color-media: oklch(19.2% 0.004 286);   /* the hero film's own black */
+  --color-map: oklch(24.5% 0.003 190);     /* the world-map film's own ground */
+  --color-on-media: oklch(96% 0.004 85);
+  --color-on-media-muted: oklch(76% 0.006 85);
+  --color-grid: color-mix(in oklab, var(--brand-charcoal) 7%, transparent);
+}
+
+/* Version A: workshop precision. Warm paper, charcoal type, amber as a sparing signal. */
+html[data-theme="a"] {
+  --color-paper: oklch(97.4% 0.005 85); --color-paper-2: oklch(94.4% 0.008 85); --color-paper-3: oklch(91% 0.011 84);
+  --color-ink: var(--brand-charcoal); --color-ink-2: oklch(35% 0.004 165); --color-muted: oklch(47% 0.008 100);
+  --color-rule: oklch(86.5% 0.01 87);
+  --color-accent: var(--brand-amber); --color-accent-ink: var(--brand-charcoal); --color-focus: oklch(42% 0.09 70);
+  --color-metric: var(--brand-charcoal);
+  --color-band: var(--brand-charcoal); --color-band-2: oklch(29.5% 0.003 165); --color-band-ink: oklch(96.5% 0.004 85); --color-band-muted: oklch(75% 0.007 90); --color-band-rule: oklch(38% 0.004 165);
+  --shadow-pop: 0 18px 40px -18px color-mix(in oklab, var(--brand-charcoal) 35%, transparent);
+}
+
+/* Version B: dark industrial. Charcoal pages, the work lit out of the dark, amber highlights. */
+html[data-theme="b"] {
+  --color-paper: var(--brand-charcoal); --color-paper-2: oklch(28.6% 0.003 165); --color-paper-3: oklch(31.5% 0.004 165);
+  --color-ink: oklch(95.6% 0.005 85); --color-ink-2: oklch(87% 0.006 85); --color-muted: oklch(74% 0.008 95);
+  --color-rule: oklch(37.5% 0.004 165);
+  --color-accent: var(--brand-amber); --color-accent-ink: var(--brand-charcoal); --color-focus: var(--brand-amber);
+  --color-metric: var(--brand-amber);
+  --color-band: oklch(20.4% 0.003 200); --color-band-2: oklch(24% 0.003 190); --color-band-ink: oklch(95.6% 0.005 85); --color-band-muted: oklch(74% 0.008 95); --color-band-rule: oklch(33% 0.004 190);
+  --shadow-pop: 0 24px 48px -20px color-mix(in oklab, black 70%, transparent);
+  color-scheme: dark;
+}

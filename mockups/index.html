@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zolid website concept: review</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+/* Hallmark · shape: review frame (app screen) · genre: modern-minimal · theme: brand (by request) · hero: kept · nav: one bar · footer: none · posture: restrained · v2.0.0 */
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(../fonts/montserrat-latin-500.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(../fonts/montserrat-latin-600.woff2) format('woff2')}
+:root {
+  --c-bg: oklch(90.5% 0.006 85); --c-bar: oklch(25.4% 0.003 165); --c-bar-2: oklch(31% 0.004 165); --c-bar-ink: oklch(96% 0.004 85); --c-bar-muted: oklch(72% 0.007 90);
+  --c-amber: oklch(80.1% 0.156 77); --c-charcoal: oklch(25.4% 0.003 165); --c-frame: oklch(18% 0.003 165); --c-ink: oklch(25.4% 0.003 165); --c-muted: oklch(45% 0.008 100);
+  --font: "Montserrat", ui-sans-serif, system-ui, sans-serif; --bar-h: 60px; --dur: 220ms; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; height: 100svh; display: flex; flex-direction: column; background: var(--c-bg); color: var(--c-ink); font-family: var(--font); font-weight: 500; font-size: 14px; }
+.bar { flex: none; height: var(--bar-h); display: flex; align-items: center; gap: 20px; padding: 0 20px; background: var(--c-bar); color: var(--c-bar-ink); }
+.bar img { height: 22px; width: auto; display: block; }
+.bar .title { color: var(--c-bar-muted); white-space: nowrap; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 6px; background: var(--c-bar-2); }
+.seg button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 4px; background: none; color: var(--c-bar-muted); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.seg button:hover { color: var(--c-bar-ink); }
+.seg button[aria-pressed="true"] { background: var(--c-amber); color: var(--c-charcoal); }
+.seg button:active { transform: scale(0.97); }
+.bar .end { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.bar a { color: var(--c-bar-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--c-amber); text-underline-offset: 0.3em; }
+:focus-visible { outline: 2px solid var(--c-amber); outline-offset: 2px; }
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px; overflow: hidden; position: relative; }
+.note { position: absolute; left: 20px; bottom: 8px; color: var(--c-muted); font-size: 12px; margin: 0; }
+.desk { width: 100%; height: 100%; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: var(--c-frame); box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--c-charcoal) 60%, transparent); }
+.desk .chrome { flex: none; height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 14px; color: var(--c-bar-muted); font-size: 12px; }
+.desk .chrome b { flex: 1; max-width: 520px; margin: 0 auto; text-align: center; font-weight: 500; background: var(--c-bar-2); border-radius: 5px; padding: 4px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk .vp { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--c-bg); }
+.desk iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; width: 1440px; }
+.mob { width: 414px; height: min(866px, 100%); padding: 12px; border-radius: 52px; background: var(--c-frame); box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--c-charcoal) 60%, transparent); }
+.mob .vp { width: 390px; height: 100%; border-radius: 40px; overflow: hidden; position: relative; background: var(--c-bg); transform-origin: 0 0; }
+.mob iframe { width: 390px; height: 100%; border: 0; display: block; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) { .bar .title, .bar .open { display: none; } .bar { gap: 10px; padding: 0 12px; } .stage { padding: 0; } .desk, .mob { border-radius: 0; padding: 0; width: 100%; height: 100%; } .mob .vp { width: 100%; border-radius: 0; } .mob iframe { width: 100%; } .note { display: none; } }
+@media (max-width: 560px) { .bar img { display: none; } .seg button { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="img/logo-white.png" alt="Zolid" width="59" height="22">
+  <span class="title">Website concept, December 2026</span>
+  <div class="seg" role="group" aria-label="Version">
+    <button type="button" data-v="a" aria-pressed="true">A. Light</button>
+    <button type="button" data-v="b" aria-pressed="false">B. Dark</button>
+  </div>
+  <div class="seg" role="group" aria-label="Device">
+    <button type="button" data-d="desk" aria-pressed="true">Desktop</button>
+    <button type="button" data-d="mob" aria-pressed="false">Mobile</button>
+  </div>
+  <div class="end"><a class="open" id="open" href="a/" target="_blank" rel="noopener">Open full page</a></div>
+</header>
+<main class="stage">
+  <div class="desk" id="desk"><div class="chrome" aria-hidden="true"><b id="url">zoliddesign.com</b></div><div class="vp" id="dvp"><iframe id="fd" title="Zolid website, desktop"></iframe></div></div>
+  <div class="mob" id="mob" hidden><div class="vp"><iframe id="fm" title="Zolid website, mobile"></iframe></div></div>
+  <p class="note">Prototype for review. Menus, filters, questions and the booking steps work; nothing is sent.</p>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+let v = q.get('v') === 'b' ? 'b' : 'a', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = location.hash || '#home';
+const fd = document.getElementById('fd'), fm = document.getElementById('fm');
+const PATHS = { home: '', services: 'services', projects: 'projects', about: 'about', book: 'book-a-call' };
+function frame() { return d === 'desk' ? fd : fm; }
+function load() {
+  const f = frame(), want = v + '/index.html' + route;
+  if (!f.src.endsWith(want)) f.src = want;
+  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
+  document.getElementById('desk').hidden = d !== 'desk';
+  document.getElementById('mob').hidden = d !== 'mob';
+  document.getElementById('open').href = v + '/' + route;
+  history.replaceState(null, '', `?v=${v}&d=${d}${route}`);
+  fit();
+}
+function fit() {
+  const vp = document.getElementById('dvp'), w = vp.clientWidth, h = vp.clientHeight, s = Math.min(1, w / 1440);
+  fd.style.transform = `scale(${s})`; fd.style.height = (h / s) + 'px';
+}
+function track(f) {
+  try {
+    const h = f.contentWindow.location.hash || '#home';
+    route = h; const p = h.slice(1).split('/');
+    document.getElementById('url').textContent = 'zoliddesign.com/' + [PATHS[p[0]] ?? p[0], p[1]].filter(Boolean).join('/');
+    history.replaceState(null, '', `?v=${v}&d=${d}${route}`);
+    document.getElementById('open').href = v + '/' + route;
+  } catch (e) {}
+}
+[fd, fm].forEach(f => f.addEventListener('load', () => { track(f); f.contentWindow.addEventListener('hashchange', () => track(f)); }));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-v],[data-d]'); if (!b) return;
+  track(frame());
+  if (b.dataset.v) { v = b.dataset.v; fd.removeAttribute('src'); fm.removeAttribute('src'); }
+  if (b.dataset.d) d = b.dataset.d;
+  load();
+});
+addEventListener('resize', fit);
+load();
+</script>
+</body>
+</html>
