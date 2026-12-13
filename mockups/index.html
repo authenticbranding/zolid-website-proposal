@@ -90,6 +90,9 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 .ccancel { border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--c-muted); cursor: pointer; }
 .csend { border: 0; border-radius: 6px; background: var(--c-charcoal); color: var(--c-bar-ink); font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
 .csend:disabled { opacity: .6; }
+@media (max-width: 1240px) { .bar .title { display: none; } }
+@media (max-width: 1040px) { .bar .open { display: none; } }
+.bar a.open { white-space: nowrap; }
 @media (max-width: 900px) { .panel { left: 8px; right: 8px; width: auto; } .cnt { padding: 0 10px; } }
 @media (max-width: 560px) { .cbt .lbl { display: none; } .cbt { padding: 0 9px; } .seg[aria-label="Device"] { display: none; } .bar .end { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
