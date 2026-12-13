@@ -6,7 +6,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 const P = k => PROJECTS.find(p => p.k === k);
 const C = k => CAPS.find(c => c.k === k);
-const src = n => IMG + n + '.jpg';
+const IV = '?v=7';
+const src = n => IMG + n + '.jpg' + IV;
 const pic = (n, alt, pos = '', cls = '', eager = false) =>
   `<img class="${cls}" src="${src(n)}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${pos ? ` style="object-position:${pos}"` : ''}>`;
 const vid = (n, label, cls = '') =>
@@ -96,7 +97,6 @@ function how(link = true) {
     <div class="how-top">
       <div class="head"><h2 id="h-how">From your challenge to a working solution.</h2>
       <p class="lead">Bring us an early concept, a technical brief or a problem you need to solve. We establish what the solution must do before defining how to develop it.</p></div>
-      <div class="how-media">${pic('rack-2', 'Technicians assembling the electromechanical rack on site', '50% 35%')}</div>
     </div>
     <ol class="steps">${STEPS.map(([t, x, opt]) => `<li><h3>${t}${opt ? '<sup aria-hidden="true">*</sup>' : ''}</h3><p>${x}</p></li>`).join('')}</ol>
     <div class="how-foot">
@@ -111,7 +111,7 @@ function how(link = true) {
 function otherCard(p, i = 0) {
   return `<li class="op" data-grp="${p.grp}" style="--i:${i}">
     <a href="#projects/${p.k}" class="op-a">
-      <div class="op-media">${pic(p.g || p.img[0], p.n, p.gpos || '')}</div>
+      <div class="op-media">${pic(p.g, p.n)}</div>
       <h3>${p.n}</h3>
       <p>${p.line}</p>
       ${p.credit ? `<p class="credit">${p.credit}</p>` : ''}
@@ -265,8 +265,12 @@ const VIEWS = {
     const c = C(p.cap);
     const i = PROJECTS.indexOf(p), nx = PROJECTS[(i + 1) % PROJECTS.length];
     const facts = [c ? `<a href="#services/${c.k}">${c.n}</a>` : 'Artistic collaboration', p.credit, p.concept ? 'Concept' : ''].filter(Boolean);
-    const heroImg = p.sel ? p.hero : (p.g || p.img[0]);
+    const heroImg = p.sel || p.g;
     const g = p.sel ? p.gal : p.img.slice(1);
+    const top = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">${p.n}</span></nav>
+          <h1>${p.n}</h1>
+          <p class="lead">${p.line}</p>
+          <p class="facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>`;
     const body = p.sel
       ? `<section class="sec case" aria-labelledby="h-case"><div class="container case-in">
           <h2 id="h-case" class="sr">The project</h2>
@@ -288,19 +292,16 @@ const VIEWS = {
         ${p.pubs.length ? `<ul class="pubs">${p.pubs.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="pubs-s">${s}</span><span class="pubs-t">${t}</span><i aria-hidden="true">↗</i></a></li>`).join('')}</ul>`
           : `<p class="vslot small-slot">Publications to be supplied by Zolid</p>`}
       </div></section>` : '';
-    return `<section class="case-hero" data-enter>
-        <div class="container">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">${p.n}</span></nav>
-          <h1>${p.n}</h1>
-          <p class="lead">${p.line}</p>
-          <p class="facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>
-        </div>
-        <div class="container">${wide(heroImg, p.n, p.gpos || '')}</div>
-      </section>` + body +
-      `<section class="sec gallery" aria-labelledby="h-gal"><div class="container">
+    const hero = p.sel
+      ? `<section class="case-hero" data-enter><div class="container case-top"><div class="case-tx">${top}</div>
+          <div class="case-pic scanin">${pic(heroImg, p.n, '', '', true)}<span class="scanin-l" aria-hidden="true"></span></div></div></section>`
+      : `<section class="case-hero" data-enter><div class="container">${top}</div>
+          <div class="container">${wide(heroImg, p.n)}</div></section>`;
+    const gal = g.length ? `<section class="sec gallery" aria-labelledby="h-gal"><div class="container">
         <h2 id="h-gal" class="sr">Gallery</h2>
-        <div class="gal g${Math.min(g.length, 4)}">${g.map((n, j) => `<figure style="--i:${j}">${pic(n, `${p.n}, image ${j + 2}`)}</figure>`).join('')}</div>
-      </div></section>` + media +
+        <div class="gal g${g.length > 2 ? 2 : 1}">${g.map((n, j) => `<figure style="--i:${j}">${pic(n, `${p.n}, image ${j + 2}`)}</figure>`).join('')}</div>
+      </div></section>` : '';
+    return hero + body + gal + media +
       `<section class="sec next" aria-label="More projects"><div class="container next-in">
         ${c ? `<a class="next-card" href="#services/${c.k}"><span>Related service</span><b>${c.n}</b></a>` : `<a class="next-card" href="#projects"><span>All work</span><b>Projects</b></a>`}
         <a class="next-card" href="#projects/${nx.k}"><span>Next project</span><b>${nx.n}</b></a>
@@ -318,7 +319,7 @@ const VIEWS = {
           <p class="lead">We are an international design and engineering company specializing in the development of custom products, machines and systems.</p>
           <p class="lead">We work on one project at a time, bringing together the right specialists for each challenge, with our founder directly involved throughout the entire development process.</p>
         </div>
-        <div class="ab-media scanin">${pic('about-hero', 'A Zolid technician in a hard hat and orange vest assembling a black steel frame', '50% 40%', '', true)}<span class="scanin-l" aria-hidden="true"></span></div>
+        <div class="ab-media scanin">${pic('about-hero', 'A Zolid technician in a hard hat and orange vest assembling a black steel frame', '', '', true)}<span class="scanin-l" aria-hidden="true"></span></div>
       </div></section>` +
       `<section class="sec team2 band" aria-labelledby="h-team"><div class="container">
         <div class="team2-top">

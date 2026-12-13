@@ -22,8 +22,8 @@ const CAPS = [
     hero: ['pd-hero', 'The MASI ventilator taken apart into its enclosure, screen, electronics and pneumatic module'],
     relH: 'Selected product development projects.',
     rel: [
-      { k: 'violin', n: 'Electric Violin', img: 'pd-violin', credit: 'By Lorenzo Bouroncle' },
-      { k: 'phone', n: 'Conceptual Phone', img: 'pd-phone' },
+      { k: 'violin', n: 'Electric Violin', img: 'g-violin', credit: 'By Lorenzo Bouroncle' },
+      { k: 'phone', n: 'Conceptual Phone', img: 'g-phone' },
       { k: 'masi', n: 'MASI', img: 'pd-masi', credit: 'Collaborative project' }
     ],
     proc: { h: 'From concept to production.', steps: [
@@ -47,7 +47,7 @@ const CAPS = [
     ],
     ex: ['rack', 'rebar-counter'], exl: [['rack', 'Electromechanical Rack System'], ['rebar-counter', 'Rebar Counter'], ['', 'ECU #2']],
     cta: 'Discuss your engineering challenge', seo: 'Custom Machine & System Development | Zolid',
-    hero: ['ce-hero', 'The retractable LED screen with the Zolid logo, lowered in a bank lobby', '50% 50%'],
+    hero: ['ce-hero', 'The retractable LED screen with the Zolid logo, lowered in a bank lobby'],
     relH: 'Selected custom engineering projects.',
     rel: [
       { k: 'rack', n: 'Electromechanical Rack System', line: 'Custom retractable LED screen mechanism.', img: 'ce-rack' },
@@ -93,7 +93,7 @@ const CAPS = [
     support: ['Proof-of-concept development', 'Test equipment', 'Iteration and validation, within the agreed scope'],
     ex: ['miru', 'totem'], exl: [['miru', 'MIRU'], ['totem', 'Totem Tech Display'], ['', 'ECU #1']],
     cta: 'Book a call', seo: 'Engineering Research & Development | Zolid',
-    hero: ['rd-hero', 'Two engineers inspecting an electrochromic glass panel lit from behind', '50% 40%'],
+    hero: ['rd-hero', 'Two engineers inspecting an electrochromic glass panel lit from behind'],
     relH: 'Related projects.',
     rel: [
       { k: 'miru', n: 'MIRU', line: 'Development and validation of electrochromic glass processes.', img: 'rd-miru' }
@@ -120,7 +120,7 @@ const PROJECTS = [
     challenge: 'During COVID-19 in Peru, the MASI team needed to develop a ventilator under urgent time and manufacturing constraints.',
     solution: 'Zolid contributed to the multidisciplinary development and manufacturing effort, from the first working prototype to series production.',
     results: [['10 days', 'to a working prototype'], ['275', 'ventilators delivered by the project team']],
-    hero: 'cs-masi-hero', gal: ['masi-2', 'masi-3', 'cs-masi-parts', 'masi-0'],
+    gal: ['cs-masi-row', 'pd-hero'],
     pubs: [
       ['ReVista, Harvard', 'MASI: the Peruvian ventilator', 'https://revista.drclas.harvard.edu/masi-the-peruvian-ventilator'],
       ['PUCP Repository', 'MASI project record, with Zolid Design among the partners', 'https://repositorio.pucp.edu.pe/index/handle/123456789/186930'],
@@ -128,7 +128,7 @@ const PROJECTS = [
       ['RPP', 'The delivery of the 275 MASI ventilators to the Ministry of Health', 'https://rpp.pe/peru/actualidad/coronavirus-en-peru-proyecto-masi-burocracia-y-crisis-politica-causaron-que-el-minsa-tardara-en-recoger-ventiladores-mecanicos-noticia-1313373'],
       ['PUCP Punto Edu', 'PUCP researchers publish an article about MASI in an Elsevier journal', 'https://puntoedu.pucp.edu.pe/en/pucp-pride/masi-ventilators-pucp-researchers-publish-an-article-about-this-project-in-a-journal-by-elsevier/']
     ],
-    img: ['masi-1', 'masi-0', 'masi-2', 'masi-3', 'masi-5'], pos: ['50% 50%', '50% 45%']
+    img: []
   },
   {
     k: 'miru', n: 'MIRU', cap: 'research-development', sel: 'sel-miru',
@@ -139,12 +139,12 @@ const PROJECTS = [
     challenge: 'Develop and optimise electrochromic glass technology. Initial assembly took 53 minutes and satisfactory yield was 10%.',
     solution: 'Zolid developed the glass technology and built a portable laboratory to adapt to the working environment and support the project.',
     results: [['10% to 90%', 'satisfactory yield'], ['−43%', 'assembly time, 53 to 30 minutes'], ['−67%', 'particle count, 12 to 4 in a 30 × 30 cm test area']],
-    hero: 'miru-2', gal: ['miru-1', 'miru-3', 'miru-4', 'rd-2'],
+    gal: ['gal-miru', 'gal-rd-2', 'gal-rd-3', 'gal-rd-4'],
     pubs: [
       ['Business Wire', 'Miru working to scale dynamic electrochromic window technology in collaboration with Glaston', 'https://www.businesswire.com/news/home/20250128718666/en/Miru-Working-to-Scale-Dynamic-Electrochromic-Window-Technology-in-Collaboration-with-Glaston'],
       ['Glass on Web', 'Glaston and Miru join forces to advance electrochromic window technology', 'https://www.glassonweb.com/news/glaston-and-miru-join-forces-advance-electrochromic-window-technology']
     ],
-    img: ['miru-0', 'miru-2', 'miru-1', 'miru-3', 'miru-4'], pos: ['50% 42%', '50% 50%']
+    img: []
   },
   {
     k: 'rack', n: 'Electromechanical Rack System', cap: 'custom-engineering', sel: 'sel-rack',
@@ -155,42 +155,42 @@ const PROJECTS = [
     challenge: 'A bank needed an LED screen rack for the 19th floor of its headquarters, in a seismic region.',
     solution: 'Zolid developed the rack for the specified load, integrated 11 safety sensors, installed it on site and trained the client’s team.',
     results: [['2 months', 'to an operational system'], ['600 kg', 'design load'], ['11', 'safety sensors']],
-    hero: 'cs-rack-hero', gal: ['ce-1', 'ce-2', 'ce-3', 'ce-5'],
+    gal: ['gal-rack-1', 'gal-rack-2', 'gal-rack-3', 'gal-rack-5'],
     pubs: [],
-    img: ['rack-0', 'rack-1', 'rack-4', 'rack-2', 'rack-3'], pos: ['50% 50%', '50% 40%']
+    img: []
   },
   { k: 'tech-simulator', n: 'Tech Simulator', cap: 'technology-integration', grp: 'technology', g: 'g-tech-simulator',
     line: 'Portable aluminium cabin showcasing automotive glass technologies.',
     lead: 'A portable aluminium cabin for demonstrating automotive glass technologies, including switchable glass, head-up displays and ambient lighting.',
-    img: ['tech-simulator-0', 'tech-simulator-1', 'tech-simulator-2', 'tech-simulator-3', 'tech-simulator-4'] },
+    img: ['g-tech-simulator', 'ti-1', 'ti-2', 'ti-3', 'ti-4'] },
   { k: 'violin', n: 'Electric Violin', cap: 'product-development', grp: 'product', credit: 'By Lorenzo Bouroncle', g: 'g-violin',
     line: 'Customisable electric violin with interchangeable bridge materials.',
     lead: 'A customisable electric violin with a replaceable bridge for exploring different sound characteristics.',
-    img: ['esda-0', 'esda-1', 'esda-2', 'esda-3'] },
+    img: [] },
   { k: 'tech-display', n: 'Tech Display V1', cap: 'technology-integration', grp: 'technology', g: 'g-tech-display',
     line: 'Portable wireless display for switchable glass technology.',
     lead: 'A portable wireless display showcasing switchable glass technology, with a simple on and off interface and a detachable module.',
-    img: ['tech-display-0', 'tech-display-1', 'tech-display-2', 'tech-display-3', 'tech-display-4'] },
+    img: [] },
   { k: 'rebar-counter', n: 'Rebar Counter', cap: 'custom-engineering', grp: 'engineering', g: 'g-rebar',
     line: 'Image-capture device for automatically counting bundles of construction rebars.',
     lead: 'A device that uses image capture to count bundles of construction rebars automatically and integrates with warehouse management software.',
-    img: ['rebar-counter-0', 'rebar-counter-1', 'rebar-counter-2', 'rebar-counter-3'] },
+    img: [] },
   { k: 'totem', n: 'Totem Tech Display', cap: 'research-development', grp: 'technology', g: 'g-totem',
     line: 'Portable integrated platform for benchmarking and demonstrating glass technologies.',
     lead: 'A portable all-in-one platform for benchmarking and demonstrating glass technologies, with multi-voltage capability.',
-    img: ['totem-0', 'totem-1', 'totem-2', 'totem-3'] },
+    img: [] },
   { k: 'phone', n: 'Conceptual Phone', cap: 'product-development', grp: 'product', concept: true, g: 'g-phone',
     line: 'Wired phone concept encouraging more deliberate listening and speaking.',
     lead: 'A wired phone concept that encourages more deliberate conversations, through one-at-a-time listening or speaking.',
-    img: ['phone-0', 'phone-1', 'phone-2', 'phone-3'] },
+    img: [] },
   { k: 'layo', n: 'Layo Mall Mascot', cap: '', grp: 'artistic', credit: 'With Jaime Álvarez', g: 'g-layo',
     line: 'Sculptural project for Real Plaza Puruchuco.',
     lead: 'A sculptural project for Real Plaza Puruchuco, in collaboration with Jaime Álvarez.',
-    img: ['layo-0', 'layo-1', 'layo-2'] },
-  { k: 'dress', n: '3D Printed Dress', cap: '', grp: 'artistic', credit: 'With Genaro Rivas', g: 'g-dress', gpos: '50% 25%',
+    img: [] },
+  { k: 'dress', n: '3D Printed Dress', cap: '', grp: 'artistic', credit: 'With Genaro Rivas', g: 'g-dress',
     line: 'Modular 3D-printed garment combining fashion and digital fabrication.',
     lead: 'A modular 3D-printed garment combining fashion and digital fabrication, in collaboration with Genaro Rivas.',
-    img: ['dress-0', 'dress-1', 'dress-2', 'dress-3'] }
+    img: [] }
 ];
 const OTHER_ORDER = ['tech-simulator', 'violin', 'tech-display', 'rebar-counter', 'totem', 'phone', 'layo', 'dress'];
 const GROUPS = [['all', 'All'], ['technology', 'Technology'], ['engineering', 'Engineering'], ['product', 'Product'], ['artistic', 'Artistic']];
@@ -248,11 +248,4 @@ const CABIN = [
   { f: 'stage/s3-cad.jpg', n: 'CAD model', s: 'CAD' },
   { f: 'stage/s4-proto.jpg', n: 'Prototype', s: 'Prototype' },
   { f: 'stage/s5-built.jpg', n: 'Built', s: 'Built' }
-];
-/* one picture per step of the method: the cabin as a sketch and taken apart, then two real projects */
-const STEP_IMG = [
-  ['stage/s1-sketch.jpg', 'The cabin as a first concept sketch'],
-  ['stage/exploded.jpg', 'The cabin taken apart into its frame, panels and modules'],
-  ['masi-1.jpg', 'MASI ventilators on the production line'],
-  ['ce-3.jpg', 'Technicians integrating the LED modules with the rack on site']
 ];

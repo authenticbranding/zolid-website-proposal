@@ -30,11 +30,9 @@ function capsA() {
       </div>
       <div class="sw-panels">
         ${CAPS.map((c, i) => {
-          const ex = c.ex.map(P);
           return `<div class="sw-panel" role="tabpanel" id="p-${c.k}" aria-labelledby="t-${c.k}"${i ? ' hidden' : ''}>
             <div class="sw-media">
               <a href="#services/${c.k}" class="sw-big">${pic(c.img, c.n)}<span class="tag">${c.n}</span></a>
-              <a href="#projects/${ex[0].k}" class="sw-small">${pic(ex[0].g || ex[0].sel, ex[0].n)}<span class="tag">${ex[0].n}</span></a>
             </div>
             <div class="sw-tx">
               <p class="lead">${c.intro || c.h1}</p>
@@ -56,12 +54,12 @@ function casesA() {
     <div class="head split-head"><h2 id="h-sel">Three challenges. Three working solutions.</h2><p class="lead">See how specific technical challenges became functional solutions, with results you can measure.</p></div>
     <div class="cs-wrap">
       <div class="cs-media" aria-hidden="true">
-        ${s.map((p, i) => `<div class="cs-frame${i === 0 ? ' on' : ''}" data-i="${i}">${pic(p.img[0], '', p.pos ? p.pos[0] : '')}</div>`).join('')}
+        ${s.map((p, i) => `<div class="cs-frame${i === 0 ? ' on' : ''}" data-i="${i}">${pic(p.sel, '')}</div>`).join('')}
         <span class="brk"><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="cs-list">
         ${s.map((p, i) => `<article class="case-item" data-i="${i}">
-          <div class="ci-m">${pic(p.img[0], p.n, p.pos ? p.pos[0] : '')}</div>
+          <div class="ci-m">${pic(p.sel, p.n)}</div>
           <p class="metric"><b>${p.metric[0]}</b><span>${p.metric[1]}</span></p>
           <h3>${p.n}</h3>
           <p class="ci-text">${p.card}</p>
@@ -80,8 +78,7 @@ function howA() {
   <div class="container">
     <div class="head split-head"><h2 id="h-how">From your challenge to a working solution.</h2>
       <p class="lead">Bring us an early concept, a technical brief or a problem you need to solve. We establish what the solution must do before defining how to develop it.</p></div>
-    <ol class="steps steps-pic">${STEPS.map(([t, x, opt], i) => `<li>
-      <figure class="step-pic">${`<img src="${IMG}${STEP_IMG[i][0]}" alt="${STEP_IMG[i][1]}" loading="lazy" decoding="async">`}</figure>
+    <ol class="steps">${STEPS.map(([t, x, opt]) => `<li>
       <h3>${t}${opt ? '<sup aria-hidden="true">*</sup>' : ''}</h3><p>${x}</p></li>`).join('')}</ol>
     <div class="how-foot">
       <p class="note"><sup>*</sup> When required by the agreed scope.</p>

@@ -73,7 +73,7 @@ function casesB() {
   return `<section class="bx" data-sc-act="pin" data-sc-span="4.5" aria-labelledby="h-sel">
   <h2 id="h-sel" class="visually-hidden">Three challenges. Three working solutions.</h2>
   <div class="bx-stage" data-sc-stage>
-    ${s.map((p, i) => `<div class="bx-media"${i ? ` data-sc-reveal="${i === 1 ? 'left' : 'up'}" data-sc-reveal-at="${(i * w - 0.07).toFixed(2)} ${(i * w + 0.05).toFixed(2)}"` : ''}>${pic(p.img[0], p.n, p.pos ? p.pos[0] : '')}</div>`).join('')}
+    ${s.map((p, i) => `<div class="bx-media"${i ? ` data-sc-reveal="${i === 1 ? 'left' : 'up'}" data-sc-reveal-at="${(i * w - 0.07).toFixed(2)} ${(i * w + 0.05).toFixed(2)}"` : ''}>${pic(p.sel, p.n)}</div>`).join('')}
     <div class="bx-scrim" aria-hidden="true"></div>
     <p class="bx-kicker" data-sc-cue="0 1 0 0.06">Three challenges. Three working solutions.</p>
     ${s.map((p, i) => {
@@ -95,8 +95,7 @@ function howB() {
   <div class="container">
     <div class="bm-head"><h2 id="h-how" data-sc-in>From your challenge to a working solution.</h2>
       <p class="lead" data-sc-in>Bring us an early concept, a technical brief or a problem you need to solve. We establish what the solution must do before defining how to develop it.</p></div>
-    <ol class="bm-steps" data-sc-in data-sc-stagger="110">${STEPS.map(([t, x, opt], i) => `<li>
-      <figure><img src="${IMG}${STEP_IMG[i][0]}" alt="${STEP_IMG[i][1]}" loading="lazy" decoding="async"></figure>
+    <ol class="bm-steps" data-sc-in data-sc-stagger="110">${STEPS.map(([t, x, opt]) => `<li>
       <h3>${t}${opt ? '<sup aria-hidden="true">*</sup>' : ''}</h3><p>${x}</p></li>`).join('')}</ol>
     <div class="how-foot">
       <p class="note"><sup>*</sup> When required by the agreed scope.</p>
@@ -114,7 +113,7 @@ function othersB() {
     ${filterBar('ops', GROUPS)}
     <div class="bo-wrap" data-sc-spotlight>
       <ul class="bo-list" id="ops">${OTHER_ORDER.map(k => { const p = P(k); return `<li class="op" data-grp="${p.grp}">
-        <a href="#projects/${p.k}" data-pv="${p.g || p.img[0]}"><span class="bo-n">${p.n}</span><span class="bo-l">${p.line}</span><span class="bo-g mono">${(GROUPS.find(g => g[0] === p.grp) || ['', ''])[1]}</span></a></li>`; }).join('')}</ul>
+        <a href="#projects/${p.k}" data-pv="${p.g}"><span class="bo-n">${p.n}</span><span class="bo-l">${p.line}</span><span class="bo-g mono">${(GROUPS.find(g => g[0] === p.grp) || ['', ''])[1]}</span></a></li>`; }).join('')}</ul>
       <div class="bo-pv" aria-hidden="true"><img alt="" decoding="async"></div>
     </div>
     <div class="sec-foot">${more('#projects', 'Explore all projects')}</div>
