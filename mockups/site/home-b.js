@@ -169,8 +169,8 @@ window.homeMount = () => {
   const wrap = $('.bo-wrap');
   if (wrap) {
     const pv = $('.bo-pv', wrap), img = $('img', pv);
-    const show = a => { if (!a) return; img.src = src(a.dataset.pv); img.alt = ''; };
-    show($('[data-pv]', wrap));
+    const show = a => { if (!a) return; img.src = src(a.dataset.pv); img.alt = ''; wrap.querySelectorAll('[data-pv]').forEach(x => x.classList.toggle('on', x === a)); };
+    show($('li:not([hidden]) [data-pv]', wrap));
     wrap.addEventListener('pointerover', e => show(e.target.closest('[data-pv]')));
     wrap.addEventListener('focusin', e => show(e.target.closest('[data-pv]')));
   }
