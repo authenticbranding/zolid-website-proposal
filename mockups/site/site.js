@@ -38,15 +38,15 @@ function figures(extra = '') {
 </section>`;
 }
 
+const exLinks = c => c.exl.map(([k, n]) => k ? `<a href="#projects/${k}">${n}</a>` : `<span>${n}</span>`).join(', ');
 function capCard(c, i) {
-  const ex = c.ex.map(P);
-  return `<li class="cap">
+  return `<li class="cap" style="--i:${i}">
     <a class="cap-link" href="#services/${c.k}" aria-label="${c.n}"></a>
-    <div class="cap-media">${ex.map(p => pic(p.img[1], p.n)).join('')}</div>
+    <div class="cap-media">${pic(c.img, c.n)}</div>
     <div class="cap-tx">
       <h3>${c.n}</h3>
       <p>${c.line}</p>
-      <p class="ex">Examples: ${ex.map(p => `<a href="#projects/${p.k}">${p.n}</a>`).join(', ')}</p>
+      <p class="ex">Examples: ${exLinks(c)}</p>
     </div>
   </li>`;
 }
@@ -70,26 +70,22 @@ function why() {
 </section>`;
 }
 
-function selCard(p, lead = false) {
-  return `<article class="sel ${lead ? 'lead-card' : ''}">
-    <a class="sel-link" href="#projects/${p.k}" aria-label="${p.n} case study"></a>
-    <div class="sel-media">${pic(p.img[0], p.n, p.pos ? p.pos[0] : '')}</div>
-    <div class="sel-tx">
-      <p class="metric"><b>${p.metric[0]}</b><span>${p.metric[1]}</span></p>
-      <h3>${p.n}</h3>
-      <p>${p.card}</p>
-      <span class="more">View case study</span>
-    </div>
+/* the selected project card: 4:5 picture, the main figure, its meaning, name, story, one link */
+function selCard(p, i = 0) {
+  return `<article class="sel3-card" style="--i:${i}">
+    <a class="sel3-media" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(p.sel, '')}</a>
+    <p class="sel3-m"><b>${p.metric[0]}</b><span>${p.metric[1]}</span></p>
+    <h3><a href="#projects/${p.k}">${p.n}</a></h3>
+    <p class="sel3-b">${p.body}</p>
+    <a class="go" href="#projects/${p.k}" aria-label="View the ${p.n} case study">View case study <i aria-hidden="true">↗</i></a>
   </article>`;
 }
-
-function selected() {
-  const s = PROJECTS.filter(p => p.sel);
-  return `<section class="sec selected" aria-labelledby="h-sel">
+function selected(h = 'Selected projects.', sub = 'Three projects with documented results.', foot = false) {
+  return `<section class="sec sel3 band" aria-labelledby="h-sel">
   <div class="container">
-    <div class="head split-head"><h2 id="h-sel">Three challenges. Three working solutions.</h2><p class="lead">See how specific technical challenges became functional solutions, with results you can measure.</p></div>
-    <div class="sels">${s.map((p, i) => selCard(p, i === 0)).join('')}</div>
-    <div class="sec-foot">${more('#projects', 'Explore all projects')}</div>
+    <div class="head stack"><h2 id="h-sel">${h}</h2><p class="lead">${sub}</p></div>
+    <div class="sel3-grid">${PROJECTS.filter(p => p.sel).map(selCard).join('')}</div>
+    ${foot ? `<div class="sec-foot">${more('#projects', 'Explore all projects')}</div>` : ''}
   </div>
 </section>`;
 }
@@ -112,15 +108,21 @@ function how(link = true) {
 </section>`;
 }
 
-function otherCard(p) {
-  return `<li class="op" data-grp="${p.grp}">
+function otherCard(p, i = 0) {
+  return `<li class="op" data-grp="${p.grp}" style="--i:${i}">
     <a href="#projects/${p.k}" class="op-a">
-      <div class="op-media">${pic(p.img[0], p.n)}</div>
+      <div class="op-media">${pic(p.g || p.img[0], p.n, p.gpos || '')}</div>
       <h3>${p.n}</h3>
       <p>${p.line}</p>
       ${p.credit ? `<p class="credit">${p.credit}</p>` : ''}
     </a>
   </li>`;
+}
+/* a related-project card on a service page: its own picture, and a link only when the project has a page */
+function relCard(r, i) {
+  const p = r.k ? P(r.k) : null;
+  const inner = `<div class="op-media">${pic(r.img, r.n)}</div><h3>${r.n}</h3>${r.line ? `<p>${r.line}</p>` : ''}${r.credit ? `<p class="credit">${r.credit}</p>` : ''}`;
+  return `<li class="op" style="--i:${i}">${p ? `<a href="#projects/${p.k}" class="op-a">${inner}</a>` : `<div class="op-a">${inner}</div>`}</li>`;
 }
 function filterBar(id, groups) {
   return `<div class="filter" role="group" aria-label="Filter projects" data-for="${id}">${groups.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>`;
@@ -128,9 +130,9 @@ function filterBar(id, groups) {
 function others(withFoot = true) {
   return `<section class="sec others" aria-labelledby="h-oth">
   <div class="container">
-    <div class="head split-head"><h2 id="h-oth">Engineering in its many forms.</h2><p class="lead">Explore Zolid’s work across industrial engineering, technology, product development and artistic collaborations.</p></div>
+    <div class="head stack"><h2 id="h-oth">Engineering in its many forms.</h2><p class="lead">A selection of projects across different industries, technologies and disciplines.</p></div>
     ${filterBar('ops', GROUPS)}
-    <ul class="ops" id="ops">${OTHER_ORDER.map(k => otherCard(P(k))).join('')}</ul>
+    <ul class="ops" id="ops">${OTHER_ORDER.map((k, i) => otherCard(P(k), i)).join('')}</ul>
     ${withFoot ? `<div class="sec-foot">${more('#projects', 'Explore all projects')}</div>` : ''}
   </div>
 </section>`;
@@ -162,16 +164,17 @@ function aboutHome() {
 </section>`;
 }
 
-function world(body = 'From medical technology in Peru to electrochromic technology development for a client in Finland, we adapt our approach to the requirements of each project, wherever it takes us.') {
-  return `<section class="world" aria-labelledby="h-world">
-  <div class="container world-in">
-    <div class="world-tx">
-      <h2 id="h-world">Engineering across borders.</h2>
-      <p>${body}</p>
-      <p class="world-n"><b>15</b><span>countries</span></p>
-    </div>
+/* the world: the map with no background, light ink on the dark version and dark ink on the light one */
+const MAP = () => THEME === 'b' ? 'map-light-ink' : 'map-dark-ink';
+function world(stats = false) {
+  return `<section class="world2" aria-labelledby="h-world">
+  <div class="container world2-in">
+    <h2 id="h-world">Engineering across borders.</h2>
+    <p class="lead">Developing custom solutions for different industries and markets around the world.</p>
+    ${stats ? `<dl class="stats">${STATS.map(([n, l], i) => `<div style="--i:${i}"><dd data-count="${n}">${n}</dd><dt>${l}</dt></div>`).join('')}</dl>`
+      : `<p class="world2-n"><b data-count="15">15</b><span>countries</span></p>`}
+    <figure class="world2-map"><img src="${IMG}${MAP()}.png" alt="World map marking the countries where Zolid has delivered projects: Canada, USA, Mexico, Costa Rica, Peru, Bolivia, Brazil, Spain, France, Belgium, Germany, Switzerland, Italy, Finland and China" loading="lazy" decoding="async" width="2000" height="918"></figure>
   </div>
-  <div class="world-media">${vid('world-map', 'World map with the countries where Zolid has delivered projects')}</div>
 </section>`;
 }
 
@@ -205,6 +208,20 @@ function pageHead(h1, lead, extra = '', crumbs = '') {
 }
 
 /* ---------------- views ---------------- */
+const CUSTOM = ['Looking for a custom solution?', 'Tell us what you need. Book a 15-minute call with our founder to explore how we can bring your idea to life.', 'Book a 15-minute call'];
+const wide = (n, alt, pos = '') => `<div class="scanin">${pic(n, alt, pos, 'wide', true)}<span class="scanin-l" aria-hidden="true"></span></div>`;
+const num = i => String(i + 1).padStart(2, '0');
+
+/* a process told in pictures: numbered steps, arrows between them where the order is the point */
+function proc(pr, id = 'h-proc') {
+  return `<section class="sec proc-sec" aria-labelledby="${id}"><div class="container">
+    <div class="head stack"><h2 id="${id}">${pr.h}</h2>${pr.sub ? `<p class="lead">${pr.sub}</p>` : ''}</div>
+    <ol class="proc n${pr.steps.length}${pr.arrows ? ' arrows' : ''}">${pr.steps.map(([im, t, x], i) => `<li style="--i:${i}">
+      <figure class="proc-pic">${pic(im, t)}</figure>
+      <p class="proc-n">${num(i)}</p><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
+  </div></section>`;
+}
+
 const VIEWS = {
   home: () => window.homeView ? homeView() : heroHome() + figures() + develop() + why() + selected() + how() + others() + testimonials() + aboutHome() + world() + faq() + close(),
 
@@ -212,40 +229,44 @@ const VIEWS = {
     'Develop a new product, a specialised machine or a functional prototype with the engineering expertise your project requires. We support the agreed stages, from assessment to implementation.',
     `<div class="acts">${btn('#book', 'Book a call')}</div>`) +
     `<section class="sec svc-caps" aria-labelledby="h-svc"><div class="container">
-      <div class="head split-head"><h2 id="h-svc">Choose your capability.</h2><p class="lead">Four overlapping entry points, not four departments.</p></div>
+      <div class="head stack"><h2 id="h-svc">Choose your capability.</h2><p class="lead">From developing new products to solving specific technical challenges, we adapt our expertise to the requirements of your project.</p></div>
       <ol class="caps">${CAPS.map(capCard).join('')}</ol></div></section>` +
     `<section class="sec stages" aria-labelledby="h-stg"><div class="container">
-      <div class="head split-head"><h2 id="h-stg">The delivery process.</h2><p class="lead">Start at the stage you need. Manufacturing and implementation join when the scope calls for them.</p></div>
-      <ol class="rows stage-rows">${STAGES.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>` +
-    faq(FAQ.slice(2)) + close(),
+      <div class="head stack"><h2 id="h-stg">The delivery process.</h2><p class="lead">Start at the stage you need. Manufacturing and implementation join when the scope calls for them.</p></div>
+      <ol class="rows stage-rows">${STAGES.map(([t, x], i) => `<li style="--i:${i}"><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>` +
+    faq() + close(...CUSTOM),
 
   service: k => {
     const c = C(k) || CAPS[0];
-    const lead = c.ex.map(P)[0];
+    const sup = c.cols
+      ? `<section class="sec support" aria-labelledby="h-sup"><div class="container">
+          <div class="head stack"><h2 id="h-sup">What we can support.</h2></div>
+          <ol class="cols4">${c.cols.map(([t, x], i) => `<li style="--i:${i}"><p class="proc-n">${num(i)}</p><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>`
+      : `<section class="sec support" aria-labelledby="h-sup"><div class="container support-in">
+          <div class="head"><h2 id="h-sup">What we can support.</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ''}</div>
+          <ol class="rows">${c.support.map(s => `<li><h3>${s}</h3></li>`).join('')}</ol></div></section>`;
+    const cl = c.close || ['Have a similar challenge?', 'Tell Augusto what needs to work. A 15-minute call is enough to find the next step.', c.cta];
     return pageHead(c.n, c.h1, `<div class="acts">${btn('#book', c.cta)}</div>`,
       `<a href="#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">${c.n}</span>`) +
-      `<section class="svc-hero"><div class="container">${pic(lead.img[0], lead.n, lead.pos ? lead.pos[0] : '', 'wide', true)}</div></section>` +
-      `<section class="sec support" aria-labelledby="h-sup"><div class="container support-in">
-        <div class="head"><h2 id="h-sup">What we can support.</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ''}</div>
-        <ol class="rows">${c.support.map(s => `<li><h3>${s}</h3></li>`).join('')}</ol></div></section>` +
+      `<section class="svc-hero"><div class="container">${wide(c.hero[0], c.hero[1], c.hero[2] || '')}</div></section>` +
+      sup +
       `<section class="sec related" aria-labelledby="h-rel"><div class="container">
-        <div class="head split-head"><h2 id="h-rel">Related projects.</h2><p class="lead">Work that shows this capability in practice.</p></div>
-        <ul class="ops n${c.proof.length}">${c.proof.map(k2 => otherCard(P(k2))).join('')}</ul></div></section>` +
-      how(false) + faq(FAQ.slice(0, 3)) + close('Have a similar challenge?', 'Tell Augusto what needs to work. A 15-minute call is enough to find the next step.', c.cta);
+        <div class="head stack"><h2 id="h-rel">${c.relH}</h2></div>
+        <ul class="ops rel n${c.rel.length}">${c.rel.map(relCard).join('')}</ul></div></section>` +
+      proc(c.proc) + faq(FAQ.slice(0, 3)) + close(...cl);
   },
 
-  projects: () => pageHead('Engineering projects built around real challenges.',
-    'Explore the requirements, development and results behind our custom products, machines and systems.') +
-    `<section class="sec selected sel-page" aria-labelledby="h-sel"><div class="container">
-      <div class="head split-head"><h2 id="h-sel">Selected projects.</h2><p class="lead">Three cases with documented results.</p></div>
-      <div class="sels">${PROJECTS.filter(p => p.sel).map((p, i) => selCard(p, i === 0)).join('')}</div></div></section>` +
-    others(false) + close('Have a similar challenge?', 'Tell Augusto what needs to work. A 15-minute call is enough to find the next step.', 'Book a call'),
+  projects: () => pageHead('From concept to implementation.',
+    'A selection of projects showcasing our engineering capabilities across different industries.') +
+    selected() + others(false) + close(...CUSTOM),
 
   project: k => {
     const p = P(k) || PROJECTS[0];
     const c = C(p.cap);
     const i = PROJECTS.indexOf(p), nx = PROJECTS[(i + 1) % PROJECTS.length];
     const facts = [c ? `<a href="#services/${c.k}">${c.n}</a>` : 'Artistic collaboration', p.credit, p.concept ? 'Concept' : ''].filter(Boolean);
+    const heroImg = p.sel ? p.hero : (p.g || p.img[0]);
+    const g = p.sel ? p.gal : p.img.slice(1);
     const body = p.sel
       ? `<section class="sec case" aria-labelledby="h-case"><div class="container case-in">
           <h2 id="h-case" class="sr">The project</h2>
@@ -254,11 +275,19 @@ const VIEWS = {
         </div></section>
         <section class="results" aria-labelledby="h-res"><div class="container">
           <h2 id="h-res">Results</h2>
-          <dl>${p.results.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join('')}</dl>
+          <dl>${p.results.map(([n, l]) => `<div><dd data-count="${n}">${n}</dd><dt>${l}</dt></div>`).join('')}</dl>
         </div></section>`
       : `<section class="sec case" aria-labelledby="h-case"><div class="container case-in one">
           <h2 id="h-case" class="sr">The project</h2><p class="statement">${p.lead}</p></div></section>`;
-    const g = p.img.slice(1);
+    const media = p.sel ? `<section class="sec case-media" aria-labelledby="h-vid"><div class="container case-media-in">
+        <div class="head"><h2 id="h-vid">Watch the project.</h2><p class="lead">Footage of the development and the system in operation.</p></div>
+        <figure class="vslot" role="img" aria-label="Video placeholder"><span class="vslot-play" aria-hidden="true"></span><figcaption>Project video, to be supplied by Zolid</figcaption></figure>
+      </div></section>
+      <section class="sec pubs-sec" aria-labelledby="h-pubs"><div class="container pubs-in">
+        <div class="head"><h2 id="h-pubs">In the press.</h2><p class="lead">Independent publications about the project.</p></div>
+        ${p.pubs.length ? `<ul class="pubs">${p.pubs.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="pubs-s">${s}</span><span class="pubs-t">${t}</span><i aria-hidden="true">↗</i></a></li>`).join('')}</ul>`
+          : `<p class="vslot small-slot">Publications to be supplied by Zolid</p>`}
+      </div></section>` : '';
     return `<section class="case-hero" data-enter>
         <div class="container">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">${p.n}</span></nav>
@@ -266,35 +295,45 @@ const VIEWS = {
           <p class="lead">${p.line}</p>
           <p class="facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>
         </div>
-        <div class="container">${pic(p.img[0], p.n, p.pos ? p.pos[0] : '', 'wide', true)}</div>
+        <div class="container">${wide(heroImg, p.n, p.gpos || '')}</div>
       </section>` + body +
       `<section class="sec gallery" aria-labelledby="h-gal"><div class="container">
         <h2 id="h-gal" class="sr">Gallery</h2>
-        <div class="gal g${Math.min(g.length, 4)}">${g.map((n, j) => `<figure>${pic(n, `${p.n}, image ${j + 2}`)}</figure>`).join('')}</div>
-      </div></section>` +
+        <div class="gal g${Math.min(g.length, 4)}">${g.map((n, j) => `<figure style="--i:${j}">${pic(n, `${p.n}, image ${j + 2}`)}</figure>`).join('')}</div>
+      </div></section>` + media +
       `<section class="sec next" aria-label="More projects"><div class="container next-in">
         ${c ? `<a class="next-card" href="#services/${c.k}"><span>Related service</span><b>${c.n}</b></a>` : `<a class="next-card" href="#projects"><span>All work</span><b>Projects</b></a>`}
         <a class="next-card" href="#projects/${nx.k}"><span>Next project</span><b>${nx.n}</b></a>
       </div></section>` +
-      close('Have a similar challenge?', 'Tell Augusto what needs to work. A 15-minute call is enough to find the next step.', 'Book a call');
+      close(...CUSTOM);
   },
 
-  about: () => pageHead('An engineering lab built around your challenge.',
-    'Zolid is an international design and engineering lab developing custom products, machines and systems. We combine industrial design, mechanical engineering, electronics and software around the needs of each project.') +
-    `<section class="svc-hero"><div class="container">${pic('masi-1', 'MASI ventilator production line', '50% 50%', 'wide', true)}</div></section>` +
-    `<section class="sec story" aria-labelledby="h-story"><div class="container story-in">
-      <h2 id="h-story" class="statement">Built around your requirements, not a standard catalogue.</h2>
-      <p class="lead">We develop solutions for problems that cannot be addressed by existing products or systems.</p></div></section>` +
-    `<section class="sec team" aria-labelledby="h-team"><div class="container team-in">
-      <div class="team-media">${pic('augusto-0', 'Augusto Berg, founder of Zolid', '50% 30%')}</div>
-      <div class="team-tx"><h2 id="h-team">Augusto Berg, founder.</h2>
-      <p class="lead">Augusto works directly with clients to understand the challenge, define the technical direction and guide development. His involvement connects the first conversation with the work of the specialist team.</p></div></div></section>` +
-    `<section class="sec why" aria-labelledby="h-why"><div class="container why-in">
-      <div class="head"><h2 id="h-why">Your project determines your team.</h2><p class="lead">We bring together the specialists your requirements call for and coordinate their work throughout development.</p></div>
-      <ol class="rows">${['Industrial design', 'Mechanical engineering', 'Electronics', 'Software'].map(t => `<li><h3>${t}</h3></li>`).join('')}</ol></div></section>` +
-    figures() +
-    world('Explore projects developed for different industries and markets, from medical technology in Peru to electrochromic technology for MIRU in Finland.') +
-    close('Speak directly with the people developing your solution.', 'A 15-minute introductory call with Augusto. Bring the problem; the specification can come later.', 'Book a call'),
+  about: () => {
+    const f = TEAM.founder;
+    const face = m => m.img ? pic(m.img, m.n, '50% 30%') : `<span class="crew-ph" aria-hidden="true">${m.n.split(' ').map(w => w[0]).join('')}</span>`;
+    return `<section class="ab-hero" data-enter><div class="container ab-hero-in">
+        <div class="ab-tx">
+          <p class="eyebrow">About Zolid</p>
+          <h1>Your project is our only project.</h1>
+          <p class="lead">We are an international design and engineering company specializing in the development of custom products, machines and systems.</p>
+          <p class="lead">We work on one project at a time, bringing together the right specialists for each challenge, with our founder directly involved throughout the entire development process.</p>
+        </div>
+        <div class="ab-media scanin">${pic('about-hero', 'A Zolid technician in a hard hat and orange vest assembling a black steel frame', '50% 40%', '', true)}<span class="scanin-l" aria-hidden="true"></span></div>
+      </div></section>` +
+      `<section class="sec team2 band" aria-labelledby="h-team"><div class="container">
+        <div class="team2-top">
+          <div class="head"><h2 id="h-team">Multidisciplinary expertise with direct founder leadership.</h2>
+            <p class="lead">We bring together the right specialists for each project, with clearly defined responsibilities and direct communication throughout the development process.</p></div>
+          <article class="founder">
+            <div class="founder-pic">${face(f)}</div>
+            <div class="founder-tx"><h3>${f.n}</h3><p class="role">${f.r}</p><p>${f.d}</p><p class="yrs">${f.y}</p></div>
+          </article>
+        </div>
+        <ul class="crew">${TEAM.crew.map((m, i) => `<li style="--i:${i}"><div class="crew-pic">${face(m)}</div><h3>${m.n}</h3><p>${m.r}</p>${m.y ? `<p class="yrs">${m.y}</p>` : ''}</li>`).join('')}</ul>
+      </div></section>` +
+      world(true) +
+      close('Speak directly with the people developing your solution.', 'A 15-minute introductory call with Augusto. Bring the problem; the specification can come later.', 'Book a call');
+  },
 
   book: () => `<section class="book" data-enter><div class="container book-in">
       <div class="book-head">
@@ -452,7 +491,7 @@ function render() {
   menu(false);
   if (key === 'book') { bstep = 0; bookDraw(); }
   window.scrollTo(0, 0);
-  setupVideos(); setupFilters(); setupCounts();
+  setupVideos(); setupFilters(); setupCounts(); setupReveal();
   if (key === 'home' && window.homeMount) homeMount();
   $$('.switch a').forEach(a => a.href = a.dataset.base + location.hash);
 }
@@ -501,6 +540,31 @@ function toast(t) {
   el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600);
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-es]')) toast('The Spanish version follows once the English copy is approved.'); });
-addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 8), { passive: true });
+/* reveal on scroll: sections rise into place once; pictures open behind an amber scan line */
+let rio;
+function setupReveal() {
+  if (rio) rio.disconnect();
+  const view = $('#view');
+  const home = document.documentElement.dataset.route === 'home';
+  if (home && THEME === 'b') return; // the dark home runs its own scroll acts
+  const els = $$('section:not([data-enter]) .container > *, .scanin:not([data-enter] *)', view)
+    .filter(el => !el.closest('.bh, .bx, .bc, .bw'));
+  $$('[data-enter] .scanin', view).forEach(el => el.classList.add('in'));
+  if (reduce.matches || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  els.forEach(el => el.setAttribute('data-rv', ''));
+  rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(el => rio.observe(el));
+}
+
+/* back to the top of the page, from anywhere once the first screen is gone */
+const toTop = document.createElement('a');
+toTop.className = 'totop'; toTop.href = '#top'; toTop.setAttribute('aria-label', 'Back to top');
+toTop.innerHTML = '<i aria-hidden="true"></i>';
+toTop.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
+addEventListener('DOMContentLoaded', () => document.body.append(toTop));
+addEventListener('scroll', () => {
+  document.body.classList.toggle('scrolled', scrollY > 8);
+  document.body.classList.toggle('far', scrollY > innerHeight * 0.9);
+}, { passive: true });
 
 addEventListener('DOMContentLoaded', render);

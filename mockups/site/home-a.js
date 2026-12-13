@@ -33,8 +33,8 @@ function capsA() {
           const ex = c.ex.map(P);
           return `<div class="sw-panel" role="tabpanel" id="p-${c.k}" aria-labelledby="t-${c.k}"${i ? ' hidden' : ''}>
             <div class="sw-media">
-              <a href="#projects/${ex[0].k}" class="sw-big">${pic(ex[0].img[1], ex[0].n)}<span class="tag">${ex[0].n}</span></a>
-              <a href="#projects/${ex[1].k}" class="sw-small">${pic(ex[1].img[0], ex[1].n)}<span class="tag">${ex[1].n}</span></a>
+              <a href="#services/${c.k}" class="sw-big">${pic(c.img, c.n)}<span class="tag">${c.n}</span></a>
+              <a href="#projects/${ex[0].k}" class="sw-small">${pic(ex[0].g || ex[0].sel, ex[0].n)}<span class="tag">${ex[0].n}</span></a>
             </div>
             <div class="sw-tx">
               <p class="lead">${c.intro || c.h1}</p>

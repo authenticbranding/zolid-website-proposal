@@ -56,7 +56,7 @@ function capsB() {
       ${CAPS.map(c => {
         const ex = c.ex.map(P);
         return `<article class="bc-card">
-          <a class="bc-media" href="#services/${c.k}" tabindex="-1" aria-hidden="true">${pic(ex[0].img[1], '')}<span class="brk"><i></i><i></i><i></i><i></i></span></a>
+          <a class="bc-media" href="#services/${c.k}" tabindex="-1" aria-hidden="true">${pic(c.img, '')}<span class="brk"><i></i><i></i><i></i><i></i></span></a>
           <h3><a href="#services/${c.k}">${c.n}</a></h3>
           <p>${c.line}</p>
           <p class="bc-ex"><span class="mono">Delivered</span> ${ex.map(p => `<a href="#projects/${p.k}">${p.n}</a>`).join(' ')}</p>
@@ -129,7 +129,7 @@ function othersB() {
     ${filterBar('ops', GROUPS)}
     <div class="bo-wrap" data-sc-spotlight>
       <ul class="bo-list" id="ops">${OTHER_ORDER.map(k => { const p = P(k); return `<li class="op" data-grp="${p.grp}">
-        <a href="#projects/${p.k}" data-pv="${p.img[0]}"><span class="bo-n">${p.n}</span><span class="bo-l">${p.line}</span><span class="bo-g mono">${(GROUPS.find(g => g[0] === p.grp) || ['', ''])[1]}</span></a></li>`; }).join('')}</ul>
+        <a href="#projects/${p.k}" data-pv="${p.g || p.img[0]}"><span class="bo-n">${p.n}</span><span class="bo-l">${p.line}</span><span class="bo-g mono">${(GROUPS.find(g => g[0] === p.grp) || ['', ''])[1]}</span></a></li>`; }).join('')}</ul>
       <div class="bo-pv" aria-hidden="true"><img alt="" decoding="async"></div>
     </div>
     <div class="sec-foot">${more('#projects', 'Explore all projects')}</div>

@@ -43,6 +43,55 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 [hidden] { display: none !important; }
 @media (max-width: 900px) { .bar .title, .bar .open { display: none; } .bar { gap: 10px; padding: 0 12px; } .stage { padding: 0; } .desk, .mob { border-radius: 0; padding: 0; width: 100%; height: 100%; } .mob .vp { width: 100%; border-radius: 0; } .mob iframe { width: 100%; } .note { display: none; } }
 @media (max-width: 560px) { .bar img { display: none; } .seg button { padding: 0 10px; } }
+/* review comments: a floating panel under the bar, stored in Supabase (project zolid-feedback) */
+.cbt, .cnt { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border: 0; border-radius: 30px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease), transform 160ms var(--ease); }
+.cbt { background: var(--c-amber); color: var(--c-charcoal); }
+.cbt b { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in oklab, var(--c-charcoal) 16%, transparent); display: grid; place-items: center; font-size: 15px; line-height: 1; }
+.cbt.on { background: var(--c-bar-ink); }
+.cnt { background: var(--c-bar-2); color: var(--c-bar-ink); padding: 0 14px; }
+.cnt #ccount { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--c-amber); color: var(--c-charcoal); font-size: 11.5px; }
+.cnt #ccount:empty { display: none; }
+.cbt:active, .cnt:active { transform: scale(0.97); }
+.panel { position: fixed; right: 16px; top: calc(var(--bar-h) + 12px); z-index: 30; width: 380px; display: none; flex-direction: column; gap: 12px; max-height: calc(100svh - var(--bar-h) - 32px); overflow: auto; scrollbar-width: thin; border-radius: 14px; box-shadow: 0 24px 60px -12px color-mix(in oklab, var(--c-charcoal) 45%, transparent); }
+.panel.open { display: flex; }
+.pcard { background: oklch(98% 0.004 85); border-radius: 12px; padding: 18px 18px 8px; }
+.phd { display: flex; align-items: center; justify-content: space-between; }
+.phd h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.px { border: 0; background: none; font: inherit; font-size: 26px; line-height: 1; color: var(--c-muted); padding: 0 4px; cursor: pointer; }
+.cinfo { margin: 0 0 6px; font-size: 13px; color: var(--c-muted); line-height: 1.45; }
+.cl { list-style: none; margin: 0; padding: 0; }
+.cl li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 12px 6px; border-top: 1px solid oklch(92% 0.006 85); border-radius: 8px; transition: background-color .3s; }
+.cl li.hl { background: oklch(95% 0.04 80); }
+.cl li > i { width: 24px; height: 24px; border-radius: 12px 12px 12px 2px; background: var(--c-amber); color: var(--c-charcoal); font-style: normal; font-size: 11.5px; font-weight: 600; display: grid; place-items: center; }
+.cl li.done > i { background: oklch(80% 0.006 90); }
+.cl li.done p { color: var(--c-muted); }
+.cm { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--c-muted); }
+.cm b { color: var(--c-ink); font-size: 13px; }
+.cpg { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-amber); text-underline-offset: 0.25em; margin: 3px 0 6px; text-align: left; cursor: pointer; }
+.cl p { margin: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.cims { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cims img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid oklch(90% 0.006 85); display: block; }
+.cdone { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--c-muted); cursor: pointer; }
+.comp { background: oklch(98% 0.004 85); border-radius: 12px; padding: 16px; box-shadow: 0 0 0 2px var(--c-amber); display: flex; flex-direction: column; gap: 10px; }
+.chd { display: flex; flex-direction: column; gap: 2px; }
+.chd b { font-size: 14px; } .chd span { font-size: 12px; color: var(--c-muted); }
+.comp textarea { font: inherit; font-weight: 500; font-size: 14px; border: 1px solid oklch(86% 0.008 85); border-radius: 8px; padding: 10px; resize: vertical; min-height: 90px; color: var(--c-ink); }
+.drop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border: 1px dashed oklch(80% 0.008 85); border-radius: 8px; font-size: 12px; color: var(--c-muted); transition: border-color .2s, background-color .2s; }
+.drop.over { border-color: var(--c-amber); background: oklch(96% 0.04 80); }
+.drop button { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-amber); cursor: pointer; }
+.cths { display: flex; flex-wrap: wrap; gap: 8px; }
+.cths:empty { display: none; }
+.cths span { position: relative; }
+.cths img { width: 62px; height: 62px; object-fit: cover; border-radius: 8px; display: block; }
+.cths button { position: absolute; right: -6px; top: -6px; width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--c-charcoal); color: #fff; font-size: 13px; line-height: 1; cursor: pointer; }
+.nm { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--c-muted); }
+.nm input { flex: 1; font: inherit; font-size: 13px; border: 0; border-bottom: 1px solid oklch(86% 0.008 85); padding: 4px 0; color: var(--c-ink); background: none; }
+.cft { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.ccancel { border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--c-muted); cursor: pointer; }
+.csend { border: 0; border-radius: 6px; background: var(--c-charcoal); color: var(--c-bar-ink); font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
+.csend:disabled { opacity: .6; }
+@media (max-width: 900px) { .panel { left: 8px; right: 8px; width: auto; } .cnt { padding: 0 10px; } }
+@media (max-width: 560px) { .cbt .lbl { display: none; } .cbt { padding: 0 9px; } .seg[aria-label="Device"] { display: none; } .bar .end { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -58,13 +107,30 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
     <button type="button" data-d="desk" aria-pressed="true">Desktop</button>
     <button type="button" data-d="mob" aria-pressed="false">Mobile</button>
   </div>
-  <div class="end"><a class="open" id="open" href="a/" target="_blank" rel="noopener">Open full page</a></div>
+  <div class="end"><a class="open" id="open" href="a/" target="_blank" rel="noopener">Open full page</a>
+    <button class="cbt" id="cbt" type="button" aria-pressed="false"><b aria-hidden="true">+</b><span class="lbl">Comentar</span></button>
+    <button class="cnt" id="cfab" type="button" aria-expanded="false" aria-controls="panel"><span class="lbl">Comentarios</span> <span id="ccount"></span></button></div>
 </header>
 <main class="stage">
   <div class="desk" id="desk"><div class="chrome" aria-hidden="true"><b id="url">zoliddesign.com</b></div><div class="vp" id="dvp"><iframe id="fd" title="Zolid website, desktop"></iframe></div></div>
   <div class="mob" id="mob" hidden><div class="vp"><iframe id="fm" title="Zolid website, mobile"></iframe></div></div>
   <p class="note">Prototype for review. Menus, filters, questions and the booking steps work; nothing is sent.</p>
 </main>
+<aside class="panel" id="panel" aria-label="Comentarios">
+  <form class="comp" id="comp" hidden>
+    <div class="chd"><b>Nuevo comentario</b><span id="compWhere"></span></div>
+    <textarea id="compTx" rows="4" placeholder="¿Qué cambiarías aquí?" required aria-label="Comentario"></textarea>
+    <div class="drop" id="drop"><input type="file" id="compImg" accept="image/*" multiple hidden><button type="button" id="compAdd">Adjuntar imágenes</button><span>o arrástralas o pégalas aquí</span></div>
+    <div class="cths" id="compThumbs"></div>
+    <label class="nm">Tu nombre <input id="compName" maxlength="60" autocomplete="name"></label>
+    <div class="cft"><button type="button" class="ccancel" id="compCancel">Cancelar</button><button class="csend" id="compSend">Enviar comentario</button></div>
+  </form>
+  <div class="pcard" id="pCom">
+    <div class="phd"><h2>Comentarios</h2><button class="px" id="pClose" type="button" aria-label="Cerrar">&times;</button></div>
+    <p class="cinfo" id="cinfo">Toca «Comentar» y luego el punto de la página que quieres comentar.</p>
+    <ol class="cl" id="clist"></ol>
+  </div>
+</aside>
 <script>
 const q = new URLSearchParams(location.search);
 let v = q.get('v') === 'b' ? 'b' : 'a', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = location.hash || '#home';
@@ -105,6 +171,142 @@ document.addEventListener('click', e => {
 });
 addEventListener('resize', fit);
 load();
+/* ---------------- review comments: table zolid_feedback and bucket zolid-feedback in the zolid-feedback Supabase project.
+   If the database is not reachable, comments wait in this browser and are sent on the next visit. ---------------- */
+const SB = 'https://gehpluxqduxutsjyaeym.supabase.co';
+const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlaHBsdXhxZHV4dXRzanlhZXltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDI1MTAsImV4cCI6MjExMjY3ODUxMH0.nkVF0LYGjXdlTCV0kikjJ082K4Z2yvaZ2I5GxnCEKDE';
+const HD = { apikey: SBK, Authorization: 'Bearer ' + SBK };
+const VERSION = 'r3';
+const QKEY = 'zolid-comment-queue', NKEY = 'zolid-comment-name';
+const $ = s => document.querySelector(s);
+let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null, siteRoute = '';
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PAGE = { home: 'Inicio', services: 'Servicios', projects: 'Proyectos', about: 'Nosotros', book: 'Agendar llamada' };
+const cap = t => t.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const pageName = r => { const [ver, h = 'home'] = r.split(':'); const [k, a] = h.split('/'); return `${ver.toUpperCase()} · ${PAGE[k] || cap(k)}${a ? ' · ' + cap(a) : ''}`; };
+const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
+const setQueue = qq => { try { localStorage.setItem(QKEY, JSON.stringify(qq)); return true; } catch (e) { return false; } };
+const numbered = () => { const all = [...list, ...queue().map((c, i) => ({ ...c, id: 'q' + i, pending: true }))].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); all.forEach((c, i) => c.n = i + 1); return all; };
+function send(m) { const w = frame().contentWindow; if (w) w.postMessage(m, '*'); }
+
+async function loadComments() {
+  try {
+    const r = await fetch(`${SB}/rest/v1/zolid_feedback?select=*&order=created_at.asc`, { headers: HD });
+    if (!r.ok) throw new Error(r.status);
+    list = await r.json(); online = true;
+    await flush();
+  } catch (e) { online = false; }
+  drawList();
+}
+async function upload(file) {
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+  const path = `web/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const r = await fetch(`${SB}/storage/v1/object/zolid-feedback/${path}`, { method: 'POST', headers: { ...HD, 'Content-Type': file.type || 'image/jpeg' }, body: file });
+  if (!r.ok) throw new Error('upload ' + r.status);
+  return `${SB}/storage/v1/object/public/zolid-feedback/${path}`;
+}
+async function insert(row) {
+  const r = await fetch(`${SB}/rest/v1/zolid_feedback`, { method: 'POST', headers: { ...HD, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(row) });
+  if (!r.ok) throw new Error('insert ' + r.status);
+  return (await r.json())[0];
+}
+const dataUrlToFile = (dd, i) => { const [h, b] = dd.split(','); const type = h.match(/:(.*?);/)[1]; const bin = atob(b); const a = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) a[j] = bin.charCodeAt(j); return new File([a], `img${i}.${type.split('/')[1]}`, { type }); };
+async function flush() {
+  const qq = queue(); if (!qq.length) return;
+  const left = [];
+  for (const c of qq) {
+    try { const urls = []; for (const [i, dd] of (c.local || []).entries()) urls.push(await upload(dataUrlToFile(dd, i))); const { local, created_at, ...row } = c; list.push(await insert({ ...row, images: urls })); }
+    catch (e) { left.push(c); }
+  }
+  setQueue(left);
+}
+function drawList() {
+  const all = numbered();
+  const open = all.filter(c => c.status !== 'done').length;
+  $('#ccount').textContent = all.length ? open : '';
+  $('#cinfo').textContent = online || !all.length ? 'Toca «Comentar» y luego el punto de la página que quieres comentar.' : 'Tus comentarios se guardaron en este navegador y se envían solos en cuanto haya conexión.';
+  $('#clist').innerHTML = all.slice().reverse().map(c => `<li data-id="${c.id}" class="${c.status === 'done' ? 'done' : ''}">
+    <i>${c.n}</i><div><div class="cm"><b>${esc(c.author || 'Zolid')}</b><span>${new Date(c.created_at).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' })} · ${c.device === 'mob' ? 'Celular' : 'Escritorio'}${c.pending ? ' · Por enviar' : ''}</span></div>
+    <button type="button" class="cpg" data-cgo="${c.id}">${esc(pageName(c.route || 'a:home'))}</button>
+    <p>${esc(c.body).replace(/\n/g, '<br>')}</p>
+    ${(c.images || c.local || []).length ? `<div class="cims">${(c.images && c.images.length ? c.images : c.local).map(u => `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Imagen adjunta"></a>`).join('')}</div>` : ''}
+    ${c.pending ? '' : `<label class="cdone"><input type="checkbox" data-done="${c.id}" ${c.status === 'done' ? 'checked' : ''}> Resuelto</label>`}</div></li>`).join('');
+  send({ t: 'comments', list: all });
+}
+function panel(on) { $('#panel').classList.toggle('open', on); $('#cfab').setAttribute('aria-expanded', on); }
+$('#cfab').addEventListener('click', () => panel(!$('#panel').classList.contains('open')));
+$('#pClose').addEventListener('click', () => { if (draft) closeComposer(); panel(false); });
+function setCmode(on) { cmode = on; $('#cbt').classList.toggle('on', on); $('#cbt').setAttribute('aria-pressed', on); $('#cbt .lbl').textContent = on ? 'Toca un punto' : 'Comentar'; send({ t: 'cmode', on }); }
+$('#cbt').addEventListener('click', () => { if (draft) closeComposer(); setCmode(!cmode); });
+function openComposer(m) {
+  draft = m; files = [];
+  $('#compWhere').textContent = pageName(m.route) + ' · ' + (m.device === 'mob' ? 'Celular' : 'Escritorio');
+  $('#compName').value = localStorage.getItem(NKEY) || '';
+  $('#compTx').value = ''; drawThumbs();
+  $('#comp').hidden = false; panel(true);
+  setTimeout(() => $('#compTx').focus(), 60);
+}
+function closeComposer() { draft = null; files = []; $('#comp').hidden = true; setCmode(false); }
+function drawThumbs() { $('#compThumbs').innerHTML = files.map((f, i) => `<span><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-rmf="${i}" aria-label="Quitar imagen">&times;</button></span>`).join(''); }
+function addFiles(fl) { for (const f of fl) { if (!f || !f.type.startsWith('image/')) continue; if (f.size > 6 * 1024 * 1024) { alert('Cada imagen puede pesar hasta 6 MB.'); continue; } if (files.length < 6) files.push(f); } drawThumbs(); }
+$('#compAdd').addEventListener('click', () => $('#compImg').click());
+$('#compImg').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#compThumbs').addEventListener('click', e => { const b = e.target.closest('[data-rmf]'); if (b) { files.splice(+b.dataset.rmf, 1); drawThumbs(); } });
+const drop = $('#drop');
+['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+$('#comp').addEventListener('paste', e => { const fl = [...((e.clipboardData || {}).items || [])].filter(i => i.kind === 'file').map(i => i.getAsFile()); if (fl.length) addFiles(fl); });
+$('#compCancel').addEventListener('click', closeComposer);
+const toDataUrl = f => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+$('#comp').addEventListener('submit', async e => {
+  e.preventDefault(); if (!draft) return;
+  const body = $('#compTx').value.trim(); if (!body) return;
+  const author = $('#compName').value.trim() || 'Zolid'; localStorage.setItem(NKEY, author);
+  const row = { author, body, route: draft.route, device: draft.device, x: Math.min(1, Math.max(0, draft.x)), y: Math.max(0, Math.round(draft.y)), version: VERSION };
+  const b = $('#compSend'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const urls = []; for (const f of files) urls.push(await upload(f));
+    list.push(await insert({ ...row, images: urls })); online = true;
+  } catch (err) {
+    const local = []; for (const f of files) local.push(await toDataUrl(f));
+    if (!setQueue([...queue(), { ...row, local, status: 'open', created_at: new Date().toISOString() }])) setQueue([...queue(), { ...row, local: [], status: 'open', created_at: new Date().toISOString() }]);
+  }
+  b.disabled = false; b.textContent = 'Enviar comentario';
+  closeComposer(); panel(true); drawList();
+});
+/* jump to a comment: switch version and device if needed, then scroll to its pin */
+$('#clist').addEventListener('click', e => {
+  const g = e.target.closest('[data-cgo]'); if (!g) return;
+  const c = numbered().find(x => x.id === g.dataset.cgo); if (!c) return;
+  const [ver, h = 'home'] = c.route.split(':');
+  const msg = { t: 'cgo', route: c.route, y: c.y, id: c.id };
+  const wantDev = innerWidth <= 900 ? d : c.device;
+  if (ver !== v || wantDev !== d) {
+    if (ver !== v) { fd.removeAttribute('src'); fm.removeAttribute('src'); }
+    v = ver; d = wantDev; route = '#' + h; pendingGo = msg; load();
+    if (siteRoute === c.route && frame().src) setTimeout(() => { if (pendingGo) { send(pendingGo); pendingGo = null; } }, 300);
+  } else send(msg);
+});
+$('#clist').addEventListener('change', async e => {
+  const id = e.target.dataset.done; if (!id) return;
+  const status = e.target.checked ? 'done' : 'open';
+  try { const r = await fetch(`${SB}/rest/v1/zolid_feedback?id=eq.${id}`, { method: 'PATCH', headers: { ...HD, 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) }); if (!r.ok) throw 0; const c = list.find(x => x.id === id); if (c) c.status = status; } catch (err) { e.target.checked = !e.target.checked; }
+  drawList();
+});
+addEventListener('message', e => {
+  if (e.source !== frame().contentWindow) return;
+  const m = e.data || {};
+  if (m.t === 'route') {
+    siteRoute = m.route;
+    send({ t: 'comments', list: numbered() }); if (cmode) send({ t: 'cmode', on: true });
+    if (pendingGo) { const g = pendingGo; pendingGo = null; setTimeout(() => send(g), 250); }
+  }
+  if (m.t === 'cnew') openComposer(m);
+  if (m.t === 'cfocus') { panel(true); const li = document.querySelector(`#clist li[data-id="${m.id}"]`); if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 1400); } }
+});
+loadComments();
+setInterval(() => { if (!document.hidden && !draft) loadComments(); }, 60000);
 </script>
 </body>
 </html>
