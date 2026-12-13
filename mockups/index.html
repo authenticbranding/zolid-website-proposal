@@ -153,7 +153,7 @@ function load() {
 }
 function fit() {
   const vp = document.getElementById('dvp'), w = vp.clientWidth, h = vp.clientHeight, s = Math.min(1, w / 1440);
-  fd.style.transform = `scale(${s})`; fd.style.height = (h / s) + 'px';
+  fd.style.transform = `scale(${s})`; fd.style.width = (w / s) + "px"; fd.style.height = (h / s) + "px";
 }
 function track(f) {
   try {

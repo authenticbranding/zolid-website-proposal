@@ -40,7 +40,7 @@ img { background: var(--color-paper-2); }
 .more:hover::after, a:hover > .more::after, article:hover .more::after { transform: scaleX(1); }
 
 /* ---------- nav ---------- */
-.nav { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); height: var(--nav-h); background: color-mix(in oklab, var(--color-paper) 0%, transparent); border-bottom: 1px solid transparent; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.nav { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); height: var(--nav-h); background: color-mix(in oklab, var(--color-paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .scrolled .nav, .menu-on .nav { background: color-mix(in oklab, var(--color-paper) 94%, transparent); border-bottom-color: var(--color-rule); backdrop-filter: blur(10px); }
 .nav-in { height: 100%; display: flex; align-items: center; gap: var(--space-xl); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; }

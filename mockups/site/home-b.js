@@ -3,34 +3,19 @@
    commitments (kinetic), three cases (reveal), method (parallax), projects (pointer),
    about, world, questions, close (hold + magnet). Engine: site/vendor/scrollcraft.js. */
 
-const CALLOUTS = [
-  // point x, y and label end x, y inside the cabin frame (percent of its width), label, side, the stage it appears from
-  [61, 11, 72, 4, 'Roof module', 'r', 1.2],
-  [37, 37, 21, 45, 'Front fascia', 'l', 1.6],
-  [70, 36.5, 85, 29, 'Side access', 'r', 2.0],
-  [52, 41.5, 64, 53, 'Light line', 'r', 2.6]
-];
-
 function heroB() {
   return `<section class="bh" data-sc-act="pin" data-sc-span="4.6" aria-labelledby="h-hero">
   <div class="bh-stage" data-sc-stage>
     <div class="bh-plate" aria-hidden="true"><div class="bh-floor"></div></div>
     <div class="bh-subject">
       ${stageBox('bh-box')}
-      <svg class="bh-hud" viewBox="0 0 100 66.67" preserveAspectRatio="none" aria-hidden="true">
-        ${CALLOUTS.map(([x, y, ex, ey], i) => `<g class="co" data-co="${i}"><circle cx="${x}" cy="${y}" r="0.55"/><path d="M${x} ${y} L${ex} ${ey}"/></g>`).join('')}
-      </svg>
-      ${CALLOUTS.map(([, , ex, ey, l, sd], i) => `<span class="co-l ${sd}" data-co="${i}" style="left:${ex}%;top:${(ey / 66.67) * 100}%">${l}</span>`).join('')}
+      <p class="bh-tag" aria-hidden="true"><span data-now>${CABIN[0].n}</span></p>
     </div>
     <div class="bh-haze" aria-hidden="true"></div>
     <div class="container bh-copy">
       <h1 id="h-hero" class="bh-h1">When standard solutions don’t work, we develop and build what does.</h1>
       <p class="lead">Custom products, machines and systems developed around your specific technical challenges.</p>
       <div class="acts">${btn('#book', 'Book a call')}${btn('#projects', 'Explore our projects', 'ghost')}</div>
-    </div>
-    <div class="bh-read" aria-hidden="true">
-      <p class="bh-now"><span class="mono">Stage</span><b data-now>${CABIN[0].n}</b></p>
-      ${stageRail(false)}
     </div>
   </div>
 </section>`;
@@ -155,9 +140,8 @@ window.homeMount = () => {
   if (window.ScrollCraft) bApi = ScrollCraft.mount(root);
 
   // the signature: scroll progress through the hero rebuilds the cabin, stage by stage
-  const hero = $('.bh'), box = $('.bh-box'), rail = $('.bh-read .srail'), now = $('[data-now]');
-  const cos = $$('.bh [data-co]');
-  let raf = 0, last = -1;
+  const hero = $('.bh'), box = $('.bh-box'), rail = null, now = $('[data-now]'), tag = $('.bh-tag');
+  let raf = 0, last = -1, shown = -1;
   const n = CABIN.length - 1;
   const frame = () => {
     raf = 0;
@@ -170,8 +154,10 @@ window.homeMount = () => {
     setStage(box, x, rail);
     hero.style.setProperty('--hp', p.toFixed(4));
     hero.style.setProperty('--hx', (x / n).toFixed(4));
-    now.textContent = CABIN[Math.round(x)].n;
-    cos.forEach(c => c.classList.toggle('on', x >= CALLOUTS[+c.dataset.co][6] && x < n + 0.01));
+    const k = Math.round(x);
+    if (k !== shown) { shown = k; now.textContent = CABIN[k].n; if (!reduce.matches) { now.classList.remove('swap'); void now.offsetWidth; now.classList.add('swap'); } }
+    tag.classList.toggle('on', p > 0.015);
+    document.body.classList.toggle('inhero', p < 0.98);
     hero.classList.toggle('lit', x > n - 0.15);
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -191,6 +177,6 @@ window.homeMount = () => {
   }
 };
 window.homeTeardown = () => {
-  bStop.forEach(f => f()); bStop = [];
+  bStop.forEach(f => f()); bStop = []; document.body.classList.remove('inhero');
   if (bApi) { bApi.destroy(); bApi = null; }
 };
