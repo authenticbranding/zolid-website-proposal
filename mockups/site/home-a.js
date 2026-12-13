@@ -100,9 +100,11 @@ window.homeMount = () => {
   if (sw) {
     const tabs = $$('[role=tab]', sw);
     const pick = t => {
+      if (t.getAttribute('aria-selected') === 'true') return;
       tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
     };
     sw.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) pick(t); });
+    sw.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('[role=tab]'); if (t) pick(t); });
     sw.addEventListener('keydown', e => {
       const i = tabs.indexOf(document.activeElement); if (i < 0) return;
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;

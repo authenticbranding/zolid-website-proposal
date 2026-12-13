@@ -173,6 +173,7 @@ html[data-theme="b"][data-route="home"] .faq, html[data-theme="b"][data-route="h
   .bo-l { max-height: none; opacity: 1; }
   .bx-copy { width: auto; right: var(--page-gutter, 1.25rem); }
   .bx { --bx-x: var(--page-gutter, 1.25rem); }
+  .bx-kicker { right: var(--page-gutter, 1.25rem); }
   .bx-copy { left: var(--page-gutter, 1.25rem); bottom: clamp(2rem, 6vh, 4rem); }
   .bx-media { top: calc(var(--nav-h) + 6rem); bottom: auto; left: 0; right: 0; margin-inline: auto; height: 32svh; width: calc(32svh * 0.8); }
   .bx-scrim { background: linear-gradient(to top, color-mix(in oklab, var(--color-stage) 95%, transparent) 0%, color-mix(in oklab, var(--color-stage) 75%, transparent) 45%, transparent 75%), linear-gradient(to bottom, color-mix(in oklab, var(--color-stage) 70%, transparent) 0%, transparent 24%); }

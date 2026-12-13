@@ -549,6 +549,13 @@ html[data-theme="b"] .close { background: var(--color-band); }
 .tag { position: absolute; left: var(--space-sm); bottom: var(--space-sm); z-index: 1; padding: var(--space-2xs) var(--space-xs); border-radius: 3px; background: color-mix(in oklab, var(--color-media) 72%, transparent); color: var(--color-on-media); font-family: var(--font-mono); font-size: var(--text-xs); backdrop-filter: blur(6px); }
 .sw-tx { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); align-items: start; }
 .sw-tx .more { grid-column: 1 / -1; justify-self: start; }
+.sw-tx .lead { font-size: var(--text-md); line-height: 1.5; color: var(--color-ink-2); }
+@media (max-width: 90rem) {
+  .sw-list, .sw-panels { grid-column: 1 / -1; }
+  .sw-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .sw-list button:nth-last-child(2) { border-bottom: 1px solid var(--color-rule); }
+  .sw-panel { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+}
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; }
 .ticks li { padding: var(--space-xs) 0 var(--space-xs) var(--space-lg); border-top: 1px solid var(--color-rule); position: relative; font-size: 0.9375rem; color: var(--color-ink-2); }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 8px; height: 4px; border-left: 1.5px solid var(--color-accent); border-bottom: 1.5px solid var(--color-accent); transform: rotate(-45deg); }
@@ -577,7 +584,6 @@ html[data-theme="b"] .close { background: var(--color-band); }
   .hero-a .hero-tx, .hero-a .hero-viewer { grid-column: 1 / -1; }
   .hero-a .hero-viewer { margin-top: var(--space-xl); }
   .sw-list, .sw-panels { grid-column: 1 / -1; }
-  .sw-panel { grid-template-columns: minmax(0, 1fr); }
   .sw-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
   .sw-list button:nth-last-child(2) { border-bottom: 1px solid var(--color-rule); }
   .cs-media { display: none; }
@@ -592,6 +598,7 @@ html[data-theme="b"] .close { background: var(--color-band); }
   .sw-l { display: none; }
   .sw-list button[aria-selected="true"] .sw-l { display: block; }
   .sw-tx { grid-template-columns: minmax(0, 1fr); }
+  .sw-panel { grid-template-columns: minmax(0, 1fr); }
   .ci-res { grid-template-columns: minmax(0, 1fr); }
   .srail { gap: var(--space-2xs); }
   .srail > :not(.on) > span { visibility: hidden; }
