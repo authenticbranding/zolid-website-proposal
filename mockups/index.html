@@ -103,21 +103,21 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
   <img src="img/logo-white.png" alt="Zolid" width="59" height="22">
   <span class="title">Website concept, December 2026</span>
   <div class="seg" role="group" aria-label="Version">
-    <button type="button" data-v="a" aria-pressed="true">A. Light</button>
-    <button type="button" data-v="b" aria-pressed="false">B. Dark</button>
+    <button type="button" data-v="a" aria-pressed="false">A. Light</button>
+    <button type="button" data-v="b" aria-pressed="true">B. Dark</button>
   </div>
   <div class="seg" role="group" aria-label="Device">
     <button type="button" data-d="desk" aria-pressed="true">Desktop</button>
     <button type="button" data-d="mob" aria-pressed="false">Mobile</button>
   </div>
-  <div class="end"><a class="open" id="open" href="a/" target="_blank" rel="noopener">Open full page</a>
+  <div class="end"><a class="open" id="open" href="b/" target="_blank" rel="noopener">Open full page</a>
     <button class="cbt" id="cbt" type="button" aria-pressed="false"><b aria-hidden="true">+</b><span class="lbl">Comentar</span></button>
     <button class="cnt" id="cfab" type="button" aria-expanded="false" aria-controls="panel"><span class="lbl">Comentarios</span> <span id="ccount"></span></button></div>
 </header>
 <main class="stage">
   <div class="desk" id="desk"><div class="chrome" aria-hidden="true"><b id="url">zoliddesign.com</b></div><div class="vp" id="dvp"><iframe id="fd" title="Zolid website, desktop"></iframe></div></div>
   <div class="mob" id="mob" hidden><div class="vp"><iframe id="fm" title="Zolid website, mobile"></iframe></div></div>
-  <p class="note">Prototype for review. Menus, filters, questions and the booking steps work; nothing is sent.</p>
+  <p class="note">Prototype for review. Menus, projects, questions and the booking steps work; nothing is sent.</p>
 </main>
 <aside class="panel" id="panel" aria-label="Comentarios">
   <form class="comp" id="comp" hidden>
@@ -136,9 +136,9 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 </aside>
 <script>
 const q = new URLSearchParams(location.search);
-let v = q.get('v') === 'b' ? 'b' : 'a', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = location.hash || '#home';
+let v = q.get('v') === 'a' ? 'a' : 'b', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = (location.hash || '#home').split('?')[0];
 const fd = document.getElementById('fd'), fm = document.getElementById('fm');
-const PATHS = { home: '', services: 'services', projects: 'projects', about: 'about', book: 'book-a-call' };
+const PATHS = { home: '', projects: 'projects', about: 'about', book: 'book-a-call', privacy: 'privacy-policy', legal: 'legal-notice' };
 function frame() { return d === 'desk' ? fd : fm; }
 function load() {
   const f = frame(), want = v + '/index.html' + route;
@@ -157,7 +157,7 @@ function fit() {
 }
 function track(f) {
   try {
-    const h = f.contentWindow.location.hash || '#home';
+    const h = (f.contentWindow.location.hash || '#home').split('?')[0];
     route = h; const p = h.slice(1).split('/');
     document.getElementById('url').textContent = 'zoliddesign.com/' + [PATHS[p[0]] ?? p[0], p[1]].filter(Boolean).join('/');
     history.replaceState(null, '', `?v=${v}&d=${d}${route}`);
@@ -179,12 +179,12 @@ load();
 const SB = 'https://gehpluxqduxutsjyaeym.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlaHBsdXhxZHV4dXRzanlhZXltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDI1MTAsImV4cCI6MjExMjY3ODUxMH0.nkVF0LYGjXdlTCV0kikjJ082K4Z2yvaZ2I5GxnCEKDE';
 const HD = { apikey: SBK, Authorization: 'Bearer ' + SBK };
-const VERSION = 'r3';
+const VERSION = 'r4';
 const QKEY = 'zolid-comment-queue', NKEY = 'zolid-comment-name';
 const $ = s => document.querySelector(s);
 let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null, siteRoute = '';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PAGE = { home: 'Inicio', services: 'Servicios', projects: 'Proyectos', about: 'Nosotros', book: 'Agendar llamada' };
+const PAGE = { home: 'Inicio', projects: 'Proyectos', about: 'Nosotros', book: 'Agendar llamada', privacy: 'Privacidad', legal: 'Legal' };
 const cap = t => t.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 const pageName = r => { const [ver, h = 'home'] = r.split(':'); const [k, a] = h.split('/'); return `${ver.toUpperCase()} · ${PAGE[k] || cap(k)}${a ? ' · ' + cap(a) : ''}`; };
 const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };

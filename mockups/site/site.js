@@ -1,571 +1,364 @@
-/* Zolid website concept: router, views and interactions. Shared by version A (light) and B (dark). */
+/* Zolid website: router, views and interactions. Shared by version A (light) and version B (dark). */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const THEME = document.documentElement.dataset.theme || 'a';
+const THEME = document.documentElement.dataset.theme || 'b';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 const P = k => PROJECTS.find(p => p.k === k);
-const C = k => CAPS.find(c => c.k === k);
-const IV = '?v=7';
-const src = n => IMG + n + '.jpg' + IV;
-const pic = (n, alt, pos = '', cls = '', eager = false) =>
-  `<img class="${cls}" src="${src(n)}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${pos ? ` style="object-position:${pos}"` : ''}>`;
-const vid = (n, label, cls = '') =>
-  `<div class="vwrap ${cls}"><video src="${IMG}${n}.mp4" poster="${IMG}${n}.jpg" muted loop playsinline preload="metadata" aria-label="${label}"></video><button class="vpause" type="button" aria-label="Pause animation"><span></span></button></div>`;
-
-/* ---------------- shared blocks ---------------- */
-const btn = (href, t, cls = '') => `<a class="btn ${cls}" href="${href}">${t}</a>`;
-const more = (href, t) => `<a class="more" href="${href}">${t}</a>`;
-
-function heroHome() {
-  return `<section class="hero" data-enter>
-  <div class="container hero-in">
-    <div class="hero-tx">
-      <h1>When standard solutions don’t work, we develop and build what does.</h1>
-      <p class="lead">Custom products, machines and systems developed around your specific technical challenges.</p>
-      <div class="acts">${btn('#book', 'Book a call')}${btn('#projects', 'Explore our projects', 'ghost')}</div>
-    </div>
-    ${vid('hero-cabin', 'A technology cabin taking shape, from first sketch to finished render', 'hero-media')}
-  </div>
-</section>`;
-}
-
-function figures(extra = '') {
-  return `<section class="figs ${extra}" aria-labelledby="h-figs">
-  <div class="container figs-in">
-    <h2 id="h-figs" class="h-sm">Zolid in numbers</h2>
-    <dl>${FIGURES.map(([n, l]) => `<div><dt>${l}</dt><dd data-count="${n}">${n}</dd></div>`).join('')}</dl>
-  </div>
-</section>`;
-}
-
-const exLinks = c => c.exl.map(([k, n]) => k ? `<a href="#projects/${k}">${n}</a>` : `<span>${n}</span>`).join(', ');
-function capCard(c, i) {
-  return `<li class="cap" style="--i:${i}">
-    <a class="cap-link" href="#services/${c.k}" aria-label="${c.n}"></a>
-    <div class="cap-media">${pic(c.img, c.n)}</div>
-    <div class="cap-tx">
-      <h3>${c.n}</h3>
-      <p>${c.line}</p>
-      <p class="ex">Examples: ${exLinks(c)}</p>
-    </div>
-  </li>`;
-}
-
-function develop() {
-  return `<section class="sec develop" aria-labelledby="h-dev">
-  <div class="container">
-    <div class="head split-head"><h2 id="h-dev">What can we develop for you?</h2><p class="lead">Four ways in, each shown with work we have delivered.</p></div>
-    <ol class="caps">${CAPS.map(capCard).join('')}</ol>
-    <div class="sec-foot">${more('#services', 'Explore our capabilities')}</div>
-  </div>
-</section>`;
-}
-
-function why() {
-  return `<section class="sec why" aria-labelledby="h-why">
-  <div class="container why-in">
-    <div class="head"><h2 id="h-why">Built around your project.</h2><p class="lead">Four commitments, backed by real timelines and results.</p></div>
-    <ol class="rows">${ADV.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
-  </div>
-</section>`;
-}
-
-/* the selected project card: 4:5 picture, the main figure, its meaning, name, story, one link */
-function selCard(p, i = 0) {
-  return `<article class="sel3-card" style="--i:${i}">
-    <a class="sel3-media" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(p.sel, '')}</a>
-    <p class="sel3-m"><b>${p.metric[0]}</b><span>${p.metric[1]}</span></p>
-    <h3><a href="#projects/${p.k}">${p.n}</a></h3>
-    <p class="sel3-b">${p.body}</p>
-    <a class="go" href="#projects/${p.k}" aria-label="View the ${p.n} case study">View case study <i aria-hidden="true">↗</i></a>
-  </article>`;
-}
-function selected(h = 'Selected projects.', sub = 'Three projects with documented results.', foot = false) {
-  return `<section class="sec sel3 band" aria-labelledby="h-sel">
-  <div class="container">
-    <div class="head stack"><h2 id="h-sel">${h}</h2><p class="lead">${sub}</p></div>
-    <div class="sel3-grid">${PROJECTS.filter(p => p.sel).map(selCard).join('')}</div>
-    ${foot ? `<div class="sec-foot">${more('#projects', 'Explore all projects')}</div>` : ''}
-  </div>
-</section>`;
-}
-
-function how(link = true) {
-  return `<section class="sec how" aria-labelledby="h-how">
-  <div class="container">
-    <div class="how-top">
-      <div class="head"><h2 id="h-how">From your challenge to a working solution.</h2>
-      <p class="lead">Bring us an early concept, a technical brief or a problem you need to solve. We establish what the solution must do before defining how to develop it.</p></div>
-    </div>
-    <ol class="steps">${STEPS.map(([t, x, opt]) => `<li><h3>${t}${opt ? '<sup aria-hidden="true">*</sup>' : ''}</h3><p>${x}</p></li>`).join('')}</ol>
-    <div class="how-foot">
-      <p class="note"><sup>*</sup> When required by the agreed scope.</p>
-      <p class="quote-line"><b>How we quote.</b> Every project is quoted around its requirements, complexity, resources and expected deliverables. When feasibility is uncertain, we agree on an assessment before committing to development.</p>
-      ${link ? more('#services', 'Explore our services') : ''}
-    </div>
-  </div>
-</section>`;
-}
-
-function otherCard(p, i = 0) {
-  return `<li class="op" data-grp="${p.grp}" style="--i:${i}">
-    <a href="#projects/${p.k}" class="op-a">
-      <div class="op-media">${pic(p.g, p.n)}</div>
-      <h3>${p.n}</h3>
-      <p>${p.line}</p>
-      ${p.credit ? `<p class="credit">${p.credit}</p>` : ''}
-    </a>
-  </li>`;
-}
-/* a related-project card on a service page: its own picture, and a link only when the project has a page */
-function relCard(r, i) {
-  const p = r.k ? P(r.k) : null;
-  const inner = `<div class="op-media">${pic(r.img, r.n)}</div><h3>${r.n}</h3>${r.line ? `<p>${r.line}</p>` : ''}${r.credit ? `<p class="credit">${r.credit}</p>` : ''}`;
-  return `<li class="op" style="--i:${i}">${p ? `<a href="#projects/${p.k}" class="op-a">${inner}</a>` : `<div class="op-a">${inner}</div>`}</li>`;
-}
-function filterBar(id, groups) {
-  return `<div class="filter" role="group" aria-label="Filter projects" data-for="${id}">${groups.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>`;
-}
-function others(withFoot = true) {
-  return `<section class="sec others" aria-labelledby="h-oth">
-  <div class="container">
-    <div class="head stack"><h2 id="h-oth">Engineering in its many forms.</h2><p class="lead">A selection of projects across different industries, technologies and disciplines.</p></div>
-    ${filterBar('ops', GROUPS)}
-    <ul class="ops" id="ops">${OTHER_ORDER.map((k, i) => otherCard(P(k), i)).join('')}</ul>
-    ${withFoot ? `<div class="sec-foot">${more('#projects', 'Explore all projects')}</div>` : ''}
-  </div>
-</section>`;
-}
-
-function testimonials() {
-  return `<section class="sec quotes" aria-labelledby="h-q">
-  <div class="container quotes-in">
-    <div class="head"><h2 id="h-q">What it’s like to work with Zolid.</h2><p class="lead">Hear from the people behind the projects.</p></div>
-    <figure class="qslot">
-      <blockquote><p><span class="fill">Approved client quotation</span></p></blockquote>
-      <figcaption><span class="fill">Client name, role and company</span></figcaption>
-    </figure>
-  </div>
-</section>`;
-}
-
-function aboutHome() {
-  return `<section class="sec team" aria-labelledby="h-team">
-  <div class="container team-in">
-    <div class="team-media">${pic('augusto-0', 'Augusto Berg, founder of Zolid', '50% 30%')}</div>
-    <div class="team-tx">
-      <h2 id="h-team">Your project determines your team.</h2>
-      <p class="lead">Every challenge requires different expertise. Led by Augusto, we bring together the specialists your project needs, from initial development to testing and implementation.</p>
-      <p class="sig"><b>Augusto Berg</b><span>Founder</span></p>
-      <div class="acts">${more('#about', 'Meet the team')}${more('#projects', 'Explore our projects')}</div>
-    </div>
-  </div>
-</section>`;
-}
-
-/* the world: the map with no background, light ink on the dark version and dark ink on the light one */
-const MAP = () => THEME === 'b' ? 'map-light-ink' : 'map-dark-ink';
-function world(stats = false) {
-  return `<section class="world2" aria-labelledby="h-world">
-  <div class="container world2-in">
-    <h2 id="h-world">Engineering across borders.</h2>
-    <p class="lead">Developing custom solutions for different industries and markets around the world.</p>
-    ${stats ? `<dl class="stats">${STATS.map(([n, l], i) => `<div style="--i:${i}"><dd data-count="${n}">${n}</dd><dt>${l}</dt></div>`).join('')}</dl>`
-      : `<p class="world2-n"><b data-count="15">15</b><span>countries</span></p>`}
-    <figure class="world2-map"><img src="${IMG}${MAP()}.png" alt="World map marking the countries where Zolid has delivered projects: Canada, USA, Mexico, Costa Rica, Peru, Bolivia, Brazil, Spain, France, Belgium, Germany, Switzerland, Italy, Finland and China" loading="lazy" decoding="async" width="2000" height="918"></figure>
-  </div>
-</section>`;
-}
-
-function faq(items = FAQ, h = 'Questions about working with Zolid?') {
-  return `<section class="sec faq" aria-labelledby="h-faq">
-  <div class="container faq-in">
-    <div class="head"><h2 id="h-faq">${h}</h2><p class="lead">Short answers before we talk. ${more('#book', 'Book a call')}</p></div>
-    <div class="acc">${items.map(([q, a]) => `<details><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>
-  </div>
-</section>`;
-}
-
-function close(h = 'Tell us what needs to work.', p = 'Speak directly with Augusto about your requirements, technical challenges and the next step for your project.', b = 'Book a 15-minute call') {
-  return `<section class="close" aria-labelledby="h-close">
-  <div class="container close-in">
-    <div><h2 id="h-close">${h}</h2><p class="lead">${p}</p></div>
-    <div class="close-act">${btn('#book', b)}<p>Prefer email? <a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
-  </div>
-</section>`;
-}
-
-function pageHead(h1, lead, extra = '', crumbs = '') {
-  return `<section class="phead" data-enter>
-  <div class="container phead-in">
-    ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>` : ''}
-    <h1>${h1}</h1>
-    ${lead ? `<p class="lead">${lead}</p>` : ''}
-    ${extra}
-  </div>
-</section>`;
-}
-
-/* ---------------- views ---------------- */
-const CUSTOM = ['Looking for a custom solution?', 'Tell us what you need. Book a 15-minute call with our founder to explore how we can bring your idea to life.', 'Book a 15-minute call'];
-const wide = (n, alt, pos = '') => `<div class="scanin">${pic(n, alt, pos, 'wide', true)}<span class="scanin-l" aria-hidden="true"></span></div>`;
+const SELECTED = PROJECTS.filter(p => p.sel), OTHERS = PROJECTS.filter(p => !p.sel);
+const HOME_OTHERS = 6;
+const src = n => IMG + n + '.jpg?v=9';
+const UP = '<i class="ar" aria-hidden="true">↗</i>', DOWN = '<i class="ar" aria-hidden="true">↓</i>';
+const pic = (n, alt, eager = false) => `<img src="${src(n)}" alt="${alt}" ${eager === 'ahead' ? 'fetchpriority="low"' : eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`; // 'ahead': pictures behind a wipe, which a lazy image would only start to load once uncovered
+const btn = (href, t, cls = '', icon = UP) => `<a class="btn ${cls}" href="${href}">${t} ${icon}</a>`;
+const more = (href, t) => `<a class="more" href="${href}">${t} ${UP}</a>`;
 const num = i => String(i + 1).padStart(2, '0');
+const slot = (kind = 'Photograph') => `<span class="slot-in">${kind} to follow</span>`;
 
-/* a process told in pictures: numbered steps, arrows between them where the order is the point */
-function proc(pr, id = 'h-proc') {
-  return `<section class="sec proc-sec" aria-labelledby="${id}"><div class="container">
-    <div class="head stack"><h2 id="${id}">${pr.h}</h2>${pr.sub ? `<p class="lead">${pr.sub}</p>` : ''}</div>
-    <ol class="proc n${pr.steps.length}${pr.arrows ? ' arrows' : ''}">${pr.steps.map(([im, t, x], i) => `<li style="--i:${i}">
-      <figure class="proc-pic">${pic(im, t)}</figure>
-      <p class="proc-n">${num(i)}</p><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
-  </div></section>`;
-}
-
-const VIEWS = {
-  home: () => window.homeView ? homeView() : heroHome() + figures() + develop() + why() + selected() + how() + others() + testimonials() + aboutHome() + world() + faq() + close(),
-
-  services: () => pageHead('Custom engineering & product development.',
-    'Develop a new product, a specialised machine or a functional prototype with the engineering expertise your project requires. We support the agreed stages, from assessment to implementation.',
-    `<div class="acts">${btn('#book', 'Book a call')}</div>`) +
-    `<section class="sec svc-caps" aria-labelledby="h-svc"><div class="container">
-      <div class="head stack"><h2 id="h-svc">Choose your capability.</h2><p class="lead">From developing new products to solving specific technical challenges, we adapt our expertise to the requirements of your project.</p></div>
-      <ol class="caps">${CAPS.map(capCard).join('')}</ol></div></section>` +
-    `<section class="sec stages" aria-labelledby="h-stg"><div class="container">
-      <div class="head stack"><h2 id="h-stg">The delivery process.</h2><p class="lead">Start at the stage you need. Manufacturing and implementation join when the scope calls for them.</p></div>
-      <ol class="rows stage-rows">${STAGES.map(([t, x], i) => `<li style="--i:${i}"><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>` +
-    faq() + close(...CUSTOM),
-
-  service: k => {
-    const c = C(k) || CAPS[0];
-    const sup = c.cols
-      ? `<section class="sec support" aria-labelledby="h-sup"><div class="container">
-          <div class="head stack"><h2 id="h-sup">What we can support.</h2></div>
-          <ol class="cols4">${c.cols.map(([t, x], i) => `<li style="--i:${i}"><p class="proc-n">${num(i)}</p><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol></div></section>`
-      : `<section class="sec support" aria-labelledby="h-sup"><div class="container support-in">
-          <div class="head"><h2 id="h-sup">What we can support.</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ''}</div>
-          <ol class="rows">${c.support.map(s => `<li><h3>${s}</h3></li>`).join('')}</ol></div></section>`;
-    const cl = c.close || ['Have a similar challenge?', 'Tell Augusto what needs to work. A 15-minute call is enough to find the next step.', c.cta];
-    return pageHead(c.n, c.h1, `<div class="acts">${btn('#book', c.cta)}</div>`,
-      `<a href="#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">${c.n}</span>`) +
-      `<section class="svc-hero"><div class="container">${wide(c.hero[0], c.hero[1], c.hero[2] || '')}</div></section>` +
-      sup +
-      `<section class="sec related" aria-labelledby="h-rel"><div class="container">
-        <div class="head stack"><h2 id="h-rel">${c.relH}</h2></div>
-        <ul class="ops rel n${c.rel.length}">${c.rel.map(relCard).join('')}</ul></div></section>` +
-      proc(c.proc) + faq(FAQ.slice(0, 3)) + close(...cl);
-  },
-
-  projects: () => pageHead('From concept to implementation.',
-    'A selection of projects showcasing our engineering capabilities across different industries.') +
-    selected() + others(false) + close(...CUSTOM),
-
-  project: k => {
-    const p = P(k) || PROJECTS[0];
-    const c = C(p.cap);
-    const i = PROJECTS.indexOf(p), nx = PROJECTS[(i + 1) % PROJECTS.length];
-    const facts = [c ? `<a href="#services/${c.k}">${c.n}</a>` : 'Artistic collaboration', p.credit, p.concept ? 'Concept' : ''].filter(Boolean);
-    const heroImg = p.sel || p.g;
-    const g = p.sel ? p.gal : p.img.slice(1);
-    const top = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">${p.n}</span></nav>
-          <h1>${p.n}</h1>
-          <p class="lead">${p.line}</p>
-          <p class="facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>`;
-    const body = p.sel
-      ? `<section class="sec case" aria-labelledby="h-case"><div class="container case-in">
-          <h2 id="h-case" class="sr">The project</h2>
-          <div class="cs"><h3>Challenge</h3><p>${p.challenge}</p></div>
-          <div class="cs"><h3>Solution</h3><p>${p.solution}</p></div>
-        </div></section>
-        <section class="results" aria-labelledby="h-res"><div class="container">
-          <h2 id="h-res">Results</h2>
-          <dl>${p.results.map(([n, l]) => `<div><dd data-count="${n}">${n}</dd><dt>${l}</dt></div>`).join('')}</dl>
-        </div></section>`
-      : `<section class="sec case" aria-labelledby="h-case"><div class="container case-in one">
-          <h2 id="h-case" class="sr">The project</h2><p class="statement">${p.lead}</p></div></section>`;
-    const media = p.sel ? `<section class="sec case-media" aria-labelledby="h-vid"><div class="container case-media-in">
-        <div class="head"><h2 id="h-vid">Watch the project.</h2><p class="lead">Footage of the development and the system in operation.</p></div>
-        <figure class="vslot" role="img" aria-label="Video placeholder"><span class="vslot-play" aria-hidden="true"></span><figcaption>Project video, to be supplied by Zolid</figcaption></figure>
-      </div></section>
-      <section class="sec pubs-sec" aria-labelledby="h-pubs"><div class="container pubs-in">
-        <div class="head"><h2 id="h-pubs">In the press.</h2><p class="lead">Independent publications about the project.</p></div>
-        ${p.pubs.length ? `<ul class="pubs">${p.pubs.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span class="pubs-s">${s}</span><span class="pubs-t">${t}</span><i aria-hidden="true">↗</i></a></li>`).join('')}</ul>`
-          : `<p class="vslot small-slot">Publications to be supplied by Zolid</p>`}
-      </div></section>` : '';
-    const hero = p.sel
-      ? `<section class="case-hero" data-enter><div class="container case-top"><div class="case-tx">${top}</div>
-          <div class="case-pic scanin">${pic(heroImg, p.n, '', '', true)}<span class="scanin-l" aria-hidden="true"></span></div></div></section>`
-      : `<section class="case-hero" data-enter><div class="container">${top}</div>
-          <div class="container">${wide(heroImg, p.n)}</div></section>`;
-    const gal = g.length ? `<section class="sec gallery" aria-labelledby="h-gal"><div class="container">
-        <h2 id="h-gal" class="sr">Gallery</h2>
-        <div class="gal g${g.length > 2 ? 2 : 1}">${g.map((n, j) => `<figure style="--i:${j}">${pic(n, `${p.n}, image ${j + 2}`)}</figure>`).join('')}</div>
-      </div></section>` : '';
-    return hero + body + gal + media +
-      `<section class="sec next" aria-label="More projects"><div class="container next-in">
-        ${c ? `<a class="next-card" href="#services/${c.k}"><span>Related service</span><b>${c.n}</b></a>` : `<a class="next-card" href="#projects"><span>All work</span><b>Projects</b></a>`}
-        <a class="next-card" href="#projects/${nx.k}"><span>Next project</span><b>${nx.n}</b></a>
-      </div></section>` +
-      close(...CUSTOM);
-  },
-
-  about: () => {
-    const f = TEAM.founder;
-    const face = m => m.img ? pic(m.img, m.n, '50% 30%') : `<span class="crew-ph" aria-hidden="true">${m.n.split(' ').map(w => w[0]).join('')}</span>`;
-    return `<section class="ab-hero" data-enter><div class="container ab-hero-in">
-        <div class="ab-tx">
-          <p class="eyebrow">About Zolid</p>
-          <h1>Your project is our only project.</h1>
-          <p class="lead">We are an international design and engineering company specializing in the development of custom products, machines and systems.</p>
-          <p class="lead">We work on one project at a time, bringing together the right specialists for each challenge, with our founder directly involved throughout the entire development process.</p>
-        </div>
-        <div class="ab-media scanin">${pic('about-hero', 'A Zolid technician in a hard hat and orange vest assembling a black steel frame', '', '', true)}<span class="scanin-l" aria-hidden="true"></span></div>
-      </div></section>` +
-      `<section class="sec team2 band" aria-labelledby="h-team"><div class="container">
-        <div class="team2-top">
-          <div class="head"><h2 id="h-team">Multidisciplinary expertise with direct founder leadership.</h2>
-            <p class="lead">We bring together the right specialists for each project, with clearly defined responsibilities and direct communication throughout the development process.</p></div>
-          <article class="founder">
-            <div class="founder-pic">${face(f)}</div>
-            <div class="founder-tx"><h3>${f.n}</h3><p class="role">${f.r}</p><p>${f.d}</p><p class="yrs">${f.y}</p></div>
-          </article>
-        </div>
-        <ul class="crew">${TEAM.crew.map((m, i) => `<li style="--i:${i}"><div class="crew-pic">${face(m)}</div><h3>${m.n}</h3><p>${m.r}</p>${m.y ? `<p class="yrs">${m.y}</p>` : ''}</li>`).join('')}</ul>
-      </div></section>` +
-      world(true) +
-      close('Speak directly with the people developing your solution.', 'A 15-minute introductory call with Augusto. Bring the problem; the specification can come later.', 'Book a call');
-  },
-
-  book: () => `<section class="book" data-enter><div class="container book-in">
-      <div class="book-head">
-        <h1>Let’s talk about what you need to develop.</h1>
-        <p class="lead">Share a few details with Augusto and choose a time for a 15-minute introductory call.</p>
-        <ol class="bsteps" aria-label="Booking steps">${['Meet Augusto', 'Your project', 'Choose a time', 'Confirmation'].map((t, i) => `<li data-s="${i}">${t}</li>`).join('')}</ol>
-        <p class="alt">Or email us directly: <a href="mailto:${EMAIL}">${EMAIL}</a></p>
-      </div>
-      <div class="book-panel" id="bpanel" aria-live="polite"></div>
-    </div></section>`
-};
-
-const TITLES = {
-  home: 'Custom Engineering & Product Development | Zolid', services: 'Custom Engineering Services | Zolid',
-  projects: 'Custom Engineering Case Studies | Zolid', about: 'Founder-led Design & Engineering | Zolid', book: 'Book a Call with Zolid’s Founder'
-};
-
-/* ---------------- booking flow (prototype: nothing is sent) ---------------- */
-let bstep = 0;
-function bookDraw() {
-  const el = $('#bpanel'); if (!el) return;
-  $$('.bsteps li').forEach((li, i) => { li.classList.toggle('on', i === bstep); li.classList.toggle('done', i < bstep); li.toggleAttribute('aria-current', i === bstep); });
-  const sel = (n, label, opts, req) => `<label class="fld"><span>${label}${req ? '' : ' <em>(optional)</em>'}</span><select name="${n}" ${req ? 'required' : ''}><option value="">Select</option>${opts.map(o => `<option>${o}</option>`).join('')}</select><small class="err"></small></label>`;
-  const inp = (n, label, type = 'text', req = true, ac = '') => `<label class="fld"><span>${label}${req ? '' : ' <em>(optional)</em>'}</span><input name="${n}" type="${type}" ${req ? 'required' : ''} ${ac ? `autocomplete="${ac}"` : ''}><small class="err"></small></label>`;
-  if (bstep === 0) el.innerHTML = `<div class="intro-v">
-      <div class="iv-media">${pic('augusto-1', 'Augusto Berg introducing Zolid', '50% 35%', '', true)}<button class="iv-play" type="button" aria-label="Watch introduction"><span></span></button></div>
-      <p class="iv-script" hidden>“Hi, I’m Augusto, founder of Zolid. We develop custom products, machines and systems for challenges that standard solutions cannot solve. Tell me what you need to achieve, even if your project is still an idea. In our 15-minute call, we’ll discuss your requirements and identify the next step together.”</p>
-      <div class="acts"><button class="btn" type="button" data-b="next">Continue</button><button class="btn ghost" type="button" data-b="next">Skip video</button></div></div>`;
-  if (bstep === 1) el.innerHTML = `<form class="bform" novalidate>
-      <h2>Tell us about your project.</h2>
-      <p class="muted">A few details help Augusto prepare. It is fine if you do not have everything defined yet.</p>
-      <div class="grid2">${inp('name', 'Full name', 'text', true, 'name')}${inp('company', 'Company', 'text', true, 'organization')}${inp('email', 'Work email', 'email', true, 'email')}${inp('country', 'Country', 'text', false, 'country-name')}</div>
-      <div class="grid2">${sel('need', 'What do you need to develop?', FORM.need, true)}${sel('industry', 'Industry', FORM.industry, false)}</div>
-      <label class="fld"><span>Briefly describe what you need to achieve.</span><textarea name="overview" rows="4" required placeholder="Include known constraints if available. Please do not share confidential files at this stage."></textarea><small class="err"></small></label>
-      <div class="grid2">${sel('stage', 'Project stage', FORM.stage, false)}${sel('timeline', 'When do you need it delivered?', FORM.timeline, false)}</div>
-      <p class="muted small">We use your details to respond to your inquiry and manage your meeting. Read our <a href="#book">Privacy Policy</a>.</p>
-      <div class="acts"><button class="btn" type="submit">Continue</button><button class="btn ghost" type="button" data-b="back">Back</button></div></form>`;
-  if (bstep === 2) {
-    el.innerHTML = `<div class="slots"><h2>Choose a time to speak with Augusto.</h2><p class="muted">Select an available 15-minute slot in your time zone (${Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' ')}).</p><p class="loading" role="status">Checking availability…</p></div>`;
-    setTimeout(() => {
-      const s = $('.slots'); if (!s || bstep !== 2) return;
-      const days = []; const d = new Date(); d.setHours(0, 0, 0, 0);
-      while (days.length < 4) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) days.push(new Date(d)); }
-      const times = ['09:00', '10:30', '15:00', '16:15'];
-      $('.loading', s).remove();
-      s.insertAdjacentHTML('beforeend', `<div class="days">${days.map((dd, i) => `<fieldset><legend>${dd.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</legend>${times.filter((_, j) => (i + j) % 3).map(t => `<button type="button" class="slot" aria-pressed="false">${t}</button>`).join('')}</fieldset>`).join('')}</div>
-        <p class="muted small">Sample times for the prototype.</p>
-        <div class="acts"><button class="btn" type="button" data-b="book" disabled>Book this time</button><button class="btn ghost" type="button" data-b="back">Back</button></div>`);
-    }, 650);
-  }
-  if (bstep === 3) el.innerHTML = `<div class="done"><span class="tick" aria-hidden="true"></span><h2>Your call is booked.</h2><p class="lead">Check your email for the meeting details and rescheduling link.</p><p class="muted small">This is a prototype: no booking was made and nothing was sent.</p><div class="acts">${btn('#projects', 'Explore our projects', 'ghost')}</div></div>`;
-  const f = $('h2, h1', el); if (f && bstep) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-b]');
-  if (b) { const a = b.dataset.b; if (a === 'next' || a === 'book') bstep++; if (a === 'back') bstep--; bookDraw(); return; }
-  const pl = e.target.closest('.iv-play'); if (pl) { const s = $('.iv-script'); s.hidden = !s.hidden; pl.classList.toggle('on', !s.hidden); pl.setAttribute('aria-label', s.hidden ? 'Watch introduction' : 'Hide introduction'); return; }
-  const sl = e.target.closest('.slot');
-  if (sl) { $$('.slot').forEach(x => x.setAttribute('aria-pressed', x === sl)); const go = $('[data-b="book"]'); if (go) go.disabled = false; }
-});
-document.addEventListener('submit', e => {
-  const f = e.target.closest('.bform'); if (!f) return;
-  e.preventDefault(); let ok = true;
-  $$('input,select,textarea', f).forEach(x => {
-    const err = x.closest('.fld').querySelector('.err');
-    let m = '';
-    if (x.required && !x.value.trim()) m = 'Please complete this field.';
-    else if (x.type === 'email' && x.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value)) m = 'Enter a valid work email address.';
-    err.textContent = m; x.setAttribute('aria-invalid', !!m); if (m && ok) { x.focus(); ok = false; }
-  });
-  if (ok) { bstep = 2; bookDraw(); }
-});
-
-/* ---------------- the stage viewer: the cabin rebuilt by a scan line ---------------- */
+/* ---------------- the cabin, rebuilt stage by stage under a scan line ---------------- */
 const clamp01 = x => Math.max(0, Math.min(1, x));
-function stageBox(cls = '') {
-  return `<div class="stagebox ${cls}" data-stagebox role="img" aria-label="The same cabin from first concept sketch to finished build">
-    ${CABIN.map((s, i) => `<img class="st" src="${IMG}${s.f}" alt="" decoding="async"${i === CABIN.length - 1 ? ' fetchpriority="high"' : ''}>`).join('')}
-    <span class="scan" aria-hidden="true"></span>
-    <span class="brk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  </div>`;
-}
-function stageRail(interactive) {
-  return `<div class="srail" ${interactive ? 'role="group" aria-label="Development stages"' : 'aria-hidden="true"'}>${CABIN.map((s, i) =>
-    interactive ? `<button type="button" data-st="${i}" aria-pressed="false" aria-label="${s.n}"><span>${s.s}</span></button>` : `<span data-st="${i}"><span>${s.s}</span></span>`).join('')}</div>`;
+function cabin(link, eager) {
+  const box = `<span class="stagebox" data-stagebox role="img" aria-label="The cabin as a sketch, a wireframe, a CAD model, a prototype and the finished cabin">
+      ${CABIN.map((s, i) => `<img class="st" src="${IMG}${s.f}?v=9" alt="" decoding="async"${eager && (i === 0 || i === CABIN.length - 1) ? ' fetchpriority="high"' : ''}>`).join('')}
+      <span class="scan" aria-hidden="true"></span></span>`;
+  const cap = 'Automotive Tech Simulator · From first sketch to working cabin';
+  return `<figure class="cabin">
+    ${link ? `<a class="cabin-a" href="${link}" aria-label="Automotive Tech Simulator: view the project">${box}</a>` : box}
+    <div class="srail" role="group" aria-label="Development stages">${CABIN.map((s, i) => `<button type="button" data-st="${i}" aria-pressed="false" aria-label="${s.n}"><span>${s.n}</span></button>`).join('')}</div>
+    <figcaption>${link ? `<a href="${link}">${cap}</a>` : cap}</figcaption>
+  </figure>`;
 }
 function setStage(box, x, rail) {
   const imgs = box.querySelectorAll('.st'), n = imgs.length - 1;
   x = Math.max(0, Math.min(n, x));
   imgs.forEach((im, k) => { const r = k === 0 ? 1 : clamp01(x - (k - 1)); im.style.clipPath = `inset(0 ${((1 - r) * 100).toFixed(3)}% 0 0)`; });
-  const f = x - Math.floor(x);
+  const f = x - Math.floor(x), active = Math.round(x);
   box.style.setProperty('--f', f.toFixed(4));
   box.classList.toggle('scanning', f > 0.002 && f < 0.998);
-  const active = Math.round(x);
-  box.dataset.active = active;
-  if (rail) rail.querySelectorAll('[data-st]').forEach(b => {
-    const on = +b.dataset.st === active;
-    b.classList.toggle('on', on); b.classList.toggle('past', +b.dataset.st < active);
-    if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', on);
-  });
+  rail.querySelectorAll('[data-st]').forEach(b => { const on = +b.dataset.st === active; b.classList.toggle('on', on); b.classList.toggle('past', +b.dataset.st < active); b.setAttribute('aria-pressed', on); });
 }
-/* time-driven: plays the stages once, then the rail buttons move between them */
-function stagePlayer(box, rail) {
-  let x = 0, raf = 0;
-  const n = CABIN.length - 1;
+/* plays once, quickly, and rests on the finished cabin; the stage buttons move between the pictures */
+let stopCabin = null;
+function playCabin() {
+  if (stopCabin) { stopCabin(); stopCabin = null; }
+  const box = $('[data-stagebox]'); if (!box) return;
+  const rail = $('.srail', box.closest('figure')), n = CABIN.length - 1;
+  let x = n, raf = 0, live = true;
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  function tween(to, ms, delay = 0) {
+  const tween = (to, ms, delay = 0) => new Promise(res => {
     cancelAnimationFrame(raf);
     const from = x, t0 = performance.now() + delay;
-    return new Promise(res => {
-      const step = now => {
-        const t = clamp01((now - t0) / ms);
-        x = from + (to - from) * ease(t); setStage(box, x, rail);
-        if (t < 1) raf = requestAnimationFrame(step); else res();
-      };
-      raf = requestAnimationFrame(step);
-    });
-  }
-  if (reduce.matches) { x = n; setStage(box, x, rail); }
+    const step = now => { const t = clamp01((now - t0) / ms); x = from + (to - from) * ease(t); setStage(box, x, rail); if (t < 1) raf = requestAnimationFrame(step); else res(); };
+    raf = requestAnimationFrame(step);
+  });
+  let user = false;
+  if (reduce.matches) setStage(box, n, rail);
   else {
-    setStage(box, 0, rail);
-    (async () => { for (let k = 1; k <= n; k++) { await tween(k, 900, k === 1 ? 700 : 420); } })();
+    x = 0; setStage(box, 0, rail);
+    const ready = Promise.all($$('.st', box).map(im => im.decode ? im.decode().catch(() => {}) : 0));
+    Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(async () => { for (let k = 1; k <= n && live && !user; k++) await tween(k, 560, k === 1 ? 450 : 260); });
   }
-  rail.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; const to = +b.dataset.st; reduce.matches ? (x = to, setStage(box, x, rail)) : tween(to, 380 + 320 * Math.abs(to - x)); });
-  return () => cancelAnimationFrame(raf);
+  rail.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; user = true; const to = +b.dataset.st; if (reduce.matches) { x = to; setStage(box, x, rail); } else tween(to, 280 + 220 * Math.abs(to - x)); });
+  stopCabin = () => { live = false; cancelAnimationFrame(raf); };
 }
 
-/* figures count up once, when half visible */
-function setupCounts() {
-  const els = $$('[data-count]'); if (!els.length) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; io.unobserve(e.target);
-    const el = e.target, raw = el.dataset.count, m = raw.match(/^([\d,.]+)(.*)$/);
-    if (!m || reduce.matches) return;
-    const target = parseFloat(m[1].replace(/,/g, '')), comma = m[1].includes(','), t0 = performance.now();
-    const fmt = v => { const r = Math.round(v); return comma ? r.toLocaleString('en-US') : String(r); };
-    const tick = now => { const t = clamp01((now - t0) / 1400), v = target * (1 - Math.pow(1 - t, 3)); el.textContent = fmt(v) + m[2]; if (t < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }), { threshold: 0.5 });
-  els.forEach(el => io.observe(el));
+/* ---------------- home sections, in the order of the brief ---------------- */
+const SIM = '#projects/automotive-tech-simulator';
+const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
+  <div class="container ho-in">
+    <div class="ho-tx">
+      <p class="eyebrow">Engineering &amp; Product Development</p>
+      <h1 id="h-hero">When standard solutions don’t work, we develop and build what does.</h1>
+      <p class="lead">Whether you have an idea you have always wanted to bring to life, a problem you haven’t been able to solve or something you would like to improve, our founder and a team of specialists work alongside you to develop a solution tailored to your needs.</p>
+      <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#home?at=selected', 'Explore our projects', 'ghost', DOWN)}</div>
+    </div>
+    ${cabin(SIM, true)}
+  </div>
+</section>`;
+
+const world = () => `<section class="wm" aria-labelledby="h-world">
+  <div class="container wm-in">
+    <div class="wm-tx">
+      <h2 id="h-world">Where we have worked</h2>
+      <p class="lead">We started in Peru in 2014. Since then, we have worked with clients in 15 countries. Today, we operate from Europe and travel wherever our clients need us.</p>
+      <p class="wm-n"><b>15</b><span>countries</span></p>
+    </div>
+    <div class="wm-map" role="img" aria-label="World map marking the 15 countries: ${PLACES.map(p => p[0]).join(', ')}">
+      <span class="wm-dots"></span>
+      ${PLACES.map(([n, x, y, s, dy = 0], i) => `<span class="pt ${s}" style="left:${x}%;top:${y}%;--i:${i};--dy:${dy}px"><i></i><b>${n}</b></span>`).join('')}
+    </div>
+    <p class="wm-list" aria-hidden="true">${PLACES.map(p => `<span>${p[0]}</span>`).join('')}</p>
+    <div class="wm-logos" aria-label="Client logos"><p>Clients</p><ul>${'<li><span>Logo to follow</span></li>'.repeat(5)}</ul></div>
+  </div>
+</section>`;
+
+const resList = (r, cls = 'res') => `<dl class="${cls}">${r.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
+const viewLink = p => `<a class="go" href="#projects/${p.k}" aria-label="View project: ${p.n}">View project ${UP}</a>`;
+const selCard = (p, i) => `<article class="sl-card" data-card="${p.k}" style="--i:${i}">
+    <a class="sl-pic scanin" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(p.img, p.alt, 'ahead')}<span class="scanin-l"></span></a>
+    <p class="sl-with">${p.with}</p>
+    <h3><a href="#projects/${p.k}">${p.n}</a></h3>
+    <p class="sl-tx">${p.card}</p>
+    ${resList(p.res)}
+    ${viewLink(p)}
+  </article>`;
+const selected = () => `<section class="sl" id="selected" aria-labelledby="h-sel">
+  <div class="container">
+    <div class="hd"><h2 id="h-sel">Selected Projects</h2><p class="lead">We developed each of these projects for a particular client. For some, the starting point was a practical need. For others, it was something they’d always dreamed of building.</p></div>
+    <div class="sl-grid">${SELECTED.map(selCard).join('')}</div>
+  </div>
+</section>`;
+
+const card = (p, i) => `<li class="pc" data-card="${p.k}" style="--i:${i % 3}">
+    <a class="pc-pic${p.img ? '' : ' slot'}" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${p.img ? pic(p.img, p.alt) : slot()}</a>
+    <h3><a href="#projects/${p.k}">${p.n}</a>${p.tag ? ` <span class="tag">${p.tag}</span>` : ''}</h3>
+    <p>${p.card}</p>
+    ${viewLink(p)}
+  </li>`;
+const others = all => `<section class="ot" id="other" aria-labelledby="h-oth">
+  <div class="container">
+    <div class="hd row"><h2 id="h-oth">Other Projects</h2>${all ? '' : more('#projects', 'View all projects')}</div>
+    <ul class="pc-grid">${(all ? OTHERS : OTHERS.slice(0, HOME_OTHERS)).map(card).join('')}</ul>
+  </div>
+</section>`;
+
+const why = () => `<section class="wy" aria-labelledby="h-why">
+  <div class="container">
+    <div class="hd"><h2 id="h-why">Why Zolid?</h2></div>
+    <ol class="wy-grid">${WHY.map(([t, x], i) => `<li style="--i:${i}"><span class="wy-n">${num(i)}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
+    <p class="wy-foot">${more('#about', 'Meet the team')}</p>
+  </div>
+</section>`;
+
+const how = () => `<section class="hw" aria-labelledby="h-how">
+  <div class="container hw-in">
+    <div class="hw-hd"><h2 id="h-how">How we work</h2>${btn('#book', 'Discuss your project')}</div>
+    <ol class="hw-list" data-progress>${STEPS.map(([t, x], i) => `<li><span class="hw-n">${num(i)}</span><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
+  </div>
+</section>`;
+
+/* one place, reserved until a testimonial is approved: quotation, name, role, company and project */
+const testimonials = () => `<section class="tq" aria-labelledby="h-q">
+  <div class="container tq-in">
+    <h2 id="h-q">What our clients say about working with us</h2>
+    <figure class="tq-slot">
+      <blockquote><p>Client testimonial to follow</p></blockquote>
+      <figcaption><span>Name</span><span>Role</span><span>Company</span><span>Link to the project</span></figcaption>
+    </figure>
+  </div>
+</section>`;
+
+const faq = () => `<section class="fq" aria-labelledby="h-faq">
+  <div class="container fq-in">
+    <h2 id="h-faq">Before you get in touch</h2>
+    <div class="acc">${FAQ.map(([q, a], i) => `<details${i ? '' : ' open'}><summary><h3>${q}</h3><i aria-hidden="true"></i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>
+  </div>
+</section>`;
+
+const callCopy = `<p class="lead">Spend 15 minutes with our founder. We’ll talk through what you need, how we can help and what the next step would be.</p>
+      <div class="acts">${btn('#book', 'Book a 15-minute call')}</div>
+      <p class="mail">Prefer email? <a href="mailto:${EMAIL}">Get in touch ${UP}</a></p>`;
+const call = () => `<section class="cl" id="call" aria-labelledby="h-call">
+  <div class="container cl-in">
+    <h2 id="h-call">Tell us what you’re working on.</h2>
+    <div class="cl-vid">${pic('founder-portrait', 'Zolid’s founder looking at the camera')}<button class="play" type="button" data-play aria-label="Play the founder’s video"><span></span></button></div>
+    <div class="cl-tx">${callCopy}</div>
+  </div>
+</section>`;
+const callShort = () => `<section class="cl short" aria-labelledby="h-call"><div class="container cl-in"><h2 id="h-call">Tell us what you’re working on.</h2><div class="cl-tx">${callCopy}</div></div></section>`;
+
+/* ---------------- project page ---------------- */
+let from = 'projects';
+const backLink = p => `<a class="back" href="#${from}?at=${p.k}"><i class="ar" aria-hidden="true">←</i> Back to projects</a>`;
+const fig = ([f, ar, cap, alt, kind], name) => `<figure style="--ar:${ar}">
+    <div class="ph${f ? '' : ' slot'}">${f === 'lab-set' ? `<picture><source media="(max-width: 40rem)" srcset="${src('lab-set-m')}">` : ''}${f ? `<img src="${f.startsWith('stage/') ? IMG + f + '.jpg?v=9' : src(f)}" alt="${alt || `${name}: ${cap}`}" loading="lazy">${f === 'lab-set' ? '</picture>' : ''}` : slot(kind === 'video' ? 'Short video' : 'Photograph')}</div>
+    ${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+function block(b, p, i) {
+  const paras = a => a.map(x => `<p>${x}</p>`).join('');
+  if (b.p) return `<section class="pt-tx"><div class="container"><div class="half${b.p.length > 1 || b.h ? '' : ' one'}">${b.h ? `<h2>${b.h}</h2><div>${paras(b.p)}</div>` : `<p class="big">${b.p[0]}</p>${b.p.length > 1 ? `<div>${paras(b.p.slice(1))}</div>` : ''}`}</div></div></section>`;
+  if (b.list) return `<section class="pt-tx"><div class="container"><div class="half"><h2>${b.h}</h2><dl class="parts">${b.list.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></div></div></section>`;
+  if (b.pair) return `<section class="pt-pair"><div class="container"><div class="pair">${b.pair.map(([t, x, f, alt]) => `<article><div class="ph">${pic(f, alt)}</div><h2>${t}</h2>${paras(x)}</article>`).join('')}</div></div></section>`;
+  if (b.results) return `<section class="pt-res" aria-label="Results"><div class="container"><dl>${b.results.map(r => r.length === 3
+    ? `<div><dt>${r[2]}</dt><dd class="ba"><span><small>Before</small>${r[0]}</span><i class="ar" aria-hidden="true">→</i><span class="af"><small>After</small>${r[1]}</span></dd></div>`
+    : `<div><dt>${r[1]}</dt><dd>${r[0]}</dd></div>`).join('')}</dl>${b.by ? `<p class="by">${b.by}</p>` : ''}</div></section>`;
+  if (b.grid) return `<section class="pt-pics" aria-label="Gallery"><div class="container"><div class="gg">${b.grid.map(r => fig(r, p.n)).join('')}</div></div></section>`;
+  return `<section class="pt-pics"><div class="container"><div class="jr${b.row.length === 1 && b.row[0][1] > 3 ? ' pano' : ''}">${b.row.map(r => fig(r, p.n)).join('')}</div></div></section>`;
+}
+function projectView(p) {
+  const nx = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length], [hf, har] = p.hero || ['', 1.5];
+  const media = p.viewer ? cabin('', true)
+    : `<div class="ph ${hf ? 'scanin' : 'slot'}" style="--ar:${har}">${hf ? pic(hf, p.alt, true) + '<span class="scanin-l"></span>' : slot()}</div>`;
+  const links = !p.links ? '' : `<section class="pt-links" aria-labelledby="h-links"><div class="container half"><h2 id="h-links">${typeof p.links === 'string' ? p.links : 'In the press'}</h2>
+      ${typeof p.links === 'string' ? '<p class="slot line"><span class="slot-in">Link to follow</span></p>'
+      : `<ul>${p.links.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span>${s}</span><b>${t}</b>${UP}</a></li>`).join('')}</ul>`}</div></section>`;
+  return `<article class="pj">
+    <header class="pj-hd ${!p.viewer && har < 1 ? 'tall' : ''}" data-enter><div class="container">
+      <div class="pj-tx">${backLink(p)}
+        <h1>${p.n}</h1>
+        ${p.with ? `<p class="lead">${p.with}</p>` : `<p class="lead">${p.card}</p>`}
+        ${p.facts ? `<dl class="facts">${p.facts.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}</div>
+      <div class="pj-pic">${media}</div></div></header>
+    ${p.body.map((b, i) => block(b, p, i)).join('')}${links}
+    <section class="pj-end" aria-label="What next"><div class="container">
+      <a class="nx" href="#projects/${nx.k}"><span>Next project</span><b>${nx.n}</b></a>
+      <div>${btn('#book', 'Discuss a similar project')}${backLink(p)}</div></div></section>
+  </article>`;
 }
 
-/* ---------------- router ---------------- */
-function render() {
-  const h = (location.hash || '#home').slice(1);
-  const [name, arg] = h.split('/');
-  let html, key = name;
-  if (name === 'services' && arg) { html = VIEWS.service(arg); key = 'services'; document.title = (C(arg) || CAPS[0]).seo; }
-  else if (name === 'projects' && arg) { html = VIEWS.project(arg); key = 'projects'; const p = P(arg) || PROJECTS[0]; document.title = `${p.n} | Zolid`; }
-  else { key = VIEWS[name] ? name : 'home'; html = VIEWS[key](); document.title = TITLES[key]; }
-  if (window.homeTeardown) homeTeardown();
-  $('#view').innerHTML = html;
-  document.documentElement.dataset.route = key;
-  $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  menu(false);
-  if (key === 'book') { bstep = 0; bookDraw(); }
-  window.scrollTo(0, 0);
-  setupVideos(); setupFilters(); setupCounts(); setupReveal();
-  if (key === 'home' && window.homeMount) homeMount();
-  $$('.switch a').forEach(a => a.href = a.dataset.base + location.hash);
-}
-window.addEventListener('hashchange', render);
+/* ---------------- views ---------------- */
+const soon = (h, x) => `<section class="pg" data-enter><div class="container"><h1>${h}</h1><p class="lead">${x}</p><p>Questions? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div></section>`;
+const person = (m, i) => `<li style="--i:${i % 2}"><div class="tm-pic">${pic(m.img, m.alt)}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p><p>${m.d}</p></div></li>`;
+const VIEWS = {
+  home: () => hero() + world() + selected() + others(false) + why() + how() + testimonials() + faq() + call(),
+  projects: () => `<section class="pg slim" data-enter><div class="container"><h1>Projects</h1></div></section>` + selected() + others(true) + callShort(),
+  about: () => `<section class="pg slim" data-enter><div class="container"><h1>The people behind Zolid</h1></div></section>
+    <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${TEAM.slice(0, 2).map(person).join('')}</ul><ul class="tm-rest">${TEAM.slice(2).map(person).join('')}</ul></div></section>` + callShort(),
+  book: () => `<section class="bk" data-enter><div class="container bk-in">
+      <div class="bk-hd"><h1>Book a call</h1>
+        <p class="lead">Spend 15 minutes with our founder. We’ll talk through what you need, how we can help and what the next step would be.</p>
+        <ol class="bsteps">${['Your project', 'Choose a time', 'Confirmation'].map(t => `<li>${t}</li>`).join('')}</ol>
+        <p class="mail">Prefer email? <a href="mailto:${EMAIL}">Get in touch ${UP}</a></p></div>
+      <div class="bk-panel" id="bpanel" aria-live="polite"></div></div></section>`,
+  privacy: () => soon('Privacy policy', 'The approved policy will be published here before launch.'),
+  legal: () => soon('Legal notice', 'The approved legal notice will be published here before launch.')
+};
+const TITLES = {
+  home: 'Engineering & Product Development | Zolid', projects: 'Projects | Zolid', about: 'The people behind Zolid',
+  book: 'Book a call | Zolid', privacy: 'Privacy policy | Zolid', legal: 'Legal notice | Zolid'
+};
 
-/* filters */
-function setupFilters() {
-  $$('.filter').forEach(bar => bar.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b));
-    $$('#' + bar.dataset.for + ' > li').forEach(li => { li.hidden = b.dataset.f !== 'all' && li.dataset.grp !== b.dataset.f; });
-  }));
-}
-
-/* videos: play only while visible, with a pause control; still under reduced motion */
-let vio;
-function setupVideos() {
-  if (vio) vio.disconnect();
-  vio = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target, w = v.closest('.vwrap');
-    if (e.isIntersecting && !reduce.matches && !w.classList.contains('paused')) v.play().catch(() => {}); else v.pause();
-  }), { threshold: .2 });
-  $$('.vwrap video').forEach(v => { v.muted = true; vio.observe(v); });
+/* ---------------- booking flow (prototype: nothing is sent) ---------------- */
+let bstep = 0, booking = {};
+const fld = (n, label, { type = 'text', req = false, ac = '', hint = '', area = false } = {}) => `<label class="fld"><span>${label}</span>
+  ${area ? `<textarea name="${n}" rows="4" ${req ? 'required' : ''}></textarea>` : `<input name="${n}" type="${type}" ${req ? 'required' : ''} ${ac ? `autocomplete="${ac}"` : ''}>`}
+  ${hint ? `<small>${hint}</small>` : ''}<small class="err" role="alert"></small></label>`;
+function bookDraw() {
+  const el = $('#bpanel'); if (!el) return;
+  $$('.bsteps li').forEach((li, i) => { li.classList.toggle('on', i === bstep); li.classList.toggle('done', i < bstep); i === bstep ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+  if (bstep === 0) {
+    el.innerHTML = `<form class="bform" novalidate>
+      <div><h2>What would you like to build, test or improve?</h2><p>Tell us a little about your project so we can come prepared. A couple of sentences are enough.</p></div>
+      <div class="grid2">${fld('name', 'Full name', { req: true, ac: 'name' })}${fld('email', 'Email address', { type: 'email', req: true, ac: 'email' })}${fld('company', 'Company (optional)', { ac: 'organization' })}${fld('location', 'Location (optional)', { ac: 'address-level2' })}</div>
+      ${fld('project', 'Project description', { req: true, area: true, hint: 'Please leave out confidential details for now.' })}
+      ${fld('date', 'Is there a date we should plan around? (Optional)', { hint: 'For example, a trade fair, installation date or product launch.' })}
+      <div class="acts"><button class="btn" type="submit">See available times ${UP}</button></div>
+      <p class="pol">Read our <a href="#privacy">privacy policy</a>.</p></form>`;
+    $$('input,textarea', el).forEach(x => { x.value = booking[x.name] || ''; });
+  }
+  if (bstep === 1) {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '), days = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    while (days.length < 4) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 && !(d.getMonth() === 11 && d.getDate() === 25) && !(d.getMonth() === 0 && d.getDate() === 1)) days.push(new Date(d)); }
+    const times = [[9, 0], [10, 30], [15, 0], [16, 15]];
+    el.innerHTML = `<div class="slots"><h2>When would you like to talk?</h2><p>Choose a time that works for you. Each call lasts 15 minutes.</p>
+      <p class="tz">Times shown in your time zone: ${zone}</p>
+      <div class="days">${days.map((dd, i) => `<fieldset><legend>${dd.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</legend>${times.filter((_, j) => (i + j) % 3).map(([h, m]) => { const t = new Date(dd); t.setHours(h, m); return `<button type="button" class="tslot" aria-pressed="false" data-when="${t.toISOString()}">${t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</button>`; }).join('')}</fieldset>`).join('')}</div>
+      <div class="acts"><button class="btn" type="button" data-b="1" disabled>Confirm booking ${UP}</button><button class="btn ghost" type="button" data-b="-1">Back</button></div></div>`;
+  }
+  if (bstep === 2) el.innerHTML = `<div class="done"><span class="tick" aria-hidden="true"></span><h2>You’re all set!</h2>
+      <p>We’ve sent a calendar invitation to your email with all the details.</p><p>Looking forward to hearing about your project.</p>
+      <div class="acts">${btn('#home', 'Back to homepage')}</div><p class="pol">Website preview: no call was booked and no email was sent.</p></div>`;
+  if (bstep) { const f = $('h2', el); f.tabIndex = -1; f.focus({ preventScroll: true }); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); }
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('.vpause'); if (!b) return;
-  const w = b.closest('.vwrap'), v = $('video', w), p = w.classList.toggle('paused');
-  if (p) v.pause(); else v.play().catch(() => {});
-  b.setAttribute('aria-label', p ? 'Play animation' : 'Pause animation');
+  const b = e.target.closest('[data-b]'); if (b) { bstep += +b.dataset.b; bookDraw(); return; }
+  const sl = e.target.closest('.tslot');
+  if (sl) { $$('.tslot').forEach(x => x.setAttribute('aria-pressed', x === sl)); $('[data-b="1"]').disabled = false; }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.bform'); if (!f) return;
+  e.preventDefault(); let ok = true;
+  $$('input,textarea', f).forEach(x => {
+    booking[x.name] = x.value;
+    const m = x.required && !x.value.trim() ? 'Please complete this field.' : x.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value) ? 'Enter a valid email address.' : '';
+    x.closest('.fld').querySelector('.err').textContent = m; x.setAttribute('aria-invalid', !!m); if (m && ok) { x.focus(); ok = false; }
+  });
+  if (ok) { bstep = 1; bookDraw(); }
 });
 
-/* nav: services menu and mobile menu */
+/* ---------------- router: #page, #projects/<name>, and ?at=<place> to land on a card or section ---------------- */
+let here = null;
+const parse = () => { const [path, qs = ''] = (location.hash || '#home').slice(1).split('?'); const [name, arg] = path.split('/'); return { path, name, arg, at: new URLSearchParams(qs).get('at') }; };
+function land(at, smooth) {
+  const sec = document.getElementById(at), c = $(`[data-card="${CSS.escape(at)}"]`), el = sec || c; if (!el) return false;
+  $$('[data-rv]').forEach(x => { if (x.contains(el) || el.contains(x)) x.classList.add('in'); });
+  el.scrollIntoView({ block: sec || el.offsetHeight > innerHeight - 100 ? 'start' : 'center', behavior: smooth && !reduce.matches ? 'smooth' : 'instant' });
+  const f = c ? $('h3 a', c) : $('h2', el); if (f) { if (!c) f.tabIndex = -1; f.focus({ preventScroll: true }); }
+  return true;
+}
+function render() {
+  const r = parse();
+  if (here === r.path) { if (r.at) land(r.at, true); return; }
+  let key = r.name, html, p = null;
+  if (key === 'projects' && r.arg) p = P(r.arg);
+  if ((key === 'projects' && r.arg && !p) || !VIEWS[key]) { location.replace(key === 'projects' ? '#projects' : '#home'); return; }
+  const first = here === null; here = r.path;
+  html = p ? projectView(p) : VIEWS[key]();
+  document.title = p ? `${p.n} | Zolid` : TITLES[key];
+  const view = $('#view'); view.innerHTML = html;
+  document.documentElement.dataset.route = p ? 'project' : key;
+  $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', p ? 'true' : 'page') : a.removeAttribute('aria-current'));
+  menu(false);
+  if (key === 'book') { bstep = 0; booking = {}; bookDraw(); }
+  setupReveal(); playCabin(); progress();
+  if (!(r.at && land(r.at))) { scrollTo({ top: 0, behavior: 'instant' }); if (!first) view.focus({ preventScroll: true }); }
+}
+addEventListener('hashchange', render);
+/* leaving a grid for a project: remember the card, so Back (link or browser) returns to its place */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-card] a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const k = a.closest('[data-card]').dataset.card; from = here === 'home' ? 'home' : 'projects';
+  history.replaceState(null, '', `#${from}?at=${k}`);
+});
+/* a link to the place already in the address bar still has to scroll there */
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !a.dataset.soon && a.getAttribute('href') === location.hash) { e.preventDefault(); const r = parse(); r.at ? land(r.at, true) : scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' }); menu(false); } });
+
+/* ---------------- header, languages, video, small things ---------------- */
 function menu(on) {
   document.body.classList.toggle('menu-on', on);
   const b = $('.burger'); if (b) { b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); }
+  const m = $('.mmenu'); if (m) m.inert = !on;
 }
-document.addEventListener('click', e => {
-  if (e.target.closest('.burger')) { menu(!document.body.classList.contains('menu-on')); return; }
-  const dd = e.target.closest('.dd > button');
-  if (dd) { const open = dd.getAttribute('aria-expanded') === 'true'; dd.setAttribute('aria-expanded', !open); return; }
-  if (!e.target.closest('.dd')) $$('.dd > button').forEach(b => b.setAttribute('aria-expanded', 'false'));
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); $$('.dd > button').forEach(b => b.setAttribute('aria-expanded', 'false')); } });
 function toast(t) {
   let el = $('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
-  el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600);
+  el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200);
 }
-document.addEventListener('click', e => { if (e.target.closest('[data-es]')) toast('The Spanish version follows once the English copy is approved.'); });
-/* reveal on scroll: sections rise into place once; pictures open behind an amber scan line */
-let rio;
+document.addEventListener('click', e => {
+  if (e.target.closest('.skip')) { e.preventDefault(); const v = $('#view'); v.scrollIntoView({ block: 'start', behavior: 'instant' }); v.focus({ preventScroll: true }); return; }
+  if (e.target.closest('.burger')) menu(!document.body.classList.contains('menu-on'));
+  const l = e.target.closest('[data-lang]'); if (l && l.dataset.lang !== 'en') toast(`The ${LANGS.find(x => x[0] === l.dataset.lang)[2]} version is on its way.`);
+  const so = e.target.closest('[data-soon]'); if (so) { e.preventDefault(); e.stopImmediatePropagation(); toast(so.dataset.soon); return; }
+  if (e.target.closest('[data-play]')) toast('The founder’s video will play here.');
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+$$('.lang').forEach(el => { el.innerHTML = LANGS.map(([k, s, n], i) => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${!i}" aria-label="${n}">${s}</button>`).join(''); });
+
+/* sections rise into place once; pictures open behind an amber scan line */
+let pending = [];
+function reveal() { pending = pending.filter(el => { if (el.getBoundingClientRect().top > innerHeight * 0.94) return true; const im = el.matches('.scanin') && el.querySelector('img'); if (im && !im.complete) { im.onload = im.onerror = () => el.classList.add('in'); return false; } el.classList.add('in'); return false; }); }
 function setupReveal() {
-  if (rio) rio.disconnect();
   const view = $('#view');
-  const home = document.documentElement.dataset.route === 'home';
-  if (home && THEME === 'b') return; // the dark home runs its own scroll acts
-  const els = $$('section:not([data-enter]) .container > *, .scanin:not([data-enter] *)', view)
-    .filter(el => !el.closest('.bh, .bx, .bc, .bw'));
   $$('[data-enter] .scanin', view).forEach(el => el.classList.add('in'));
-  if (reduce.matches || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  const els = $$('section:not([data-enter]) .container > *, .scanin:not([data-enter] *)', view);
+  pending = [];
+  if (reduce.matches) { els.forEach(el => el.classList.add('in')); return; }
   els.forEach(el => el.setAttribute('data-rv', ''));
-  rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  els.forEach(el => rio.observe(el));
+  pending = els; requestAnimationFrame(reveal);
 }
-
-/* back to the top of the page, from anywhere once the first screen is gone */
-const toTop = document.createElement('a');
-toTop.className = 'totop'; toTop.href = '#top'; toTop.setAttribute('aria-label', 'Back to top');
-toTop.innerHTML = '<i aria-hidden="true"></i>';
-toTop.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
-addEventListener('DOMContentLoaded', () => document.body.append(toTop));
-addEventListener('scroll', () => {
-  document.body.classList.toggle('scrolled', scrollY > 8);
-  document.body.classList.toggle('far', scrollY > innerHeight * 0.9);
-}, { passive: true });
-
-addEventListener('DOMContentLoaded', render);
+/* once a picture has been revealed nothing clips it any more */
+addEventListener('transitionend', e => { if (e.propertyName === 'clip-path' && e.target.parentElement.matches('.scanin')) e.target.parentElement.classList.add('done'); });
+/* the process line fills as the steps go by */
+function progress() {
+  const el = $('[data-progress]'); if (!el) return;
+  const r = el.getBoundingClientRect(), mark = innerHeight * 0.62;
+  el.style.setProperty('--p', reduce.matches ? 1 : clamp01((mark - r.top) / r.height).toFixed(4));
+  $$('li', el).forEach(li => li.classList.toggle('on', reduce.matches || li.getBoundingClientRect().top < mark));
+}
+const toTop = document.createElement('button');
+toTop.className = 'totop'; toTop.type = 'button'; toTop.setAttribute('aria-label', 'Back to top'); toTop.innerHTML = '<i aria-hidden="true"></i>';
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' }));
+document.body.append(toTop);
+let tick = 0;
+addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0;
+  document.body.classList.toggle('scrolled', scrollY > 8); document.body.classList.toggle('far', scrollY > innerHeight * 0.9); reveal(); progress(); }); }, { passive: true });
+addEventListener('resize', () => { reveal(); progress(); });
+render();

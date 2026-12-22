@@ -25,9 +25,9 @@
   --brand-charcoal: oklch(25.4% 0.003 165);
   --brand-amber: oklch(80.1% 0.156 77);
   --color-media: oklch(19.2% 0.004 286);   /* the hero film's own black */
-  --color-map: oklch(24.5% 0.003 190);     /* the world-map film's own ground */
   --color-on-media: oklch(96% 0.004 85);
   --color-on-media-muted: oklch(76% 0.006 85);
+  --color-pin-done: oklch(70% 0.006 90); --color-pin-shadow: oklch(0% 0 0 / 0.3);
   --color-grid: color-mix(in oklab, var(--brand-charcoal) 7%, transparent);
 }
 
