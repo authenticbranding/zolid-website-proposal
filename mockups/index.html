@@ -102,10 +102,6 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 <header class="bar">
   <img src="img/logo-white.png" alt="Zolid" width="59" height="22">
   <span class="title">Website concept, December 2026</span>
-  <div class="seg" role="group" aria-label="Version">
-    <button type="button" data-v="a" aria-pressed="false">A. Light</button>
-    <button type="button" data-v="b" aria-pressed="true">B. Dark</button>
-  </div>
   <div class="seg" role="group" aria-label="Device">
     <button type="button" data-d="desk" aria-pressed="true">Desktop</button>
     <button type="button" data-d="mob" aria-pressed="false">Mobile</button>
@@ -136,19 +132,18 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 </aside>
 <script>
 const q = new URLSearchParams(location.search);
-let v = q.get('v') === 'a' ? 'a' : 'b', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = (location.hash || '#home').split('?')[0];
+let v = 'b', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = (location.hash || '#home').split('?')[0];
 const fd = document.getElementById('fd'), fm = document.getElementById('fm');
 const PATHS = { home: '', projects: 'projects', about: 'about', book: 'book-a-call', privacy: 'privacy-policy', legal: 'legal-notice' };
 function frame() { return d === 'desk' ? fd : fm; }
 function load() {
   const f = frame(), want = v + '/index.html' + route;
   if (!f.src.endsWith(want)) f.src = want;
-  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === d));
   document.getElementById('desk').hidden = d !== 'desk';
   document.getElementById('mob').hidden = d !== 'mob';
   document.getElementById('open').href = v + '/' + route;
-  history.replaceState(null, '', `?v=${v}&d=${d}${route}`);
+  history.replaceState(null, '', `?d=${d}${route}`);
   fit();
 }
 function fit() {
@@ -160,16 +155,15 @@ function track(f) {
     const h = (f.contentWindow.location.hash || '#home').split('?')[0];
     route = h; const p = h.slice(1).split('/');
     document.getElementById('url').textContent = 'zoliddesign.com/' + [PATHS[p[0]] ?? p[0], p[1]].filter(Boolean).join('/');
-    history.replaceState(null, '', `?v=${v}&d=${d}${route}`);
+    history.replaceState(null, '', `?d=${d}${route}`);
     document.getElementById('open').href = v + '/' + route;
   } catch (e) {}
 }
 [fd, fm].forEach(f => f.addEventListener('load', () => { track(f); f.contentWindow.addEventListener('hashchange', () => track(f)); }));
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-v],[data-d]'); if (!b) return;
+  const b = e.target.closest('[data-d]'); if (!b) return;
   track(frame());
-  if (b.dataset.v) { v = b.dataset.v; fd.removeAttribute('src'); fm.removeAttribute('src'); }
-  if (b.dataset.d) d = b.dataset.d;
+  d = b.dataset.d;
   load();
 });
 addEventListener('resize', fit);
@@ -179,14 +173,14 @@ load();
 const SB = 'https://gehpluxqduxutsjyaeym.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlaHBsdXhxZHV4dXRzanlhZXltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDI1MTAsImV4cCI6MjExMjY3ODUxMH0.nkVF0LYGjXdlTCV0kikjJ082K4Z2yvaZ2I5GxnCEKDE';
 const HD = { apikey: SBK, Authorization: 'Bearer ' + SBK };
-const VERSION = 'r4';
+const VERSION = 'r5';
 const QKEY = 'zolid-comment-queue', NKEY = 'zolid-comment-name';
 const $ = s => document.querySelector(s);
 let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null, siteRoute = '';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PAGE = { home: 'Inicio', projects: 'Proyectos', about: 'Nosotros', book: 'Agendar llamada', privacy: 'Privacidad', legal: 'Legal' };
 const cap = t => t.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
-const pageName = r => { const [ver, h = 'home'] = r.split(':'); const [k, a] = h.split('/'); return `${ver.toUpperCase()} · ${PAGE[k] || cap(k)}${a ? ' · ' + cap(a) : ''}`; };
+const pageName = r => { const [ver, h = 'home'] = r.split(':'); const [k, a] = h.split('/'); return `${ver === 'a' ? 'A · ' : ''}${PAGE[k] || cap(k)}${a ? ' · ' + cap(a) : ''}`; };
 const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
 const setQueue = qq => { try { localStorage.setItem(QKEY, JSON.stringify(qq)); return true; } catch (e) { return false; } };
 const numbered = () => { const all = [...list, ...queue().map((c, i) => ({ ...c, id: 'q' + i, pending: true }))].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); all.forEach((c, i) => c.n = i + 1); return all; };
@@ -282,13 +276,12 @@ $('#comp').addEventListener('submit', async e => {
 $('#clist').addEventListener('click', e => {
   const g = e.target.closest('[data-cgo]'); if (!g) return;
   const c = numbered().find(x => x.id === g.dataset.cgo); if (!c) return;
-  const [ver, h = 'home'] = c.route.split(':');
-  const msg = { t: 'cgo', route: c.route, y: c.y, id: c.id };
+  const [, h = 'home'] = c.route.split(':');   /* comments from the light version open on the same page of this one */
+  const target = 'b:' + h, msg = { t: 'cgo', route: target, y: c.y, id: c.id };
   const wantDev = innerWidth <= 900 ? d : c.device;
-  if (ver !== v || wantDev !== d) {
-    if (ver !== v) { fd.removeAttribute('src'); fm.removeAttribute('src'); }
-    v = ver; d = wantDev; route = '#' + h; pendingGo = msg; load();
-    if (siteRoute === c.route && frame().src) setTimeout(() => { if (pendingGo) { send(pendingGo); pendingGo = null; } }, 300);
+  if (wantDev !== d) {
+    d = wantDev; route = '#' + h; pendingGo = msg; load();
+    if (siteRoute === target && frame().src) setTimeout(() => { if (pendingGo) { send(pendingGo); pendingGo = null; } }, 300);
   } else send(msg);
 });
 $('#clist').addEventListener('change', async e => {

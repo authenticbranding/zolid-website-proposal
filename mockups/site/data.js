@@ -1,7 +1,7 @@
 /* Zolid website: content. English master copy from "Zolid_Website_Revised FINAL" (22 Dec 2026).
    Only approved, public projects live here. Pictures come from the client's Drive folder. */
 const IMG = '../img/';
-const EMAIL = 'info@zoliddesign.com';
+const EMAIL = 'info@zolid.pe';
 const LINKEDIN = 'https://www.linkedin.com/company/zolid-design/';
 const LANGS = [['en', 'EN', 'English'], ['es', 'ES', 'Spanish'], ['de', 'DE', 'German'], ['it', 'IT', 'Italian'], ['nl', 'NL', 'Dutch']];
 
@@ -13,13 +13,12 @@ const PLACES = [
   ['Italy', 50.7, 26.43, 'r', 2], ['Finland', 53.42, 11.53, 'r'], ['China', 77.72, 32.24, 'r']
 ];
 
-/* The cabin, stage by stage: five aligned stills of the same cabin. */
+/* The cabin film (transparent): img/cabin.webm. from and hold are seconds: where a stage starts to appear and where it is complete.
+   f is the still of that stage, used with reduced motion and in browsers that cannot show a transparent film. */
 const CABIN = [
-  { f: 'stage/s1-sketch.jpg', n: 'Sketch' },
-  { f: 'stage/s2-wire.jpg', n: 'Wireframe' },
-  { f: 'stage/s3-cad.jpg', n: 'CAD model' },
-  { f: 'stage/s4-proto.jpg', n: 'Prototype' },
-  { f: 'stage/s5-built.jpg', n: 'Finished cabin' }
+  { f: 'cabin-drawing', n: 'Technical drawing', from: 0, hold: 0.8 },
+  { f: 'cabin-model', n: '3D model', from: 1.35, hold: 3.3 },
+  { f: 'cabin-built', n: 'Finished cabin', from: 3.9, hold: 8.4 }
 ];
 
 /* Projects.
@@ -33,9 +32,9 @@ const CABIN = [
    links: press, [source, title, url]; a string reserves the place. */
 const PROJECTS = [
   {
-    k: 'electrochromic-glass-demonstrator', n: 'Electrochromic Glass Demonstrator', sel: true, with: 'Working alongside scientists',
-    img: 'glass-cover', alt: 'Two people inspecting a backlit panel of electrochromic glass in a dark room', hero: ['glass-cover', 0.8],
-    card: 'We worked with a team of scientists developing electrochromic glass to improve their assembly process. By developing custom equipment, we helped reduce assembly time by 43% and significantly improve production quality.',
+    k: 'electrochromic-glass-demonstrator', n: 'Electrochromic Glass Demonstrator', sel: true, with: 'Working with scientists',
+    img: 'glass-sq', alt: 'Two people inspecting a backlit panel of electrochromic glass in a dark room', hero: ['glass-sq', 1],
+    card: 'The challenge was to assemble electrochromic glass faster without compromising quality. We developed custom equipment to improve both.',
     res: [['53 → 30', 'minutes per assembly'], ['10% → 90%', 'satisfactory yield']],
     facts: [['Glass technology', 'Developed by the team of scientists']],
     body: [
@@ -49,9 +48,9 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'masi-mechanical-ventilator', n: 'MASI Mechanical Ventilator', sel: true, with: 'Working alongside medical professionals',
-    img: 'masi-cover', alt: 'Production hall with long rows of tables holding finished MASI ventilators', hero: ['masi-cover', 0.8],
-    card: 'During the COVID-19 pandemic, hospitals across Peru faced an urgent shortage of ventilators. We joined a team of doctors, engineers and manufacturers to develop and produce mechanical ventilators locally.',
+    k: 'masi-mechanical-ventilator', n: 'MASI Mechanical Ventilator', sel: true, with: 'Working with medical professionals',
+    img: 'masi-sq', alt: 'Production hall with long rows of tables holding finished MASI ventilators', hero: ['masi-sq', 1],
+    card: 'During the COVID-19 pandemic, we helped develop and manufacture ventilators locally to address Peru’s urgent shortage.',
     res: [['10 days', 'to a working prototype'], ['275', 'ventilators delivered to the Peruvian government']],
     facts: [['Results', 'Achieved by the whole project team']],
     body: [
@@ -72,9 +71,9 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, with: 'Working alongside architects',
-    img: 'led-cover', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-cover', 0.8],
-    card: 'A bank’s new meeting room was on the 19th floor in a seismically active area. We built a retractable mount to bring the screen down to a comfortable viewing height without disturbing the finished walls.',
+    k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, with: 'Working with architects',
+    img: 'led-sq', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-sq', 1],
+    card: 'We developed a retractable screen mount for a bank’s 19th-floor meeting room, adapting to seismic risks and existing interiors.',
     res: [['600 kg', 'design load'], ['11', 'safety sensors'], ['2 months', 'to operation']],
     body: [
       { p: ['Once the LED screen was on the wall, the bank realised that people in the front row had to tilt their heads back to see it.',
@@ -88,8 +87,8 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'automotive-tech-simulator', n: 'Automotive Tech Simulator', img: 'sim-card', alt: 'Finished simulator cabin with amber headlights in a dark studio', viewer: true,
-    card: 'A cabin that lets customers try different glass roofs without changing cars.',
+    k: 'automotive-tech-simulator', n: 'Automotive Tech Simulator', img: 'sim-card', alt: 'Finished simulator cabin with blue headlights', viewer: true,
+    card: 'A single cabin with interchangeable glass roofs.',
     facts: [['Client', 'AGP']],
     body: [
       { p: ['AGP wanted automotive teams to experience different glass technologies from inside a vehicle. Taking a car to every exhibition would have been impractical, especially when the next client wanted to see a different roof or windshield.',
@@ -103,13 +102,13 @@ const PROJECTS = [
         ['Driving simulation', 'The projected surroundings brought the demonstrations together so visitors could experience the technologies during the same journey.']
       ] },
       { h: 'Where it was used', p: ['AGP also used the simulator at its Technology Center in Germany for meetings with automotive clients.'] },
-      { grid: [['stage/s1-sketch', 1.5, 'Sketches', 'Pencil sketch of the cabin on a dark ground'], ['stage/s3-cad', 1.5, 'CAD', 'Grey CAD model of the cabin'], ['stage/s2-wire', 1.5, 'Structure', 'Wireframe of the cabin structure with centre lines'], ['stage/s4-proto', 1.5, 'Fabrication', 'Prototype cabin with its aluminium frame and wiring exposed'],
-        ['stage/s5-built', 1.5, 'Exterior', 'Finished cabin with amber headlights'], ['', 1.5, 'Interior'], ['', 1.5, 'Tablet controls'], ['', 1.5, 'Demonstrations']] }
+      { grid: [['cabin-drawing', 1.25, 'Technical drawing', 'Line drawing of the cabin structure'], ['cabin-model', 1.25, '3D model', '3D model of the cabin in light grey'], ['cabin-built', 1.25, 'Finished cabin', 'Finished cabin with blue headlights'],
+        ['', 1.25, 'Interior'], ['', 1.25, 'Tablet controls'], ['', 1.25, 'Demonstrations']] }
     ]
   },
   {
     k: 'electric-violin', n: 'Electric Violin', img: 'violin-card', alt: 'Musician playing a faceted black electric violin', hero: ['violin-card', 1.5],
-    card: 'One instrument with interchangeable bridges so a musician could compare how different materials sound.',
+    card: 'How does a violin sound with a different bridge?',
     facts: [['Concept and 3D model', 'Lorenzo Bouroncle']],
     body: [
       { p: ['Designer Lorenzo Bouroncle wanted to hear how changing the material of a violin’s bridge would affect its sound. He wanted to try several materials on the same instrument.',
@@ -122,7 +121,7 @@ const PROJECTS = [
   },
   {
     k: 'tech-display', n: 'Tech Display', img: 'display-card', alt: 'Curved glass sample standing on a slim black electronic unit', hero: ['display-card', 1.4994],
-    card: 'A portable display that lets a sales team travel with six glass samples and one electronic unit.',
+    card: 'Six glass samples and one controller, all in a carry-on.',
     facts: [['Client', 'AGP']],
     body: [
       { p: ['AGP’s sales representatives needed something they could take into a meeting, place on a table and use to demonstrate how their glass worked. It also had to fit in their hand luggage.'] },
@@ -148,7 +147,7 @@ const PROJECTS = [
     ]
   },
   {
-    k: '3d-printed-dress', n: '3D Printed Dress', img: 'dress-card', alt: 'Dress made of black, white and purple printed pieces, seen from neckline to hem', hero: ['dress-worn', 0.8639],
+    k: '3d-printed-dress', n: '3D-Printed Dress', img: 'dress-card', alt: 'Model wearing the black, white and purple dress made of printed pieces', hero: ['dress-worn', 0.8639],
     card: 'A dress assembled from individually printed pieces and tiny connectors.',
     facts: [['Fashion designer', 'Genaro Rivas']],
     body: [
@@ -159,8 +158,8 @@ const PROJECTS = [
     links: 'In the press'
   },
   {
-    k: 'layo-at-real-plaza', n: 'Layo at Real Plaza', img: 'layo-card', alt: 'Purple lion sculpture waving in front of the Real Plaza shopping centre', hero: ['layo-card', 1.5],
-    card: 'A digital lion became a sculpture visitors could meet at the shopping centre.',
+    k: 'layo-at-real-plaza', n: 'Layo at Real Plaza', img: 'layo-card', alt: 'Purple lion sculpture waving in front of the Real Plaza shopping centre', hero: ['layo-hero', 1.3333],
+    card: 'Real Plaza’s digital mascot takes shape as a sculpture.',
     facts: [['Character design', 'Jaime Álvarez']],
     body: [
       { p: ['Artist Jaime Álvarez brought us his digital design for Real Plaza’s lion mascot. We worked from his model to produce a sculpture for Real Plaza Puruchuco, preserving the proportions and features that made Layo recognizable.'] },
@@ -178,7 +177,24 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'fernando-de-szyszlo', n: 'Fernando de Szyszlo', img: '', hero: ['', 1.5, 'Photographs'],
+    k: 'smart-growing-system', n: 'Smart Growing System', img: '', icon: 'plant',
+    card: 'An indoor garden controlled from a phone.',
+    body: [
+      { p: ['Our client wanted to grow plants in his apartment. He had limited space and wanted to manage temperature, humidity, light and odours without affecting the rest of his home.',
+        'We built an enclosed unit with automatic irrigation, air filtration, adjustable lighting and environmental controls. He could check conditions and change the settings from his phone.'] },
+      { row: [['', 1.3333, 'Enclosure'], ['', 1.3333, 'Controls'], ['', 1.3333, 'Phone interface']] }
+    ]
+  },
+  {
+    k: 'telemedicine-device', n: 'Telemedicine Device', img: '', icon: 'pulse',
+    card: 'A way for patients to share readings with a clinician from home.',
+    body: [
+      { p: ['For someone who lives hours from the nearest clinic, a routine appointment can take an entire day. This project explored how patients who needed regular monitoring could collect health information at home and share it with a medical professional between visits.'] },
+      { row: [['', 1.5, 'The device'], ['', 1.5, 'In use']] }
+    ]
+  },
+  {
+    k: 'fernando-de-szyszlo', n: 'Fernando de Szyszlo', img: '', icon: 'facet',
     card: 'Wooden models for sculptures intended for sheet metal.',
     facts: [['Artist', 'Fernando de Szyszlo']],
     body: [
@@ -187,6 +203,13 @@ const PROJECTS = [
       { row: [['', 1.3333, 'Clay models'], ['', 1.3333, 'Digital work'], ['', 1.3333, 'Wooden models']] }
     ]
   }
+];
+
+/* Other Projects, by category and in the order of the client's reference (comments of 22 Dec 2026). */
+const CATEGORIES = [
+  ['Product Development', ['electric-violin', 'smart-growing-system', 'telemedicine-device', 'conceptual-phone']],
+  ['Technology Showcase', ['automotive-tech-simulator', 'tech-display', 'portable-glass-testing-laboratory']],
+  ['Art & Design', ['3d-printed-dress', 'fernando-de-szyszlo', 'layo-at-real-plaza']]
 ];
 
 const WHY = [
@@ -212,16 +235,16 @@ const TEAM = [
   { n: 'Our founder', r: 'CEO / Engineering & Product Development', d: 'Leads every project from the first call to delivery.', img: 'team-founder', alt: 'Portrait of Zolid’s founder' },
   { n: 'Javier Chang', r: 'Head of Electronics & Programming', d: 'Handles the electronics and the programming that make each project work.', img: 'team-javier', alt: 'Portrait of Javier Chang' },
   { n: 'Felipe Ferrer', r: 'Head of Architecture & Environments', d: 'Handles the architecture and the spaces our projects become part of.', img: 'team-felipe', alt: 'Portrait of Felipe Ferrer' },
-  { n: 'Toshiro Tabuchi', r: 'Lead Mechanical Engineer', d: 'Handles the mechanical engineering: how the parts fit, move and hold together.', img: 'team-toshiro', alt: 'Portrait of Toshiro Tabuchi in a hard hat' }
+  { n: 'Toshiro Tabuchi', r: 'Lead Mechanical Engineer', d: 'Handles the mechanical engineering: how the parts fit, move and hold together.', img: 'team-toshiro', alt: 'Portrait of Toshiro Tabuchi in a hard hat' },
+  { n: 'Juan Pablo', r: 'Role to follow', d: '', img: '' }
 ];
 
 const FAQ = [
-  ['Do I need drawings or a finished design?', 'No. A sketch or a photo helps, but you can start by telling us what you would like to do.'],
-  ['Can you improve equipment we already have?', 'Yes. We will look at what needs to stay in place, how much room we have and which parts we can adapt.'],
-  ['Can you build just the prototype?', 'Yes. You can stop after testing the prototype and decide whether to go ahead with manufacturing.'],
-  ['What if I don’t see a project like mine?', 'Tell us what you need it to do. We will discuss what’s involved and whether we have the right people and equipment for the work.'],
-  ['Can you work with our engineers or researchers?', 'Yes. Your team can keep leading the wider project while we take on a specific part, such as a test rig, a prototype or an assembly tool.'],
-  ['Can you visit our facilities outside Europe?', 'Yes. Tell us where your team works and what you’d like us to see so we can plan the visit.'],
-  ['I have a fixed deadline. Can you meet it?', 'Share the date on our first call. We will check our availability and the time needed for development, testing and installation before we commit.'],
-  ['How much will it cost?', 'The main factors are materials, the engineering involved and how much testing you need. We will quote once we have assessed the work.']
+  ['Where is Zolid based?', 'We’re based in Lima, Peru, and work with clients internationally.'],
+  ['Can you work on-site in another country?', 'Yes. Depending on the project, we can work remotely, travel to your facilities or combine both.'],
+  ['We don’t have a laboratory. Can you still work at our facilities?', 'Yes. We can set up a portable lab adapted to your space and project requirements.'],
+  ['Do I need technical drawings to get started?', 'No. A sketch, a reference or simply a description of your idea is enough to start the conversation.'],
+  ['Can you improve something we already have?', 'Yes. We can assess your existing product, equipment or system and identify what can be improved.'],
+  ['Can you develop a prototype before we commit to production?', 'Yes. We can build and test a prototype so you can evaluate its performance before moving forward.'],
+  ['How do you determine the cost of a project?', 'After an initial assessment, we prepare a tailored proposal outlining the scope, timeline and estimated cost.']
 ];
