@@ -258,7 +258,7 @@ const showcase = () => `<section class="shh" data-enter aria-labelledby="h-show"
         <p class="lead">We design and build pieces for trade fairs, showrooms and product launches, so your visitors can try your technology for themselves.</p>
         <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#showcase?at=pieces', 'See the pieces', 'ghost', DOWN)}</div></div>
       <div class="ph shh-pic scanin" style="--ar:1.7613">${pic('led-room', 'Wide meeting room with a curved timber wall and the LED screen playing a concert video', true)}<span class="scanin-l"></span></div></div></section>
-  <section class="shs" id="pieces" aria-labelledby="h-pieces"><div class="container"><h2 id="h-pieces">Five pieces we have built for visitors</h2>
+  <section class="shs" id="pieces" aria-labelledby="h-pieces"><div class="container"><div class="shs-hd"><h2 id="h-pieces">Five pieces we have built for visitors</h2><p class="lead">An ambitious idea shouldn’t have to be cut back so it can be built. One team handles the design, mechanics, electronics, programming and fabrication.</p></div>
     ${SHOWCASE.map(showItem).join('')}
     <p class="shs-end">${more('#projects', 'See all projects')}${more('#home', 'Go to the homepage')}</p></div></section>` + callShort();
 
