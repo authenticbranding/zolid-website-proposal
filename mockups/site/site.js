@@ -6,8 +6,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 const P = k => PROJECTS.find(p => p.k === k);
 const SELECTED = PROJECTS.filter(p => p.sel);
-const ORDER = [...SELECTED, ...CATEGORIES.flatMap(c => c[1].map(P))];
-const src = n => IMG + n + '.jpg?v=10';
+const OTHER = CATEGORIES.map(([t, ks]) => [t, ks.map(P).filter(p => !p.sel)]).filter(c => c[1].length);
+const ORDER = [...SELECTED, ...OTHER.flatMap(c => c[1])];
+const src = n => IMG + n + '.jpg?v=11';
 const UP = '<i class="ar" aria-hidden="true">↗</i>', DOWN = '<i class="ar" aria-hidden="true">↓</i>';
 const pic = (n, alt, eager = false) => `<img src="${src(n)}" alt="${alt}" ${eager === 'ahead' ? 'fetchpriority="low"' : eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`; // 'ahead': pictures behind a wipe, which a lazy image would only start to load once uncovered
 const btn = (href, t, cls = '', icon = UP) => `<a class="btn ${cls}" href="${href}">${t} ${icon}</a>`;
@@ -17,6 +18,13 @@ const num = i => String(i + 1).padStart(2, '0');
 const ICONS = {
   plant: '<rect x="2" y="2" width="92" height="92"/><path d="M48 60V34M48 40C48 24 34 16 17 16c0 16 12 25 31 24ZM48 40c0-16 14-24 31-24 0 16-12 25-31 24ZM25 60h46l-7 20H32Z"/>',
   pulse: '<path d="M2 18h92v56H2ZM48 74v18M26 92h44M-4 44h26l9-18 13 34 11-22 5 6h40"/>',
+  scan: '<path d="M8 18h54v48H8ZM18 28h34v28H18ZM8 66 0 84h70l-8-18M70 78c16 6 16-6 14-22M84 24l10 16-10 16-9-16Z"/>',
+  inspect: '<path d="M2 84h88M10 84V10h52v10M44 10h24v12H44ZM51 22h10v10H51ZM50 40 32 64h48L62 40M30 74h52"/>',
+  fruit: '<path d="M48 34c-10-8-34-6-34 20 0 20 14 36 24 36 5 0 6-2 10-2s5 2 10 2c10 0 24-16 24-36 0-26-24-28-34-20ZM48 34c0-10-4-16-10-22M48 28c4-14 14-20 30-20-2 14-14 20-30 20Z"/>',
+  block: '<path d="M2 24 88 6l3 14L5 38ZM24 34l8 42M74 24l-8 52M8 76h80M0 90c10-8 18-8 27 0s18 8 28 0 18-8 28 0 10 4 13 2"/>',
+  caravan: '<path d="M2 70V28C2 16 8 10 20 10h42c12 0 18 6 18 18v42H50M26 70H2M14 24h54v24H14ZM8 48h66M80 66h16"/><circle cx="38" cy="72" r="12"/>',
+  cat: '<path d="M8 6l24 18c10-3 22-3 32 0L88 6l-4 44c8 26-10 38-36 38S4 76 12 50ZM24 48h14M58 48h14M42 62h12l-6 7Z"/>',
+  eye: '<path d="M0 48C24 8 72 8 96 48 72 88 24 88 0 48Z"/><circle cx="48" cy="48" r="22"/><circle cx="48" cy="48" r="8"/>',
   facet: '<path d="M34 4 84 18 56 40 94 78 2 88ZM34 4l22 36L22 86M56 40 2 88M34 4 20 86"/>'
 };
 const icon = n => `<svg class="pi" viewBox="-6 0 108 96" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -26,7 +34,7 @@ const slot = (kind = 'Photograph') => `<span class="slot-in">${kind} to follow</
 const clamp01 = x => Math.max(0, Math.min(1, x));
 function cabin(link) {
   const box = `<span class="stagebox" data-stagebox data-now="${CABIN.length - 1}" role="img" aria-label="The cabin as a technical drawing, a 3D model and the finished cabin">
-      ${CABIN.map((s, i) => `<img class="st" src="${IMG}${s.f}.webp?v=10" alt="" width="1280" height="1024" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</span>`;
+      ${CABIN.map((s, i) => `<img class="st" src="${IMG}${s.f}.webp?v=11" alt="" width="1280" height="1024" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</span>`;
   return `<figure class="cabin">
     ${link ? `<a class="cabin-a" href="${link}" aria-label="Automotive Tech Simulator: view the project">${box}</a>` : box}
     <div class="srail" role="group" aria-label="Development stages">${CABIN.map((s, i) => `<button type="button" data-st="${i}" aria-pressed="false"><span>${s.n}</span></button>`).join('')}</div>
@@ -60,7 +68,7 @@ function playCabin() {
     show(0);
     const v = document.createElement('video');
     if (v.canPlayType('video/webm; codecs="vp9"')) {
-      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.src = IMG + 'cabin.webm?v=10';
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.src = IMG + 'cabin.webm?v=11';
       v.addEventListener('loadeddata', () => { if (!live) return; if (!seeThrough(v)) { v.remove(); stills(); return; } film = v; box.classList.add('filming'); run(); }, { once: true });
       v.addEventListener('error', () => live && stills(), { once: true });
       box.append(v);
@@ -92,7 +100,8 @@ const world = () => `<section class="wm" aria-labelledby="h-world">
   <div class="container wm-in">
     <div class="wm-tx">
       <h2 id="h-world">Where we have worked</h2>
-      <p class="lead">We started in Peru in 2014. Since then, we have worked with clients in 15 countries. Today, we operate from Europe and travel wherever our clients need us.</p>
+      <p class="lead">We started in Peru in 2014. Since then, we have worked with clients in 15 countries. Today, we operate from Barcelona and travel wherever our clients need us.</p>
+      <p class="wm-next">Coming soon: Rimini, Italy</p>
       <p class="wm-n"><b>15</b><span>countries</span></p>
     </div>
     <div class="wm-map" role="img" aria-label="World map marking the 15 countries: ${PLACES.map(p => p[0]).join(', ')}">
@@ -103,20 +112,19 @@ const world = () => `<section class="wm" aria-labelledby="h-world">
   </div>
 </section>`;
 
-const resList = (r, cls = 'res') => `<dl class="${cls}">${r.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
+const refTag = '<span class="ref">Reference image</span>';
 const viewLink = p => `<a class="go" href="#projects/${p.k}" aria-label="View project: ${p.n}">View project ${UP}</a>`;
 const selCard = (p, i) => `<article class="sl-card" data-card="${p.k}" style="--i:${i}">
-    <a class="sl-pic scanin" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(p.img, p.alt, 'ahead')}<span class="scanin-l"></span></a>
+    <a class="sl-pic scanin" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(p.img, p.alt, 'ahead')}<span class="scanin-l"></span>${p.ref ? refTag : ''}</a>
     <p class="sl-with">${p.with}</p>
     <h3><a href="#projects/${p.k}">${p.n}</a></h3>
     <p class="sl-tx">${p.card}</p>
-    ${resList(p.res)}
     ${viewLink(p)}
   </article>`;
 const selected = () => `<section class="sl" id="selected" aria-labelledby="h-sel">
   <div class="container">
-    <div class="hd"><h2 id="h-sel">Selected Projects</h2><p class="lead">These are some of the projects we are very proud of. Each was developed for a different client with specific needs, industry requirements and timelines.</p></div>
-    <div class="sl-grid">${SELECTED.map(selCard).join('')}</div>
+    <div class="sl-grid"><div class="hd"><h2 id="h-sel">Selected Projects</h2><p class="lead">These are some of the projects we are very proud of. Each was developed for a different client with specific needs, industry requirements and timelines.</p></div>
+      ${SELECTED.map(selCard).join('')}</div>
   </div>
 </section>`;
 
@@ -131,10 +139,10 @@ const card = p => `<li class="pc" data-card="${p.k}">
 const others = () => `<section class="ot" id="other" aria-labelledby="h-oth">
   <div class="container">
     <div class="hd"><h2 id="h-oth">Other Projects</h2></div>
-    ${CATEGORIES.map(([t, ks], i) => `<div class="cat" data-cat role="group" aria-labelledby="h-cat${i}">
+    ${OTHER.map(([t, ps], i) => `<div class="cat" data-cat role="group" aria-labelledby="h-cat${i}">
       <div class="cat-hd"><h3 id="h-cat${i}">${t.replace('&', '&amp;')}</h3>
         <div class="cat-nav"><button type="button" data-slide="-1" aria-label="Previous projects: ${t.replace('&', 'and')}"><i class="ar" aria-hidden="true">←</i></button><button type="button" data-slide="1" aria-label="Next projects: ${t.replace('&', 'and')}"><i class="ar" aria-hidden="true">→</i></button></div></div>
-      <ul class="rail">${ks.map(k => card(P(k))).join('')}</ul></div>`).join('')}
+      <ul class="rail${ps.length === 1 ? ' solo' : ''}">${ps.map(card).join('')}</ul></div>`).join('')}
   </div>
 </section>`;
 
@@ -200,9 +208,9 @@ const callShort = () => `<section class="cl short" aria-labelledby="h-call"><div
 
 /* ---------------- project page ---------------- */
 let from = 'projects';
-const backLink = p => `<a class="back" href="#${from}?at=${p.k}"><i class="ar" aria-hidden="true">←</i> Back to projects</a>`;
+const backLink = p => `<a class="back" href="#${from}?at=${p.k}"><i class="ar" aria-hidden="true">←</i> ${from === 'showcase' ? 'Back to Showcase &amp; Events' : 'Back to projects'}</a>`;
 const fig = ([f, ar, cap, alt, kind], name) => `<figure style="--ar:${ar}">
-    <div class="ph${!f ? ' slot' : f.startsWith('cabin-') ? ' clear' : ''}">${f === 'lab-set' ? `<picture><source media="(max-width: 40rem)" srcset="${src('lab-set-m')}">` : ''}${f ? `<img src="${f.startsWith('cabin-') ? IMG + f + '.webp?v=10' : src(f)}" alt="${alt || `${name}: ${cap}`}" loading="lazy">${f === 'lab-set' ? '</picture>' : ''}` : slot(kind === 'video' ? 'Short video' : 'Photograph')}</div>
+    <div class="ph${!f ? ' slot' : f.startsWith('cabin-') ? ' clear' : ''}">${f === 'lab-set' ? `<picture><source media="(max-width: 40rem)" srcset="${src('lab-set-m')}">` : ''}${f ? `<img src="${f.startsWith('cabin-') ? IMG + f + '.webp?v=11' : src(f)}" alt="${alt || `${name}: ${cap}`}" loading="lazy">${f === 'lab-set' ? '</picture>' : ''}` : slot(kind === 'video' ? 'Short video' : 'Photograph')}</div>
     ${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 function block(b, p, i) {
   const paras = a => a.map(x => `<p>${x}</p>`).join('');
@@ -218,7 +226,7 @@ function block(b, p, i) {
 function projectView(p) {
   const nx = ORDER[(ORDER.indexOf(p) + 1) % ORDER.length], [hf, har] = p.hero || ['', 1.5];
   const media = p.viewer ? cabin('')
-    : `<div class="ph ${hf ? 'scanin' : 'ic'}" style="--ar:${har}">${hf ? pic(hf, p.alt, true) + '<span class="scanin-l"></span>' : icon(p.icon)}</div>`;
+    : `<div class="ph ${hf ? 'scanin' : 'ic'}" style="--ar:${har}">${hf ? pic(hf, p.alt, true) + '<span class="scanin-l"></span>' + (p.ref ? refTag : '') : icon(p.icon)}</div>`;
   const links = !p.links ? '' : `<section class="pt-links" aria-labelledby="h-links"><div class="container half"><h2 id="h-links">${typeof p.links === 'string' ? p.links : 'In the press'}</h2>
       ${typeof p.links === 'string' ? '<p class="slot line"><span class="slot-in">Link to follow</span></p>'
       : `<ul>${p.links.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span>${s}</span><b>${t}</b>${UP}</a></li>`).join('')}</ul>`}</div></section>`;
@@ -236,6 +244,24 @@ function projectView(p) {
   </article>`;
 }
 
+/* ---------------- Showcase & Events: a page to send as a link ---------------- */
+const showItem = m => { const p = P(m.k); return `<article class="sh" data-card="${p.k}">
+    <a class="ph sh-pic scanin" style="--ar:1.25; --at:${m.img[1]}" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(m.img[0], m.img[2], 'ahead')}<span class="scanin-l"></span>${p.ref ? refTag : ''}</a>
+    <div class="sh-tx"><h3><a href="#projects/${p.k}">${p.n}</a></h3>
+      <p class="big">${m.see}</p>
+      <p class="sh-fact"><b>${m.fact[0]}</b><span>${m.fact[1]}</span></p>
+      <div class="sh-tech"><h4>${m.techLabel || 'What it combines'}</h4><ul>${m.tech.map(t => `<li>${t}</li>`).join('')}</ul></div>
+      ${viewLink(p)}</div>
+  </article>`; };
+const showcase = () => `<section class="shh" data-enter aria-labelledby="h-show"><div class="container">
+      <div class="shh-tx"><h1 id="h-show">Showcase &amp; Events</h1>
+        <p class="lead">We design and build pieces for trade fairs, showrooms and product launches, so your visitors can try your technology for themselves.</p>
+        <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#showcase?at=pieces', 'See the pieces', 'ghost', DOWN)}</div></div>
+      <div class="ph shh-pic scanin" style="--ar:1.7613">${pic('led-room', 'Wide meeting room with a curved timber wall and the LED screen playing a concert video', true)}<span class="scanin-l"></span></div></div></section>
+  <section class="shs" id="pieces" aria-labelledby="h-pieces"><div class="container"><h2 id="h-pieces">Five pieces we have built for visitors</h2>
+    ${SHOWCASE.map(showItem).join('')}
+    <p class="shs-end">${more('#projects', 'See all projects')}${more('#home', 'Go to the homepage')}</p></div></section>` + callShort();
+
 /* ---------------- views ---------------- */
 const soon = (h, x) => `<section class="pg" data-enter><div class="container"><h1>${h}</h1><p class="lead">${x}</p><p>Questions? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div></section>`;
 const person = m => `<li><div class="tm-pic${m.img ? '' : ' slot'}">${m.img ? pic(m.img, m.alt) : slot()}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p>${m.d ? `<p>${m.d}</p>` : ''}</div></li>`;
@@ -244,6 +270,7 @@ const VIEWS = {
   projects: () => `<section class="pg slim" data-enter><div class="container"><h1>Projects</h1></div></section>` + selected() + others() + callShort(),
   about: () => `<section class="pg slim" data-enter><div class="container"><h1>The people behind Zolid</h1></div></section>
     <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${person(TEAM[0])}</ul><ul class="tm-rest">${TEAM.slice(1).map(person).join('')}</ul></div></section>` + callShort(),
+  showcase,
   book: () => `<section class="bk" data-enter><div class="container bk-in">
       <div class="bk-hd"><h1>Book a call</h1>
         <p class="lead">Have a conversation with our founder. We will discuss what you need, how we can help and what the next steps would be.</p>
@@ -255,7 +282,7 @@ const VIEWS = {
   legal: () => soon('Legal notice', 'The approved legal notice will be published here before launch.')
 };
 const TITLES = {
-  home: 'Engineering & Product Development | Zolid', projects: 'Projects | Zolid', about: 'The people behind Zolid',
+  home: 'Engineering & Product Development | Zolid', projects: 'Projects | Zolid', about: 'The people behind Zolid', showcase: 'Showcase & Events | Zolid',
   book: 'Book a call | Zolid', privacy: 'Privacy policy | Zolid', legal: 'Legal notice | Zolid'
 };
 
@@ -338,7 +365,7 @@ addEventListener('hashchange', render);
 /* leaving a grid for a project: remember the card, so Back (link or browser) returns to its place */
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-card] a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  const k = a.closest('[data-card]').dataset.card; from = here === 'home' ? 'home' : 'projects';
+  const k = a.closest('[data-card]').dataset.card; from = VIEWS[here] ? here : 'projects';
   history.replaceState(null, '', `#${from}?at=${k}`);
 });
 /* a link to the place already in the address bar still has to scroll there */

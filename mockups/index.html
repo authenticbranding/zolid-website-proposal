@@ -134,7 +134,7 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 const q = new URLSearchParams(location.search);
 let v = 'b', d = q.get('d') === 'mob' ? 'mob' : 'desk', route = (location.hash || '#home').split('?')[0];
 const fd = document.getElementById('fd'), fm = document.getElementById('fm');
-const PATHS = { home: '', projects: 'projects', about: 'about', book: 'book-a-call', privacy: 'privacy-policy', legal: 'legal-notice' };
+const PATHS = { home: '', projects: 'projects', about: 'about', showcase: 'showcase-and-events', book: 'book-a-call', privacy: 'privacy-policy', legal: 'legal-notice' };
 function frame() { return d === 'desk' ? fd : fm; }
 function load() {
   const f = frame(), want = v + '/index.html' + route;
@@ -173,12 +173,12 @@ load();
 const SB = 'https://gehpluxqduxutsjyaeym.supabase.co';
 const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlaHBsdXhxZHV4dXRzanlhZXltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDI1MTAsImV4cCI6MjExMjY3ODUxMH0.nkVF0LYGjXdlTCV0kikjJ082K4Z2yvaZ2I5GxnCEKDE';
 const HD = { apikey: SBK, Authorization: 'Bearer ' + SBK };
-const VERSION = 'r5';
+const VERSION = 'r6';
 const QKEY = 'zolid-comment-queue', NKEY = 'zolid-comment-name';
 const $ = s => document.querySelector(s);
 let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null, siteRoute = '';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PAGE = { home: 'Inicio', projects: 'Proyectos', about: 'Nosotros', book: 'Agendar llamada', privacy: 'Privacidad', legal: 'Legal' };
+const PAGE = { home: 'Inicio', projects: 'Proyectos', about: 'Nosotros', showcase: 'Showcase & Events', book: 'Agendar llamada', privacy: 'Privacidad', legal: 'Legal' };
 const cap = t => t.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 const pageName = r => { const [ver, h = 'home'] = r.split(':'); const [k, a] = h.split('/'); return `${ver === 'a' ? 'A · ' : ''}${PAGE[k] || cap(k)}${a ? ' · ' + cap(a) : ''}`; };
 const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
