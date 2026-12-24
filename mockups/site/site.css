@@ -289,6 +289,8 @@ h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 .pg.slim { min-height: 0; padding-bottom: 0; }
 .pg h1 { font-size: var(--text-display); }
 .pg.slim + section { padding-top: var(--space-2xl); }
+.pg .pg-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: end; }
+.pg-ev p { color: var(--color-ink-2); }
 [data-route="projects"] .sl { padding-bottom: var(--space-2xl); }
 
 /* ---------- team: the founder large, the team in a row below ---------- */
@@ -531,7 +533,7 @@ html[data-theme="b"] { --color-error-text: oklch(76% 0.13 25); }
   .fq-in > h2 { max-width: none; margin-bottom: var(--space-lg); }
   .pj-tx, .pj-pic, .pj-hd.tall .pj-tx, .pj-hd.tall .pj-pic { grid-column: 1 / -1; }
   .pj-pic { margin-top: var(--space-xl); }
-  .shh-tx, .shs-hd { grid-template-columns: minmax(0, 1fr); } .shh-tx h1 { grid-row: auto; }
+  .shh-tx, .shs-hd, .pg .pg-two { grid-template-columns: minmax(0, 1fr); } .shh-tx h1 { grid-row: auto; }
   .sh-pic, .sh-tx, .sh:nth-of-type(even) .sh-pic, .sh:nth-of-type(even) .sh-tx { grid-column: 1 / -1; grid-row: auto; padding: 0; } .sh-tx { margin-top: var(--space-lg); }
   .cl-in { grid-template-rows: none; row-gap: var(--space-lg); }
   .cl h2, .cl-vid, .cl-tx, .cl.short h2, .cl.short .cl-tx { grid-column: 1 / -1; grid-row: auto; padding-left: 0; margin: 0; }

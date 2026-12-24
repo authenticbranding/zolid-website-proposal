@@ -267,7 +267,7 @@ const soon = (h, x) => `<section class="pg" data-enter><div class="container"><h
 const person = m => `<li><div class="tm-pic${m.img ? '' : ' slot'}">${m.img ? pic(m.img, m.alt) : slot()}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p>${m.d ? `<p>${m.d}</p>` : ''}</div></li>`;
 const VIEWS = {
   home: () => hero() + world() + selected() + others() + why() + how() + testimonials() + faq() + call(),
-  projects: () => `<section class="pg slim" data-enter><div class="container"><h1>Projects</h1></div></section>` + selected() + others() + callShort(),
+  projects: () => `<section class="pg slim" data-enter><div class="container pg-two"><h1>Projects</h1><div class="pg-ev"><p>Planning a trade fair, showroom or product launch?</p>${more('#showcase', 'See Showcase &amp; Events')}</div></div></section>` + selected() + others() + callShort(),
   about: () => `<section class="pg slim" data-enter><div class="container"><h1>The people behind Zolid</h1></div></section>
     <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${person(TEAM[0])}</ul><ul class="tm-rest">${TEAM.slice(1).map(person).join('')}</ul></div></section>` + callShort(),
   showcase,
