@@ -21,7 +21,7 @@ const CABIN = [
   { f: 'cabin-built', n: 'Finished cabin', from: 3.9, hold: 8.4 }
 ];
 
-/* Projects. The first three are the selected ones (comments of 24 Dec 2026), in the client's order; figs are the figures on their cards.
+/* Projects. The first three are the selected ones (comments of 24 Dec 2026), in the client's order; <b> marks the figures inside the text of their cards.
    sel: a selected project. with: its label. ref: its pictures are references, and say so. k: the page address. img: card picture. hero: page picture [file, ratio, alt].
    card: caption on the card. facts: label and value. body: blocks of the page, in order.
      { h, p: [] }        text, with an optional heading
@@ -34,8 +34,7 @@ const PROJECTS = [
   {
     k: 'electrochromic-glass-demonstrator', n: 'Electrochromic Glass Assembly System', sel: true, with: 'Working with scientists',
     img: 'glass-sq', alt: 'Two people inspecting a backlit panel of electrochromic glass in a dark room', hero: ['glass-sq', 1],
-    figs: [['53', '30 min', 'per assembly'], ['10%', '90%', 'passed inspection'], ['12', '4', 'particles in the test area']],
-    card: 'We developed assembly equipment with scientists working on smart glass. Assembly time dropped from 53 to 30 minutes, and the share of units passing inspection rose from 10% to 90%.',
+    card: 'We developed assembly equipment with scientists working on smart glass. Assembly time dropped <b>from 53 to 30 minutes</b>, and the share of units passing inspection rose <b>from 10% to 90%</b>.',
     facts: [['Glass technology', 'Developed by the team of scientists']],
     body: [
       { p: ['A team of scientists was developing glass that changes transparency when an electrical signal is applied. Assembling each demonstrator took 53 minutes, and only one in ten met the team’s quality standards.',
@@ -50,8 +49,7 @@ const PROJECTS = [
   {
     k: 'masi-mechanical-ventilator', n: 'MASI Mechanical Ventilator', sel: true, with: 'Working with medical professionals',
     img: 'masi-sq', alt: 'Production hall with long rows of tables holding finished MASI ventilators', hero: ['masi-sq', 1],
-    figs: [['10 days', 'to a working prototype'], ['275', 'ventilators delivered']],
-    card: 'During Peru’s COVID-19 emergency, we helped develop and manufacture MASI. The joint team built a working prototype in 10 days and delivered 275 ventilators to the Peruvian government.',
+    card: 'During Peru’s COVID-19 emergency, we helped develop and manufacture MASI. The joint team built a working prototype in <b>10 days</b> and delivered <b>275 ventilators</b> to the Peruvian government.',
     facts: [['Results', 'Achieved by the whole project team']],
     body: [
       { p: ['During the COVID-19 pandemic, Peru faced a shortage of mechanical ventilators. Hospitals needed equipment urgently, and importing it was difficult.',
@@ -71,10 +69,9 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, with: 'Working with architects',
+    k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, at: '50% 68%', with: 'Working with architects',
     img: 'led-sq', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-sq', 1],
-    figs: [['600 kg', 'design load'], ['11', 'safety sensors'], ['2 months', 'to operation']],
-    card: 'In two months, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has 11 safety sensors and a design load of 600 kg.',
+    card: 'In <b>two months</b>, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has <b>11 safety sensors</b> and a design load of <b>600 kg</b>.',
     body: [
       { p: ['Once the LED screen was on the wall, the bank realised that people in the front row had to tilt their heads back to see it.',
         'The architects had just finished the room. The client wanted to keep the wall finishes intact.',
@@ -254,11 +251,10 @@ const PROJECTS = [
   }
 ];
 
-/* Other Projects, by category and in the order of the client's reference (comments of 22 Dec 2026).
-   A project that is already in Selected Projects is not shown twice; a category left empty is not shown. */
+/* Every project, by category: the Projects page shows them all. The order inside each category follows the client's reference (comments of 22 Dec 2026). */
 const CATEGORIES = [
-  ['Product Development', ['electric-violin', 'smart-growing-system', 'telemedicine-device', 'portable-ultrasound-device', 'conceptual-phone', 'glass-inspection-system', 'custom-fruit-processing-tools', 'swimming-starting-blocks']],
-  ['Technology Showcase', ['agp-interactive-showrooms', 'portable-glass-testing-laboratory', 'tech-display', 'automotive-tech-simulator', 'coffee-caravan']],
+  ['Product Development', ['electrochromic-glass-demonstrator', 'masi-mechanical-ventilator', 'electric-violin', 'smart-growing-system', 'telemedicine-device', 'portable-ultrasound-device', 'conceptual-phone', 'glass-inspection-system', 'custom-fruit-processing-tools', 'swimming-starting-blocks']],
+  ['Technology Showcase', ['agp-interactive-showrooms', 'portable-glass-testing-laboratory', 'tech-display', 'automotive-tech-simulator', 'retractable-led-screen-mount', 'coffee-caravan']],
   ['Art & Design', ['3d-printed-dress', 'fernando-de-szyszlo', 'layo-at-real-plaza', 'art-toys']]
 ];
 
@@ -281,22 +277,38 @@ const SHOWCASE = [
     tech: ['Electromechanical rack', 'Programmable electronics', '11 safety sensors'], fact: ['600 kg', 'design load, built and installed in two months'] }
 ];
 
-const WHY = [
-  ['Founder-led projects', 'Our founder leads your project from the first call to delivery.', ['team-founder', '50% 55%', 'Portrait of Zolid’s founder']],
-  ['One project at a time', 'Your project has our full attention from start to finish.', ['glass-assembly', '42% 50%', 'Technician working on a glass panel']],
-  ['We deliver on time', 'We know a delay on our end can affect everything on yours. We agree on a realistic delivery date with you and stick to it.', ['masi-delivery', '40% 50%', 'Team member holding a packed MASI ventilator']],
-  ['A team tailored to your project', 'We carefully select each specialist based on the skills and experience your project requires.', ['led-mechanism', '50% 45%', 'Zolid engineer adjusting a mechanism']],
-  ['Portable prototyping lab', 'We have our own prototyping facilities and, when needed, we can bring our portable lab to you.', ['violin-print', '50% 50%', 'Part being 3D printed in Zolid’s workshop']]
+/* What we do: name, what it covers, the plate that stands for it (draw.js). From the top of the object to its base. */
+const ACTS = [
+  ['Design', 'Concepts, 3D models and finishes', 'form'],
+  ['Code', 'Controls, interfaces and sequences', 'code'],
+  ['Electronics', 'Custom boards, sensors and light', 'elec'],
+  ['Mechanics', 'Structures, mechanisms and parts', 'mech'],
+  ['Manufacturing', 'Machining, 3D printing and assembly', 'make']
+];
+/* the sectors of the projects on this site, each with one of its projects */
+const SECTORS = [
+  ['Automotive', '#projects/automotive-tech-simulator'], ['Healthcare', '#projects/masi-mechanical-ventilator'], ['Architecture', '#projects/retractable-led-screen-mount'],
+  ['Scientific research', '#projects/electrochromic-glass-demonstrator'], ['Trade fairs & showrooms', '#showcase'], ['Food processing', '#projects/custom-fruit-processing-tools'],
+  ['Sports', '#projects/swimming-starting-blocks'], ['Art & fashion', '#projects/3d-printed-dress']
 ];
 
+const WHY = [
+  ['Founder-led projects', 'Our founder leads your project from the first call to delivery.'],
+  ['One project at a time', 'Your project has our full attention from start to finish.'],
+  ['We deliver on time', 'We know a delay on our end can affect everything on yours. We agree on a realistic delivery date with you and stick to it.'],
+  ['A team tailored to your project', 'We carefully select each specialist based on the skills and experience your project requires.'],
+  ['Portable prototyping lab', 'We have our own prototyping facilities and, when needed, we can bring our portable lab to you.']
+];
+
+/* title and one sentence; the drawing of each step is in draw.js */
 const STEPS = [
-  ['Initial conversation', 'Tell us what you want to achieve, what you have tried and any deadlines we should know about.'],
-  ['Technical assessment & site visit', 'We check what is feasible and review your technical requirements. If we need to see the equipment or space in person, we arrange a site visit.'],
+  ['Initial conversation', 'Tell us what you want to achieve, what you have tried and your deadlines.'],
+  ['Technical assessment & site visit', 'We check what is feasible and visit your site if we need to see it in person.'],
   ['Project proposal', 'You receive a written proposal with the scope, deliverables, timeline and cost.'],
-  ['Engineering & development', 'We work out how the parts fit together, which materials to use and how to manufacture them.'],
-  ['Prototyping & testing', 'We build a prototype, test it with you and make adjustments based on the results.'],
-  ['Delivery & installation', 'We deliver the finished work, install it if needed and show your team how to use it.'],
-  ['Ongoing support', 'For maintenance, technical support or changes later on, you can contact the people who built it.']
+  ['Engineering & development', 'We work out the parts, the materials and how to manufacture them.'],
+  ['Prototyping & testing', 'We build a prototype, test it with you and make adjustments.'],
+  ['Delivery & installation', 'We deliver the finished work, install it and show your team how to use it.'],
+  ['Ongoing support', 'For maintenance or changes later on, you can contact the people who built it.']
 ];
 
 /* n: name shown, r: role, d: the work that person handles */
@@ -311,7 +323,7 @@ const TEAM = [
 ];
 
 const FAQ = [
-  ['Where is Zolid based?', 'We’re based in Barcelona, Spain, and work with clients internationally. Coming soon: Rimini, Italy.'],
+  ['Where is Zolid based?', 'We’re based in Barcelona, Spain, and work with clients internationally.'],
   ['Can you work on-site in another country?', 'Yes. Depending on the project, we can work remotely, travel to your facilities or combine both.'],
   ['We don’t have a laboratory. Can you still work at our facilities?', 'Yes. We can set up a portable lab adapted to your space and project requirements.'],
   ['Do I need technical drawings to get started?', 'No. A sketch, a reference or simply a description of your idea is enough to start the conversation.'],
