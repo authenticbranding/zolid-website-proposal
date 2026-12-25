@@ -1,5 +1,5 @@
-/* Zolid website: the background. A machined relief drawn as contour lines, the way a milling path follows a surface.
-   It travels with the scroll, swells and lights up in amber under the pointer, and rests on a still frame with reduced motion.
+/* Zolid website: the background. A fine grid of pixels over a soft light, almost switched off.
+   It travels with the scroll in slow patches and warms to amber around the pointer; with reduced motion it rests on a still frame.
    Without WebGL the CSS gradient on <html> stays in its place. */
 (() => {
   const cv = document.createElement('canvas'); cv.id = 'relief'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
@@ -11,24 +11,23 @@
   vec2 g2(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.xx+p.yx)*p.xy)*2.-1.; }
   float n(vec2 p){ vec2 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);
     return mix(mix(dot(g2(i),f),dot(g2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(g2(i+vec2(0,1)),f-vec2(0,1)),dot(g2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y); }
+  float hs(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
   void main(){
-    vec2 px=gl_FragCoord.xy/D, V=R/D, q=px-.5*V; q.y-=S;
-    vec2 p=q/620.; p+=.18*vec2(n(p*.9+7.),n(p*.9+31.));
-    float h=n(p+vec2(0.,T*.018))+.32*n(p*2.3+vec2(T*.02,9.));
-    vec2 m=px-M.xy; float r=dot(m,m), near=exp(-r/52000.)*M.z; h+=near*.42;
-    vec2 g=vec2(dFdx(h),dFdy(h))*D*150.;
-    vec3 N=normalize(vec3(-g,1.)); float lit=clamp(dot(N,normalize(vec3(-.55,.6,.62))),0.,1.);
-    /* depth: a soft relief from black to charcoal, brighter towards one corner that shifts down the page */
+    vec2 px=gl_FragCoord.xy/D, V=R/D;
+    /* depth: one soft light that shifts down the page */
     vec2 c=px/V-L; float pool=exp(-dot(c*vec2(1.,.8),c*vec2(1.,.8))*2.6);
-    vec3 col=mix(vec3(.027,.027,.031),vec3(.135,.135,.144),lit*lit*(.32+.95*pool));
-    /* the milling path */
-    float f=h*15., w=fwidth(f), e=abs(fract(f-.5)-.5)/max(w,1e-4), ln=(1.-smoothstep(.35,1.25,e))*(1.-smoothstep(.22,.6,w));
-    float k=mod(floor(f+.5),5.)<.5?1.:.45;
-    vec3 amber=vec3(.961,.686,.169);
-    col+=ln*k*vec3(.075,.075,.082)*(.35+.65*pool);
-    float warm=near*.17+.035*pool*pool;
-    col+=ln*amber*warm*(.35+.65*k);
-    col+=amber*(near*.052+pool*.014);
+    vec3 col=mix(vec3(.034,.034,.038),vec3(.088,.088,.096),pool);
+    vec2 m=px-M.xy; float glow=exp(-dot(m,m)/70000.)*M.z;
+    vec3 amber=vec3(.961,.686,.169); col+=amber*glow*.024;
+    /* the pixels, on whole device pixels so they stay square */
+    float A=max(4.,floor(13.*D+.5)), s=max(1.,floor(1.6*D+.5));
+    vec2 g=gl_FragCoord.xy-vec2(0.,floor(S*D+.5)), id=floor(g/A), f=g-id*A, k=(id+.5)*A/D;
+    float h=hs(id+61.), w=n(k/430.+vec2(T*.02,-T*.014))+.45*n(k/150.+vec2(-T*.02,5.));
+    float on=smoothstep(.0,.62,w+(h-.5)*.4)*(.82+.18*sin(T*.7+h*6.283));
+    vec2 mk=(id+.5)*A/D+vec2(0.,floor(S*D+.5)/D)-M.xy; float near=exp(-dot(mk,mk)/24000.)*M.z, a=near*smoothstep(.1,.95,near*.75+h*.5);
+    float z=s+(a>.45?max(1.,floor(D+.5)):0.); vec2 o0=floor((vec2(A)-z)*.5);
+    float sq=step(o0.x,f.x)*step(o0.y,f.y)*step(f.x,o0.x+z)*step(f.y,o0.y+z);
+    col+=sq*(vec3(.95,.95,1.)*(.035+.12*on*(.35+.65*pool))+amber*a*.2);
     col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
     o=vec4(col,1.);
   }`;

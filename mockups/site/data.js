@@ -279,11 +279,11 @@ const SHOWCASE = [
 
 /* What we do: name, what it covers, the plate that stands for it (draw.js). From the top of the object to its base. */
 const ACTS = [
-  ['Design', 'Concepts, 3D models and finishes', 'form'],
+  ['Design', 'Concepts, 3D models and finishes', 'form'],
   ['Code', 'Controls, interfaces and sequences', 'code'],
   ['Electronics', 'Custom boards, sensors and light', 'elec'],
   ['Mechanics', 'Structures, mechanisms and parts', 'mech'],
-  ['Manufacturing', 'Machining, 3D printing and assembly', 'make']
+  ['Manufacturing', 'Machining, 3D printing and assembly', 'make']
 ];
 /* the sectors of the projects on this site, each with one of its projects */
 const SECTORS = [
@@ -302,13 +302,13 @@ const WHY = [
 
 /* title and one sentence; the drawing of each step is in draw.js */
 const STEPS = [
-  ['Initial conversation', 'Tell us what you want to achieve, what you have tried and your deadlines.'],
-  ['Technical assessment & site visit', 'We check what is feasible and visit your site if we need to see it in person.'],
+  ['Initial conversation', 'Tell us what you want to achieve, what you have tried and any deadlines we should know about.'],
+  ['Technical assessment & site visit', 'We check what is feasible and review your technical requirements. If we need to see the equipment or space in person, we arrange a site visit.'],
   ['Project proposal', 'You receive a written proposal with the scope, deliverables, timeline and cost.'],
-  ['Engineering & development', 'We work out the parts, the materials and how to manufacture them.'],
-  ['Prototyping & testing', 'We build a prototype, test it with you and make adjustments.'],
-  ['Delivery & installation', 'We deliver the finished work, install it and show your team how to use it.'],
-  ['Ongoing support', 'For maintenance or changes later on, you can contact the people who built it.']
+  ['Engineering & development', 'We work out how the parts fit together, which materials to use and how to manufacture them.'],
+  ['Prototyping & testing', 'We build a prototype, test it with you and make adjustments based on the results.'],
+  ['Delivery & installation', 'We deliver the finished work, install it if needed and show your team how to use it.'],
+  ['Ongoing support', 'For maintenance, technical support or changes later on, you can contact the people who built it.']
 ];
 
 /* n: name shown, r: role, d: the work that person handles */

@@ -7,7 +7,7 @@
 @import url("./tokens.css");
 @import url("./base.css");
 
-html[data-theme="b"] { --color-num: var(--brand-amber); --color-stage: var(--color-media); --color-face: oklch(18% 0.004 286); --color-face-r: oklch(14.5% 0.004 286); --color-face-t: oklch(22% 0.004 286); }
+html[data-theme="b"] { --color-num: var(--brand-amber); --color-stage: var(--color-media); --color-line: color-mix(in oklab, var(--color-ink) 74%, transparent); --color-face: oklch(18% 0.004 286); --color-face-r: oklch(14.5% 0.004 286); --color-face-t: oklch(22% 0.004 286); }
 
 /* ---------- the ground: one moving relief behind every page (relief.js); this gradient stands in for it without WebGL ---------- */
 html { background: var(--color-paper) radial-gradient(120vw 90vh at 80% 10%, oklch(25% 0.006 286), transparent 70%) no-repeat fixed; }
@@ -117,99 +117,86 @@ html[data-theme="b"]:not([data-route="book"]) body:not(.scrolled):not(.menu-on) 
 .filming .st { opacity: 0 !important; transition: none; }
 .cabin-a:focus-visible .stagebox { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 
-/* ---------- technical line drawings (draw.js) ---------- */
-.art, .stack { width: 100%; height: auto; overflow: visible; }
-.art :is(path, ellipse, circle, rect, line), .stack :is(path, ellipse, circle, rect, line) { fill: none; stroke: color-mix(in oklab, var(--color-ink) 72%, transparent); stroke-width: var(--sw, 1.25); stroke-linejoin: round; stroke-linecap: round; }
-.art .f, .stack .f { fill: var(--color-face); } .art .fr, .stack .fr { fill: var(--color-face-r); } .art .ft, .stack .ft { fill: var(--color-face-t); } .art .fb { fill: var(--color-paper); }
-.art .g { stroke: color-mix(in oklab, var(--color-ink) 11%, transparent); }
-.stack { --sw: 1.05; }
-.art .d, .stack .d, .stack .axis { stroke: color-mix(in oklab, var(--color-ink) 45%, transparent); stroke-dasharray: 3 5; }
-.art .t { stroke: color-mix(in oklab, var(--color-ink) 45%, transparent); }
-.art .a, .stack .a, .art .arc, .art .tick, .art .write, .stack .trace, .stack .blink { stroke: var(--brand-amber); stroke-width: calc(var(--sw, 1.25) * 1.4); }
-.art .amb.f { fill: color-mix(in oklab, var(--brand-amber) 45%, var(--color-face)); stroke: var(--brand-amber); }
-.art .solid.fl { fill: oklch(40% 0.005 286); } .art .solid.fr { fill: oklch(29% 0.005 286); } .art .solid.ft { fill: oklch(52% 0.006 286); } .art .lit.ft { fill: var(--brand-amber); stroke: var(--brand-amber); } .art .solid { stroke: color-mix(in oklab, var(--color-ink) 85%, transparent); }
-.art .seat { fill: color-mix(in oklab, var(--brand-amber) 12%, var(--color-face-t)); stroke: var(--brand-amber); }
-.ghost path, .ghost ellipse { fill: none !important; stroke-dasharray: 3 5; }
-.art .glass { fill: color-mix(in oklab, var(--brand-amber) 16%, transparent) !important; stroke: var(--brand-amber); }
-/* they draw themselves once */
-.js .art :is(.l, .f, .a, .tick):not(.d), .js .stack :is(.l, .a) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1500ms var(--ease-in-out), fill-opacity 700ms var(--ease-out) 700ms; }
-.js .art .f { fill-opacity: 0; }
-.js .drawn :is(.l, .f, .a, .tick):not(.d) { stroke-dashoffset: 0; fill-opacity: 1; }
-.js .art .ghost :is(.l, .f, .a) { stroke-dasharray: 3 5; stroke-dashoffset: 0; opacity: 0; transition: opacity 900ms var(--ease-out); } .js .drawn .ghost :is(.l, .f, .a) { opacity: 1; }
-.wave { transform-box: fill-box; transform-origin: center; opacity: 0.8; }
-.live .wave { animation: wave 3.6s var(--ease-out) calc(var(--w) * 1.2s) infinite both; }
-@keyframes wave { 0% { transform: scale(0.35); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
-.sweep { transform: translateY(-24px); } .live .sweep { animation: sweep 4.4s var(--ease-in-out) infinite alternate; }
-@keyframes sweep { from { transform: translateY(6px); } to { transform: translateY(-58px); } }
-.art .write { stroke-dasharray: 1; } .live .write { animation: write 5s var(--ease-in-out) infinite; }
-@keyframes write { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
-.live .lift { animation: lift 5s var(--ease-in-out) infinite alternate; }
-@keyframes lift { 0%, 12% { transform: translateY(calc(var(--l) * -0.55)); } 88%, 100% { transform: translateY(0); } }
-.live .layers > g { animation: layer 6s linear infinite both; animation-delay: calc(var(--w) * 0.6s); }
-@keyframes layer { 0% { opacity: 0; } 4%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
-.live .head { animation: head 1.2s var(--ease-in-out) infinite alternate; }
-@keyframes head { from { transform: translate(-30px, -17px); } to { transform: translate(30px, 17px); } }
-.live .land { animation: land 5s var(--ease-in-out) infinite; }
-@keyframes land { 0% { transform: translateY(-34px); } 45%, 100% { transform: none; } }
-.live .spin { animation: spin 16s linear infinite; } .live .spin.back { animation: spin 10s linear infinite reverse; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.art .arc { stroke-width: calc(var(--sw, 1.25) * 1.6); }
+/* ---------- line drawings (draw.js) ---------- */
+.art, .stack { overflow: visible; }
+.art :is(path, circle, rect, ellipse), .stack :is(path, circle, rect, ellipse) { fill: none; stroke: var(--color-line); stroke-width: var(--sw); stroke-linejoin: round; stroke-linecap: round; }
+.art .f, .stack .f { fill: var(--color-face); } .stack .fr { fill: var(--color-face-r); } .stack .ft { fill: var(--color-face-t); }
+/* how we work */
+.art { --sw: 1.6; display: block; width: 100%; height: auto; }
+.art .m { stroke: color-mix(in oklab, var(--color-ink) 42%, transparent); } .art .big { stroke-width: 2.6; } .art .wall { stroke-width: 2.6; }
+.art .a, .art .wire { stroke: var(--brand-amber); stroke-width: 2; } .art .bar { stroke: var(--brand-amber); stroke-width: 5; }
+.art .lim, .art .axis { stroke: color-mix(in oklab, var(--color-ink) 42%, transparent); stroke-dasharray: 3 5; }
+.art .af { fill: var(--brand-amber); stroke: var(--brand-amber); } .art .dot { fill: var(--color-paper); stroke: none; } .art .dot2 { fill: var(--color-ink); stroke: none; }
+.art .eur { fill: var(--brand-amber); font: 600 21px/1 var(--font-body); }
+.art g[transform] > :is(path, ellipse), .art g[transform] g > * { stroke-width: 2.6; } .art .hole { fill: var(--color-paper); } .art .amb { stroke: var(--brand-amber); fill: color-mix(in oklab, var(--brand-amber) 24%, var(--color-face)); }
+/* the cube: dashed while it is an idea, drawn as a prototype, solid once finished */
+.art .idea .f { fill: color-mix(in oklab, var(--brand-amber) 10%, transparent); stroke: var(--brand-amber); stroke-dasharray: 5 5; }
+.art .cube .c1 { fill: oklch(27% 0.005 286); } .art .cube .c2 { fill: oklch(21% 0.005 286); } .art .cube .c3 { fill: oklch(34% 0.005 286); }
+.art .idea :is(.c1, .c2, .c3) { fill: color-mix(in oklab, var(--brand-amber) 9%, transparent); }
+.art .done .c1 { fill: oklch(66% 0.135 74); } .art .done .c2 { fill: oklch(54% 0.115 72); } .art .done .c3 { fill: var(--brand-amber); } .art .done .f { stroke: var(--color-paper); }
+/* they draw themselves once, and then stay still. .p: every line that can be drawn */
+.js .art .p { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1100ms var(--ease-in-out), fill-opacity 500ms var(--ease-out) 500ms, opacity 100ms linear; } .js .art .p.f { fill-opacity: 0; }
+.js .art .p.last { transition-delay: 700ms; }
+.js .art :is(.idea, .dot, .dot2, .eur, .lim, .axis) { opacity: 0; transition: opacity 500ms var(--ease-out) 600ms; }
+.js .drawn .art .p { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; } .js .drawn .art :is(.idea, .dot, .dot2, .eur, .lim, .axis) { opacity: 1; }
 
-/* ---------- what we do: five plates that close into one object ---------- */
-.wd .run { height: 230svh; }
-.wd-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
-.wd-l { grid-column: 1 / 7; }
-.wd-tx { display: grid; gap: var(--space-md); }
-.wd-say { font-size: clamp(1.25rem, min(1.9vw, 3.1svh), 1.75rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; max-width: 30em; text-wrap: balance; }
-.wd-list { list-style: none; margin: clamp(var(--space-md), 4svh, var(--space-xl)) 0 0; padding: 0; }
-.wd-list li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; border-top: 1px solid var(--color-rule); min-height: clamp(44px, 6.4svh, 56px); position: relative; }
-.wd-list li:last-child { border-bottom: 1px solid var(--color-rule); }
-.wd-list li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--ease-out); }
-.wd-list .on::before { transform: scaleX(1); }
-.wd-list button { padding: 0; min-height: 44px; border: 0; background: none; color: inherit; text-align: left; font-size: var(--text-lg); cursor: pointer; }
-.wd-list b { font-weight: 600; transition: color var(--dur-long) var(--ease-out); } .wd-list .on b { color: var(--color-num); }
-.wd-list p { color: var(--color-ink-2); }
-.wd-art { grid-column: 7 / 13; display: grid; place-items: center; }
-.wd-art .stack { width: auto; height: min(calc(100svh - var(--nav-h) - var(--space-2xl)), 44rem); max-width: 100%; }
-.stack .body { transform: translateY(calc((1 - var(--e, 0)) * -165px)) scale(calc(1 + (1 - var(--e, 0)) * 0.12)); }
-.whole .ly[data-ly="0"] > .f { stroke: var(--brand-amber); }
-.ly { transform: translateY(calc((var(--e, 0) * var(--k) * -80 - var(--k) * 12) * 1px)); }
-.ly > * { transition: opacity 500ms var(--ease-out); }
-.stack .ly :is(.f, .l) { transition: stroke 400ms var(--ease-out), fill 400ms var(--ease-out), stroke-dashoffset 1500ms var(--ease-in-out); }
-.ly.on :is(.f, .l) { stroke: var(--brand-amber); } .ly.on > .f { fill: color-mix(in oklab, var(--brand-amber) 13%, var(--color-face)); }
-.some .ly:not(.on) > * { opacity: 0.55; } .some .ly:not(.on) > .f { opacity: 1; }
-.stack .axis { opacity: var(--e, 0); }
-.js .stack .trace { stroke-dasharray: 0.12 0.88; } .live .stack .trace, .live.wd-art .run { animation: run 4s linear infinite; } .live.wd-art .trace.two { animation-duration: 2.8s; }
-@keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.live .blink { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
-.wd-sec { margin-top: clamp(var(--space-md), 4svh, var(--space-xl)); }
-.wd-sec h3 { font-size: var(--text-md); font-weight: 500; letter-spacing: 0; color: var(--color-muted); }
-.wd-sec ul { list-style: none; margin: var(--space-2xs) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
-.wd-sec a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; text-decoration-color: color-mix(in oklab, var(--color-accent) 70%, transparent); text-underline-offset: 0.35em; transition: color var(--dur-short) var(--ease-out); }
-.wd-sec a:hover { color: var(--color-num); }
+/* ---------- what we do: one plate at a time, in the centre ---------- */
+.wd .run { height: 480svh; }
+.wd .pin { overflow: clip; }
+.wd-in { --sh: min(calc(100svh - var(--nav-h) - 17.5rem), 37vw, 34rem); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: var(--space-md); text-align: center; }
+.wd-mid { position: relative; width: 100%; display: grid; justify-items: center; }
+.stack { --sw: 1.15; height: var(--sh); width: calc(var(--sh) * 1.303); }
+.ly { will-change: transform; }
+.ly .in { opacity: 1; } .ly:not([data-ly="0"]) .in, .pen { opacity: var(--v, 0); }
+.stack .base.ft { fill: oklch(23% 0.005 286); } .stack .grid { stroke: color-mix(in oklab, var(--color-ink) 13%, transparent); }
+.js .stack .q { stroke: var(--brand-amber); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--q, 1) - var(--a)) / var(--d), 1)); opacity: clamp(0, (var(--q, 1) - var(--a)) * 60, 1); }
+.js .stack .q.ink { stroke: color-mix(in oklab, var(--color-ink) 82%, transparent); stroke-width: 1.6; }
+.js .stack .q.code { stroke-width: 7; } .js .stack .q.wide { stroke-width: 3.4; }
+.stack .lead { fill: var(--brand-amber); stroke: none; }
+.stack .screen { fill: var(--color-paper); } .stack .bit { fill: color-mix(in oklab, var(--color-ink) 60%, transparent); stroke: none; } .stack .caret { stroke: var(--brand-amber); stroke-width: 4; opacity: clamp(0, (var(--q, 1) - 0.9) * 60, 1); }
+.stack .tr { stroke: color-mix(in oklab, var(--color-ink) 34%, transparent); stroke-width: 2; }
+.stack .on-lamp { fill: var(--brand-amber); stroke: none; opacity: clamp(0, (var(--q, 1) - var(--a)) * 9, 1); }
+.stack .turn { transform: rotate(calc(var(--q, 1) * var(--to))); } .stack .side { stroke: var(--color-paper); fill: oklch(30% 0.005 286); stroke-width: 0.8; } .stack .turn .ft { fill: oklch(36% 0.005 286); } .stack .hubf { fill: var(--brand-amber); stroke: none; }
+.stack .lay { opacity: clamp(0, (var(--q, 1) - var(--a)) * 30, 1); } .stack .made { stroke: color-mix(in oklab, var(--brand-amber) 72%, var(--color-paper)); fill: color-mix(in oklab, var(--brand-amber) 24%, var(--color-face)); } .stack .made.top.ft { fill: color-mix(in oklab, var(--brand-amber) 60%, var(--color-face)); }
+.stack .gan { transform: translateY(calc(var(--q, 1) * -56px)); } .stack .car { transform: translate(calc(sin(var(--q, 1) * 34rad) * 26px), calc(sin(var(--q, 1) * 34rad) * 15px)); } .stack .noz { fill: var(--brand-amber); stroke: none; }
+/* the note: the name on one side of the plate, what it covers on the other */
+.wd-notes { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.wd-notes li { position: absolute; left: 0; right: 0; top: 57.6%; transform: translateY(-50%); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--sh) * 1.16) minmax(0, 1fr); align-items: center; text-align: left; }
+.wd-notes h3, .wd-notes p { display: grid; align-items: center; gap: var(--space-md); opacity: 0; transition: opacity 260ms var(--ease-out), transform 520ms var(--ease-out); }
+.wd-notes h3 { grid-template-columns: auto minmax(1rem, 1fr); font-size: clamp(1.625rem, 2.35vw, 2.375rem); line-height: 1.1; letter-spacing: -0.025em; transform: translateX(-16px); }
+.wd-notes p { grid-column: 3; grid-template-columns: clamp(1rem, 3vw, 3.5rem) minmax(0, 1fr); font-size: clamp(1.0625rem, 1.35vw, 1.375rem); line-height: 1.4; color: var(--color-ink-2); transform: translateX(16px); text-wrap: balance; }
+.wd-notes h3::after, .wd-notes p::before { content: ""; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: right; transition: transform 520ms var(--ease-out); } .wd-notes p::before { transform-origin: left; }
+.wd-notes .on :is(h3, p) { opacity: 1; transform: none; transition-duration: 420ms, 620ms; } .wd-notes .on h3::after, .wd-notes .on p::before { transform: none; }
+.wd-slot { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: start; width: 100%; }
+.wd-slot > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 360ms var(--ease-out), visibility 360ms; }
+[data-now="say"] .wd-say, [data-now="sec"] .wd-sec, :is([data-now="act"], [data-now="turn"]) .wd-bars { opacity: 1; visibility: visible; }
+.wd-say { font-size: clamp(1.1875rem, min(1.7vw, 3svh), 1.625rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.015em; max-width: 34em; text-wrap: balance; }
+.wd-bars { display: flex; gap: var(--space-xs); }
+.wd-bars button { width: clamp(2.75rem, 5vw, 4.5rem); height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.wd-bars i { display: block; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--color-accent) calc(var(--p, 0) * 100%), color-mix(in oklab, var(--color-ink) 22%, transparent) 0); }
+.wd-sec h3 { max-width: none; font-size: var(--text-lg); font-weight: 500; letter-spacing: 0; color: var(--color-ink-2); }
+.wd-sec ul { list-style: none; margin: var(--space-md) auto 0; padding: 0; max-width: 54rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); }
+.wd-sec a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid color-mix(in oklab, var(--color-ink) 28%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-paper) 70%, transparent); font-weight: 500; text-decoration: none; transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.wd-sec a:hover { border-color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 12%, var(--color-paper)); }
+/* without the hold everything is on the page at once */
+[data-now="all"] .wd-slot { gap: var(--space-xl); } [data-now="all"] .wd-slot > * { grid-area: auto; opacity: 1; visibility: visible; } [data-now="all"] .wd-bars { display: none; }
+[data-now="all"] .wd-notes { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-lg); width: 100%; margin-top: var(--space-lg); } [data-now="all"] .wd-notes li { position: static; transform: none; display: block; } [data-now="all"] .wd-notes :is(h3, p) { display: block; } [data-now="all"] .wd-notes h3 { font-size: var(--text-xl); }
 
-/* ---------- projects in 15 countries: the map across the page, every route drawn from Europe ---------- */
+/* ---------- where we work: the map across the page ---------- */
 .wm { overflow: clip; }
-.wm-tx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: end; }
-.wm-tx h2 b { color: var(--color-metric); font-weight: inherit; }
-.wm-view { max-width: var(--container); margin: var(--space-lg) auto 0; padding-inline: var(--gutter); }
-.wm-map { position: relative; aspect-ratio: 2.2457; max-height: calc(100svh - 15rem); margin-inline: auto; }
+.wm { position: relative; }
+.wm-tx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: end; }
+.wm-tx h2 { grid-column: 1 / 6; } .wm-tx .lead { grid-column: 6 / 13; max-width: 46em; justify-self: end; text-wrap: balance; }
+.wm-view { max-width: 110rem; margin: var(--space-lg) auto 0; padding-inline: var(--space-lg); }
+.wm-map { position: relative; aspect-ratio: 2.2457; max-height: calc(100svh - 13rem); margin-inline: auto; }
+.wm-n { display: grid; margin-top: calc(var(--space-3xl) * -1.6); position: relative; width: max-content; } .wm-n b { font-size: clamp(5rem, 9vw, 9rem); line-height: 0.8; font-weight: 600; letter-spacing: -0.05em; color: var(--color-metric); } .wm-n span { margin-top: var(--space-sm); font-size: var(--text-xl); font-weight: 600; }
 .wm-dots { position: absolute; inset: 0; background: color-mix(in oklab, var(--color-ink) 34%, transparent); -webkit-mask: url(../img/map-dots.png?v=12) center / 100% 100% no-repeat; mask: url(../img/map-dots.png?v=12) center / 100% 100% no-repeat; }
-.wm-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.rt { fill: none; stroke: var(--brand-amber); stroke-width: 1.1; opacity: 0.6; }
-.js .rt { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1600ms var(--ease-in-out) calc(200ms + var(--i) * 90ms); } .js .drawn .rt { stroke-dashoffset: 0; }
-.js .rt.go { stroke-width: 2.5; opacity: 0; stroke-dasharray: 0.03 0.97; transition: none; stroke-linecap: round; }
-.js .live.drawn .rt.go { opacity: 1; animation: go 5.2s linear calc(2s + var(--i) * 370ms) infinite both; }
-@keyframes go { 0% { stroke-dashoffset: 1.03; } 60%, 100% { stroke-dashoffset: 0.03; } }
 .pt { position: absolute; width: 0; height: 0; }
 .pt i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-paper); }
-.pt i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-accent); opacity: 0; }
 .pt b { position: absolute; top: calc(-0.65em + var(--dy, 0px)); left: 9px; font-size: clamp(0.75rem, 1vw, 0.9375rem); line-height: 1.3; font-weight: 600; white-space: nowrap; text-shadow: 0 0 3px var(--color-paper), 0 0 3px var(--color-paper), 0 0 4px var(--color-paper), 0 0 6px var(--color-paper); }
 .pt.l b { left: auto; right: 9px; }
 .pt.b b { left: 0; top: 8px; transform: translateX(-50%); }
 .js .pt { opacity: 0; transition: opacity 500ms var(--ease-out) calc(500ms + var(--i) * 90ms); } .js .drawn .pt { opacity: 1; }
-.live .pt i::after { animation: ping 4.2s var(--ease-out) calc(2.4s + var(--i) * 280ms) infinite; }
-@keyframes ping { 0% { transform: scale(1); opacity: 0.55; } 40%, 100% { transform: scale(3.6); opacity: 0; } }
 
 /* ---------- selected projects: three in one row, on one screen; the figures are marked inside the text ---------- */
 .sl .hd { gap: var(--space-xs); margin-bottom: var(--space-lg); }
@@ -280,16 +267,16 @@ h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 .wy-big { grid-column: 10 / 13; justify-self: end; align-self: end; font-size: clamp(8rem, min(18vw, 27svh), 17rem); line-height: 0.74; font-weight: 600; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px var(--brand-amber); padding-block: var(--space-xs) var(--space-md); padding-right: 0.06em; font-variant-numeric: lining-nums; }
 .on .wy-p { grid-template-rows: 1fr; opacity: 1; }
 
-/* ---------- how we work: one part, drawn at each step ---------- */
+/* ---------- how we work: what happens at each step ---------- */
 .hw h2 { margin-bottom: var(--space-lg); }
 .hw-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg) 0; }
 .hw-list li { min-width: 0; display: grid; align-content: start; gap: var(--space-md); position: relative; padding: var(--space-md) var(--space-lg) 0 0; border-top: 1px solid var(--color-rule); }
 .hw-list li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease-in-out) calc(var(--c, 0) * 260ms); }
 .hw-list .on::before { transform: scaleX(1); }
 .hw-list li:nth-child(4n + 2) { --c: 1; } .hw-list li:nth-child(4n + 3) { --c: 2; } .hw-list li:nth-child(4n + 4) { --c: 3; }
-.hw-art { max-width: 15.5rem; width: 100%; }
+.hw-art { max-width: 13.5rem; width: 100%; padding-block: var(--space-xs); }
 .hw-list h3 { font-size: var(--text-lg); line-height: 1.25; display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); } .hw-list h3 span { color: var(--color-metric); font-variant-numeric: tabular-nums; }
-.hw-tx p { margin-top: var(--space-2xs); padding-left: 1.4rem; color: var(--color-ink-2); line-height: 1.45; }
+.hw-tx p { text-wrap: pretty; margin-top: var(--space-2xs); padding-left: 1.4rem; color: var(--color-ink-2); line-height: 1.45; }
 .hw-list .hw-end { align-content: end; justify-items: start; padding-right: 0; border-top-color: transparent; } .hw-end p { font-size: var(--text-2xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 
 /* ---------- testimonials: one place, held for an approved quotation ---------- */
@@ -599,18 +586,23 @@ html[data-theme="b"] { --color-error-text: oklch(76% 0.13 25); }
   .nav-end { margin-left: auto; }
   .bk-panel { margin-left: 0; }
 }
+/* what we do on a narrower screen: the plate, and its note under it */
+@media (max-width: 75rem) {
+  .wd-in { --sh: min(calc(100svh - var(--nav-h) - 21rem), 72vw, 30rem); }
+  .wd-mid, .wd-slot { display: contents; }
+  .wd-in > h2 { grid-area: 1 / 1; } .stack { grid-area: 2 / 1; } .wd-notes { grid-area: 3 / 1; position: relative; inset: auto; width: 100%; align-self: start; display: grid; } .wd-notes li { grid-area: 1 / 1; position: static; transform: none; display: block; text-align: center; }
+  .wd-notes :is(h3, p) { display: block; } .wd-notes h3 { font-size: clamp(1.75rem, 5vw, 2.5rem); transform: translateY(10px); } .wd-notes p { margin-top: var(--space-xs); font-size: clamp(1.0625rem, 2.4vw, 1.375rem); transform: translateY(10px); } .wd-notes h3::after, .wd-notes p::before { content: none; }
+  .wd-say, .wd-sec { grid-area: 3 / 1 !important; } .wd-bars { grid-area: 3 / 1 !important; align-self: end !important; }
+  .wd-slot > * { align-self: start; }
+  [data-now="all"] .wd-say { grid-row: 4 !important; } [data-now="all"] .wd-sec { grid-row: 5 !important; }
+}
 @media (max-width: 60rem) {
   .ho { min-height: 0; padding-bottom: var(--space-xl); }
   .ho-in { row-gap: var(--space-xl); }
   .ho-tx, .ho .cabin { grid-column: 1 / -1; }
   .ho h1 { font-size: clamp(2.125rem, 6.2vw, 3.25rem); }
   .fq-in > h2, .acc { grid-column: 1 / -1; }
-  /* what we do: text, then the plates, then the list that lights them */
-  .wd-in { align-items: start; } .wd-l { display: contents; } .wd-tx, .wd-list, .wd-art, .wd-sec { grid-column: 1 / -1; }
-  .wd-say { max-width: none; } .wd-art { order: 1; margin-top: var(--space-md); } .wd-list { order: 2; } .wd-sec { order: 3; }
-  .wd-art .stack { height: min(46svh, 30rem); --sw: 1.5; }
-  .stack .body { transform: translateY(calc((1 - var(--e, 0)) * -105px)) scale(calc(1 + (1 - var(--e, 0)) * 0.12)); }
-  .wm-tx { grid-template-columns: minmax(0, 1fr); }
+  .wm-tx h2, .wm-tx .lead { grid-column: 1 / -1; justify-self: start; } .wm-n { margin-top: var(--space-lg); }
   .wy-list button, .wy-p > div { grid-template-columns: 2rem minmax(0, 1fr) auto; column-gap: 0; }
   .wy-t { grid-column: 2 / -1; } .wy-p p { grid-column: 2; } .wy-big { grid-column: 3; }
   .hw-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -648,15 +640,13 @@ html[data-theme="b"] { --color-error-text: oklch(76% 0.13 25); }
   .ho h1 { font-size: clamp(1.625rem, 8.3vw, 2.5rem); max-width: 17ch; }
   /* the cabin comes first, so its film is seen as the page opens */
   .ho { padding-top: calc(var(--nav-h) + var(--space-xs)); } .ho-in { row-gap: var(--space-sm); } .ho .cabin { order: -1; } .ho .stagebox { width: min(118%, 47svh); margin: 0 -9%; }
-  /* what we do: only the lit discipline shows its line, so the whole object fits beside the list */
-  .wd .run { height: 250svh; }
-  .wd-say { font-size: 1.1875rem; }
-  .art { --sw: 2.1; } .wd-art { margin-top: var(--space-xs); } .wd-art .stack { --sw: 2.5; height: 38svh; min-height: 220px; }
-  .wd-list { margin-top: var(--space-xs); } .wd-list li { grid-template-columns: 8.25rem minmax(0, 1fr); min-height: 44px; } .wd-list button { font-size: var(--text-md); } .wd-list p { font-size: var(--text-sm); line-height: 1.3; }
-  .wd-sec { margin-top: var(--space-md); } .wd-sec ul { gap: 0 var(--space-md); } .wd-sec a { min-height: 44px; font-size: var(--text-sm); }
+  .wd .run { height: 440svh; }
+  .art { --sw: 2; } .stack { --sw: 1.6; }
+  .wd-in { --sh: min(calc(100svh - var(--nav-h) - 22rem), 74vw); } .wd .pin { padding-block: calc(var(--nav-h) + var(--space-md)) var(--space-md); }
+  .wd-sec ul { margin-top: var(--space-sm); } .wd-sec a { min-height: 36px; padding: 0 var(--space-sm); font-size: var(--text-sm); }
   /* the map is wider than the screen and travels from America to Asia as the page moves */
   .wm-view { padding-inline: 0; overflow: clip; -webkit-mask: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); mask: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
-  .wm-map { width: 232vw; max-height: none; margin: 0; transform: translateX(var(--x, 0px)); will-change: transform; } .pt b { font-size: 0.75rem; }
+  .wm-view { max-width: none; } .wm-map { width: 232vw; max-height: none; margin: 0; transform: translateX(var(--x, 0px)); will-change: transform; } .pt b { font-size: 0.75rem; }
   .wy .run { height: 330svh; }
   .wy-list h3 { font-size: 1.625rem; } .wy-t { transform: scale(0.72); } .wy-list button { min-height: 52px; }
   .wy-p > div { grid-template-columns: 2rem minmax(0, 1fr); } .wy-big { grid-column: 2; font-size: 8.5rem; padding-top: 0; } .wy-p p { font-size: 1.0625rem; padding-bottom: var(--space-md); }
@@ -694,9 +684,9 @@ html[data-theme="b"] { --color-error-text: oklch(76% 0.13 25); }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .scanin > img { clip-path: none; transition: none; }
-  .scanin-l, .pt i::after, .rt.go { display: none; }
+  .scanin-l { display: none; }
   .run { height: auto !important; } .pin { position: static; min-height: 0; }
-  .js .art *, .js .stack *, .js .rt, .js .pt { transition: none !important; animation: none !important; }
+  .js .art *, .js .stack *, .js .pt, .wd-notes *, .wd-slot > * { transition: none !important; animation: none !important; }
   [data-rv], [data-rv] > * { transition: none !important; opacity: 1 !important; transform: none !important; }
   .sl-card:hover .sl-pic img, .pc:hover .pc-pic img, .sh-pic:hover img { transform: none; }
   .stagebox .st, .x-layer { transition: none; } .on .x-amb, .on .x-lane { animation: none; }
