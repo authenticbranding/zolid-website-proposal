@@ -455,7 +455,8 @@ function deal(r, p, holds) {
   $$('.hw-list li', r.el).forEach((li, i) => { li.style.setProperty('--x', Math.min(i, c).toFixed(4)); li.style.setProperty('--o', Math.max(0, i - c).toFixed(3)); li.style.setProperty('--in', clamp01(c - i + 1).toFixed(4)); li.classList.toggle('on', c > i - 0.35); li.classList.toggle('past', holds && c > i + 0.55); });
 }
 /* the countries light up one after the other, from west to east, and the number counts them. Large screens: all in a row, once number and map
-   are in view. Phones: the map is wider than the screen and travels with the scroll, so each country is counted when it comes in. */
+   are in view. Phones: the map is wider than the screen and travels with the scroll, so each country is counted when it comes in;
+   if the visitor stops half way, the count finishes by itself a moment later. */
 let counting = 0;
 function count() {
   const n = $('.wm-n'); if (!n || n.dataset.done) return; const pts = $$('[data-pt]').sort((a, b) => a.dataset.pt - b.dataset.pt), out = $('[data-count]', n);
@@ -464,7 +465,7 @@ function count() {
   const a = n.getBoundingClientRect(), v = $('[data-world]'), m = v.getBoundingClientRect(), wide = v.firstElementChild.offsetWidth > v.clientWidth + 4, seen = Math.min(m.bottom, innerHeight) - Math.max(m.top, 0);
   if (m.bottom < innerHeight * 0.6) n.goal = pts.length;
   else if (seen > m.height * (wide ? 0.4 : 0.55) && (wide || a.bottom < innerHeight)) n.goal = Math.max(n.goal || 0, wide ? pts.filter(x => x.getBoundingClientRect().left < innerWidth * 0.9).length : pts.length);
-  if (n.goal > +out.textContent && !counting) { const step = () => { const k = +out.textContent; if (!n.isConnected || k >= n.goal) { counting = 0; return; } pts[k].classList.add('in'); out.textContent = k + 1; if (k + 1 === pts.length) n.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
+  if (n.goal > +out.textContent && !counting) { clearTimeout(n.rest); const step = () => { const k = +out.textContent; if (!n.isConnected) { counting = 0; return; } if (k >= n.goal) { counting = 0; n.rest = setTimeout(() => { n.goal = pts.length; count(); }, 900); return; } pts[k].classList.add('in'); out.textContent = k + 1; if (k + 1 === pts.length) n.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
 }
 function drive() {
   count();
