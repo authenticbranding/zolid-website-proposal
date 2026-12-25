@@ -302,13 +302,10 @@ const WHY = [
 
 /* title and one sentence; the drawing of each step is in draw.js */
 const STEPS = [
-  ['Initial conversation', 'Tell us what you want to achieve, what you have tried and any deadlines we should know about.'],
   ['Technical assessment & site visit', 'We check what is feasible and review your technical requirements. If we need to see the equipment or space in person, we arrange a site visit.'],
-  ['Project proposal', 'You receive a written proposal with the scope, deliverables, timeline and cost.'],
   ['Engineering & development', 'We work out how the parts fit together, which materials to use and how to manufacture them.'],
   ['Prototyping & testing', 'We build a prototype, test it with you and make adjustments based on the results.'],
-  ['Delivery & installation', 'We deliver the finished work, install it if needed and show your team how to use it.'],
-  ['Ongoing support', 'For maintenance, technical support or changes later on, you can contact the people who built it.']
+  ['Delivery & installation', 'We deliver the finished work, install it if needed and show your team how to use it.']
 ];
 
 /* n: name shown, r: role, d: the work that person handles */

@@ -101,16 +101,19 @@ const what = () => `<section class="wd" id="what" aria-labelledby="h-what"><div 
   </div></div></div></section>`;
 
 /* where the projects have been: the countries, and nothing else, on a map the width of the page */
+const WEST = PLACES.map((p, i) => [p[1], i]).sort((a, b) => a[0] - b[0]).map(p => p[1]); // the order in which they are counted: from west to east
 const world = () => `<section class="wm" aria-labelledby="h-world">
   <div class="container wm-tx">
     <h2 id="h-world">Where we work</h2>
     <p class="lead">We are based in Europe, but we adapt to our clients’ needs and travel wherever their projects take us. To date, we have worked with clients across 15 countries.</p>
   </div>
-  <div class="wm-view" data-world><div class="wm-map" role="img" aria-label="World map marking the 15 countries: ${PLACES.map(p => p[0]).join(', ')}">
+  <div class="wm-body">
+    <p class="wm-n" aria-label="${PLACES.length} countries"><b aria-hidden="true" data-count>${PLACES.length}</b><span aria-hidden="true">countries</span></p>
+    <div class="wm-view" data-world><div class="wm-map" role="img" aria-label="World map marking the 15 countries: ${PLACES.map(p => p[0]).join(', ')}">
       <span class="wm-dots"></span>
-      ${PLACES.map(([n, x, y, s, dy = 0], i) => `<span class="pt ${s}" style="left:${x}%;top:${y}%;--i:${i};--dy:${dy}px"><i></i><b>${n}</b></span>`).join('')}
+      ${PLACES.map(([n, x, y, s, dy = 0], i) => `<span class="pt ${s}" data-pt="${WEST.indexOf(i)}" style="left:${x}%;top:${y}%;--dy:${dy}px"><i></i><b>${n}</b></span>`).join('')}
     </div></div>
-  <div class="container"><p class="wm-n"><b>15</b><span>countries</span></p></div>
+  </div>
 </section>`;
 
 const refTag = '<span class="ref">Reference image</span>';
@@ -151,13 +154,11 @@ const why = () => `<section class="wy" aria-labelledby="h-why" data-why><div cla
     <ol class="wy-list">${WHY.map(([t, x], i) => `<li data-i="${i}"><h3><button type="button" data-why-go="${i}"><span class="wy-n">${i + 1}</span><span class="wy-t">${t}</span></button></h3><div class="wy-p"><div><p>${x}</p><span class="wy-big" aria-hidden="true">${i + 1}</span></div></div></li>`).join('')}</ol>
   </div></div></div></section>`;
 
-/* how we work: a plain drawing of what happens at each step */
-const how = () => `<section class="hw" aria-labelledby="h-how">
-  <div class="container">
-    <h2 id="h-how">How we work</h2>
-    <ol class="hw-list" data-progress>${STEPS.map(([t, x], i) => `<li data-draw><div class="hw-art">${stepArt(i)}</div><div class="hw-tx"><h3><span>${i + 1}</span>${t.replace('&', '&amp;')}</h3><p>${x}</p></div></li>`).join('')}<li class="hw-end"><p>Have something in mind?</p>${btn('#book', 'Discuss your project')}</li></ol>
-  </div>
-</section>`;
+/* how we work: four cards dealt from left to right while the section holds; at the end the four are on the table */
+const how = () => `<section class="hw" aria-labelledby="h-how"><div class="run" data-run="how"><div class="pin"><div class="container">
+    <div class="hw-hd"><h2 id="h-how">How we work</h2>${more('#book', 'Discuss your project')}</div>
+    <ol class="hw-list">${STEPS.map(([t, x], i) => `<li style="--i:${i}"><div class="hw-art">${stepArt(i)}</div><span class="hw-n" aria-hidden="true">${i + 1}</span><h3>${t.replace('&', '&amp;')}</h3><p>${x}</p></li>`).join('')}</ol>
+  </div></div></div></section>`;
 
 /* one place, reserved until a testimonial is approved: quotation, name, role, company and project */
 const testimonials = () => `<section class="tq" aria-labelledby="h-q">
@@ -382,7 +383,7 @@ function render() {
   $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', p ? 'true' : 'page') : a.removeAttribute('aria-current'));
   menu(false);
   if (key === 'book') { bstep = 0; booking = {}; bookDraw(); }
-  setupReveal(); playCabin(); rails(); pins(); progress(); drive(); drawn();
+  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rails(); pins(); drive();
   const xp = $('[data-xp]'); if (xp) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); countSpeed(xp); } }, { threshold: 0.4 }).observe($('.xp-pic', xp));
   if (!(r.at && land(r.at))) { scrollTo({ top: 0, behavior: 'instant' }); if (!first) view.focus({ preventScroll: true }); }
 }
@@ -430,18 +431,6 @@ function setupReveal() {
 }
 /* once a picture has been revealed nothing clips it any more */
 addEventListener('transitionend', e => { if (e.propertyName === 'clip-path' && e.target.parentElement.matches('.scanin')) e.target.parentElement.classList.add('done'); });
-/* each step lights up as it is read */
-function progress() {
-  const el = $('[data-progress]'); if (!el) return; const mark = innerHeight * 0.72;
-  $$('[data-draw]', el).forEach(li => li.classList.toggle('on', reduce.matches || li.getBoundingClientRect().top < mark));
-}
-/* line drawings draw themselves once, and move only while they are on screen */
-let eye = null;
-function drawn() {
-  if (eye) eye.disconnect();
-  eye = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting && !reduce.matches); if (e.isIntersecting && (e.intersectionRatio > 0.25 || reduce.matches)) e.target.classList.add('drawn'); }), { threshold: [0, 0.3] });
-  $$('[data-draw], .wm-view').forEach(x => eye.observe(x));
-}
 /* category rows: arrows move one screen of cards; an arrow rests when there is nothing further that way */
 function railState(cat) {
   const r = $('.rail', cat), max = r.scrollWidth - r.clientWidth; cat.classList.toggle('still', max < 4);
@@ -459,16 +448,36 @@ function pins() {
   runs = $$('.run').map(el => { const pin = $('.pin', el), top = Math.min(0, probe.offsetHeight - pin.offsetHeight); pin.style.top = top + 'px'; return { el, pin, top, kind: el.dataset.run, k: -1 }; });
 }
 const held = r => { const b = r.el.getBoundingClientRect(), way = b.height - r.pin.offsetHeight; return way < 40 ? 1 : clamp01((r.top - b.top) / way); };
+/* the cards: each rests a moment, then the rest of the deck moves one place to the right and leaves it on the table */
+function deal(r, p, holds) {
+  const n = STEPS.length, t = p * (n - 1 + 0.9) - 0.1, k = Math.max(0, Math.min(n - 2, Math.floor(t))), c = holds ? (t < 0 ? 0 : t >= n - 1 ? n - 1 : k + soft((t - k - 0.3) / 0.7)) : n - 1;
+  if (r.c === c) return; r.c = c; r.el.classList.toggle('flat', !holds); r.el.style.setProperty('--done', ((c + 1) / n).toFixed(4));
+  $$('.hw-list li', r.el).forEach((li, i) => { li.style.setProperty('--x', Math.min(i, c).toFixed(4)); li.style.setProperty('--o', Math.max(0, i - c).toFixed(3)); li.style.setProperty('--in', clamp01(c - i + 1).toFixed(4)); li.classList.toggle('on', c > i - 0.35); li.classList.toggle('past', holds && c > i + 0.55); });
+}
+/* the countries light up one after the other, from west to east, and the number counts them. Large screens: all in a row, once number and map
+   are in view. Phones: the map is wider than the screen and travels with the scroll, so each country is counted when it comes in. */
+let counting = 0;
+function count() {
+  const n = $('.wm-n'); if (!n || n.dataset.done) return; const pts = $$('[data-pt]').sort((a, b) => a.dataset.pt - b.dataset.pt), out = $('[data-count]', n);
+  if (reduce.matches) { n.dataset.done = 1; pts.forEach(x => x.classList.add('in')); return; }
+  if (!n.dataset.set) { n.dataset.set = 1; out.textContent = 0; }
+  const a = n.getBoundingClientRect(), v = $('[data-world]'), m = v.getBoundingClientRect(), wide = v.firstElementChild.offsetWidth > v.clientWidth + 4, seen = Math.min(m.bottom, innerHeight) - Math.max(m.top, 0);
+  if (m.bottom < innerHeight * 0.6) n.goal = pts.length;
+  else if (seen > m.height * (wide ? 0.4 : 0.55) && (wide || a.bottom < innerHeight)) n.goal = Math.max(n.goal || 0, wide ? pts.filter(x => x.getBoundingClientRect().left < innerWidth * 0.9).length : pts.length);
+  if (n.goal > +out.textContent && !counting) { const step = () => { const k = +out.textContent; if (!n.isConnected || k >= n.goal) { counting = 0; return; } pts[k].classList.add('in'); out.textContent = k + 1; if (k + 1 === pts.length) n.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
+}
 function drive() {
+  count();
   runs.forEach(r => {
     const way = r.el.offsetHeight - r.pin.offsetHeight, holds = way > 40, p = held(r);
     if (r.kind === 'why') {
       const k = Math.min(WHY.length - 1, Math.floor(p * WHY.length)); r.el.style.setProperty('--p', holds ? (p * WHY.length - k).toFixed(3) : 1);
       if (r.k === k && r.h === holds) return; r.k = k; r.h = holds;
       $$('[data-i]', r.el).forEach((li, i) => { li.classList.toggle('on', !holds || i === k); li.classList.toggle('past', holds && i < k); $('button', li).setAttribute('aria-expanded', !holds || i === k); });
-    } else plates(r, p, holds);
+    } else if (r.kind === 'how') deal(r, p, holds);
+    else plates(r, p, holds);
   });
-  const w = $('[data-world]'); if (w) { const b = w.getBoundingClientRect(), map = w.firstElementChild, extra = map.offsetWidth - w.clientWidth; map.style.setProperty('--x', extra > 4 ? (-extra * clamp01((innerHeight * 0.82 - b.top) / (innerHeight * 0.95))).toFixed(1) + 'px' : '0px'); }
+  const w = $('[data-world]'); if (w) { const b = w.getBoundingClientRect(), map = w.firstElementChild, extra = map.offsetWidth - w.clientWidth; map.style.setProperty('--x', extra > 4 ? (-extra * clamp01((innerHeight * 0.74 - b.top) / (innerHeight * 0.44))).toFixed(1) + 'px' : '0px'); }
 }
 /* the plates: closed, then one at a time, then closed again. OPENS and SHUTS are the lengths before the first plate and after the last, in plates. */
 const OPENS = 0.7, SHUTS = 0.9, soft = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
@@ -495,6 +504,6 @@ toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce.matche
 document.body.append(toTop);
 let tick = 0, lastY = scrollY;
 addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0;
-  document.body.classList.toggle('scrolled', scrollY > 8); if (Math.abs(scrollY - lastY) > 6) { document.body.classList.toggle('up', scrollY < lastY); lastY = scrollY; } document.body.classList.toggle('far', scrollY > innerHeight * 0.9); reveal(); progress(); drive(); }); }, { passive: true });
-addEventListener('resize', () => { pins(); reveal(); progress(); drive(); $$('[data-cat]').forEach(railState); });
+  document.body.classList.toggle('scrolled', scrollY > 8); if (Math.abs(scrollY - lastY) > 6) { document.body.classList.toggle('up', scrollY < lastY); lastY = scrollY; } document.body.classList.toggle('far', scrollY > innerHeight * 0.9); reveal(); drive(); }); }, { passive: true });
+addEventListener('resize', () => { pins(); reveal(); drive(); $$('[data-cat]').forEach(railState); });
 render();

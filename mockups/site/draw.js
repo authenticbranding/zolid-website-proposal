@@ -1,5 +1,5 @@
 /* Zolid website: line drawings, built in code. Five plates, one per discipline, for "What we do": each one plays with the scroll (--q, 0 to 1).
-   Seven plain drawings for "How we work": one object, a cube, goes from an idea in a conversation to a finished piece that is looked after. */
+   Four simple shapes for "How we work", which the page shows through a grid of pixels, as part of the ground. */
 const ISO = (() => {
   const C = 0.8660254, r1 = n => Math.round(n * 10) / 10;
   const at = (x, y, z = 0) => `${r1((x - y) * C)} ${r1((x + y) / 2 - z)}`;
@@ -20,29 +20,20 @@ const ISO = (() => {
 })();
 
 const { stepArt, stackArt } = (() => {
-/* ---------- how we work: 240 x 160, front view. l line, f filled shape, a amber, m quiet detail ---------- */
-const L = (d, c = 'l') => `<path class="${/lim|idea/.test(c) ? c : 'p ' + c}" pathLength="1" d="${d}"/>`;
-const cube = (x, y, r, c = '') => { const L = (d, k) => `<path class="${c === 'idea' ? '' : 'p '}${k}" pathLength="1" d="${d}"/>`; const a = +(r * 0.866).toFixed(1), b = r / 2;
-  return `<g class="cube ${c}">${L(`M${x - a} ${y - b}L${x} ${y}V${y + r}L${x - a} ${y + b}Z`, 'f c1')}${L(`M${x + a} ${y - b}L${x} ${y}V${y + r}L${x + a} ${y + b}Z`, 'f c2')}${L(`M${x} ${y - r}L${x + a} ${y - b}L${x} ${y}L${x - a} ${y - b}Z`, 'f c3')}</g>`; };
-const pin = (x, y, r) => L(`M${x} ${y}C${x - r * 0.5} ${y - r} ${x - r} ${y - r * 1.4} ${x - r} ${y - r * 2}A${r} ${r} 0 0 1 ${x + r} ${y - r * 2}C${x + r} ${y - r * 1.4} ${x + r * 0.5} ${y - r} ${x} ${y}Z`, 'f af') + `<circle class="dot" cx="${x}" cy="${y - r * 2}" r="${r * 0.36}"/>`;
-const tick = (x, y) => L(`M${x} ${y}l4 4 8-9`, 'a last');
+/* ---------- how we work: 240 x 160. s1, s2, s3: light, middle and dark side; w: a thick line ---------- */
+const box = (x, y, w, d, h) => { const p = (a, b, c) => `${(x + (a - b) * 0.866).toFixed(1)} ${(y + (a + b) / 2 - c).toFixed(1)}`;
+  return `<path class="s2" d="M${p(-w, d, h)}L${p(w, d, h)}L${p(w, d, 0)}L${p(-w, d, 0)}Z"/><path class="s3" d="M${p(w, d, h)}L${p(w, -d, h)}L${p(w, -d, 0)}L${p(w, d, 0)}Z"/><path class="s1" d="M${p(-w, -d, h)}L${p(w, -d, h)}L${p(w, d, h)}L${p(-w, d, h)}Z"/>`; };
 const STEP_ART = [
-  /* a conversation: the idea in one bubble, the answer in the other */
-  () => L('M22 10H138a10 10 0 0 1 10 10V92a10 10 0 0 1-10 10H52L34 120V102H22a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10Z', 'f') + cube(80, 56, 32, 'idea') + L('M130 78H218a10 10 0 0 1 10 10V126a10 10 0 0 1-10 10H212V152L194 136H130a10 10 0 0 1-10-10V88a10 10 0 0 1 10-10Z', 'f') + L('M138 98H210M138 114H184', 'm'),
-  /* the plan of the place, its measures, the spot, and what has been checked */
-  () => L('M12 12H156V128H112M88 128H12V12', 'l wall') + L('M88 128V104A24 24 0 0 1 112 128', 'm') + L('M12 60H52M76 60H92V12', 'l') + L('M112 28H144V52H112Z', 'm') + L('M12 144H156M12 139V149M156 139V149', 'm') + pin(84, 104, 15) + [32, 66, 100].map(y => tick(176, y) + L(`M198 ${y}H228`, 'm')).join(''),
-  /* the document: scope, deliverables, timeline, cost */
-  () => L('M76 14H188V154', 'm') + L('M52 6H148L172 30V146H52Z', 'f') + L('M148 6V30H172', 'l') + L('M66 26H112', 'l big') + tick(66, 47) + L('M86 47H152', 'm') + tick(66, 65) + L('M86 65H140', 'm') + L('M66 84H100', 'bar') + L('M88 95H128', 'bar') + L('M116 106H158', 'bar') + L('M66 120H158', 'm') + L('M66 133H104', 'm') + '<text class="eur" x="158" y="139" text-anchor="end">€</text>',
-  /* the parts, one above the other on the axis that joins them */
-  () => `<g transform="translate(104 104) scale(.62)">${ISO.line([0, 0, -8], [0, 0, 150], 'axis')}${ISO.prism([[-50, -50], [50, -50], [50, 50], [-50, 50]], -34, 40)}${ISO.flat(6, '<rect class="f hole" pathLength="1" x="-36" y="-36" width="72" height="72"/>')}${ISO.cyl(0, 0, 44, 25, 24, 'amb')}${ISO.prism([[-50, -50], [50, -50], [50, 50], [-50, 50]], 98, 10)}${[[-38, -38], [38, -38], [38, 38], [-38, 38]].map(([x, y]) => ISO.ell(x, y, 108, 4)).join('')}</g>` + [[156, 30], [132, 76], [158, 112]].map(([x, y]) => `<circle class="dot2" cx="${x}" cy="${y}" r="2.6"/>` + L(`M${x} ${y}H190`, 'm') + L(`M198 ${y - 4}H228M198 ${y + 5}H218`, 'm')).join(''),
-  /* the prototype wired to a test, its curve inside the limits */
-  () => L('M8 140H232', 'l') + cube(48, 104, 34, 'proto') + L('M78 116H96V78H112', 'a wire') + L('M118 20H226a6 6 0 0 1 6 6V108a6 6 0 0 1-6 6H118a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z', 'f') + L('M172 114V140M150 140H194', 'l') + L('M124 44H220M124 90H220', 'lim') + L('M124 68C132 40 140 44 148 66S164 92 173 68S188 52 196 66S210 74 220 67', 'a last'),
-  /* the finished piece on its way to where it will work */
-  () => L('M4 134H236', 'l') + L('M14 28H140V120H14Z', 'f') + cube(77, 76, 32, 'done') + L('M140 54H172L196 84V120H140Z', 'f') + L('M150 64H168L184 84H150Z', 'm') + '<g>' + [44, 164].map(x => `<circle class="p f" pathLength="1" cx="${x}" cy="120" r="14"/><circle class="p l" pathLength="1" cx="${x}" cy="120" r="5"/>`).join('') + '</g>' + pin(220, 128, 11),
-  /* the piece, with someone who answers for it */
-  () => cube(120, 88, 32, 'done') + L('M58 92V74A62 62 0 0 1 182 74V92', 'l big') + L('M50 76H60a6 6 0 0 1 6 6V108a6 6 0 0 1-6 6H50a8 8 0 0 1-8-8V84a8 8 0 0 1 8-8Z', 'f') + L('M180 76H190a8 8 0 0 1 8 8V106a8 8 0 0 1-8 8H180a6 6 0 0 1-6-6V82a6 6 0 0 1 6-6Z', 'f') + L('M186 114V126A16 16 0 0 1 170 142H140', 'a') + L('M126 136H138a6 6 0 0 1 0 12H126a6 6 0 0 1 0-12Z', 'f af')
+  /* the place, marked on its floor */
+  () => '<path class="w s3" d="M120 78L212 118L120 156L28 118Z"/><path class="s1 up" d="M120 120C98 90 80 72 80 44A40 40 0 0 1 160 44C160 72 142 90 120 120ZM120 60A15 15 0 1 0 120 30A15 15 0 1 0 120 60Z" fill-rule="evenodd"/>',
+  /* the parts, one above the other */
+  () => box(120, 116, 44, 44, 22) + box(120, 78, 44, 44, 8) + box(120, 44, 44, 44, 8),
+  /* a test result between its limits */
+  () => '<path class="w s3" d="M14 26H226M14 134H226"/><path class="w s1" d="M14 80C30 20 52 20 68 80S106 140 122 80S158 34 174 80S208 104 226 76"/>',
+  /* the finished piece on its way */
+  () => '<path class="s2" d="M22 30H146V116H22Z"/><path class="s1" d="M152 58H188L214 88V116H152Z"/><path class="s1" d="M44 134A17 17 0 1 0 78 134A17 17 0 1 0 44 134ZM162 134A17 17 0 1 0 196 134A17 17 0 1 0 162 134Z"/>'
 ];
-const stepArt = i => `<svg class="art" viewBox="0 0 240 160" aria-hidden="true">${STEP_ART[i]()}</svg>`;
+const stepArt = i => `<svg class="art" viewBox="0 0 240 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${STEP_ART[i]()}</svg>`;
 
 /* ---------- what we do: five plates, from the top of the object to its base. Contents play with --q. ---------- */
 const qp = (d, a, t, c = 'q') => `<path class="${c}" pathLength="1" style="--a:${a};--d:${t}" d="${d}"/>`;
