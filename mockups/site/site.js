@@ -8,56 +8,37 @@ const P = k => PROJECTS.find(p => p.k === k);
 const SELECTED = PROJECTS.filter(p => p.sel);
 const OTHER = CATEGORIES.map(([t, ks]) => [t, ks.map(P).filter(p => !p.sel)]).filter(c => c[1].length);
 const ORDER = [...SELECTED, ...OTHER.flatMap(c => c[1])];
-const src = n => IMG + n + '.jpg?v=11';
+const src = n => IMG + n + '.jpg?v=12';
 const UP = '<i class="ar" aria-hidden="true">↗</i>', DOWN = '<i class="ar" aria-hidden="true">↓</i>';
 const pic = (n, alt, eager = false) => `<img src="${src(n)}" alt="${alt}" ${eager === 'ahead' ? 'fetchpriority="low"' : eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`; // 'ahead': pictures behind a wipe, which a lazy image would only start to load once uncovered
 const btn = (href, t, cls = '', icon = UP) => `<a class="btn ${cls}" href="${href}">${t} ${icon}</a>`;
 const more = (href, t) => `<a class="more" href="${href}">${t} ${UP}</a>`;
 const num = i => String(i + 1).padStart(2, '0');
-/* line icons stand in where a project has no photograph yet, as in the client's reference */
-const ICONS = {
-  plant: '<rect x="2" y="2" width="92" height="92"/><path d="M48 60V34M48 40C48 24 34 16 17 16c0 16 12 25 31 24ZM48 40c0-16 14-24 31-24 0 16-12 25-31 24ZM25 60h46l-7 20H32Z"/>',
-  pulse: '<path d="M2 18h92v56H2ZM48 74v18M26 92h44M-4 44h26l9-18 13 34 11-22 5 6h40"/>',
-  scan: '<path d="M8 18h54v48H8ZM18 28h34v28H18ZM8 66 0 84h70l-8-18M70 78c16 6 16-6 14-22M84 24l10 16-10 16-9-16Z"/>',
-  inspect: '<path d="M2 84h88M10 84V10h52v10M44 10h24v12H44ZM51 22h10v10H51ZM50 40 32 64h48L62 40M30 74h52"/>',
-  fruit: '<path d="M48 34c-10-8-34-6-34 20 0 20 14 36 24 36 5 0 6-2 10-2s5 2 10 2c10 0 24-16 24-36 0-26-24-28-34-20ZM48 34c0-10-4-16-10-22M48 28c4-14 14-20 30-20-2 14-14 20-30 20Z"/>',
-  block: '<path d="M2 24 88 6l3 14L5 38ZM24 34l8 42M74 24l-8 52M8 76h80M0 90c10-8 18-8 27 0s18 8 28 0 18-8 28 0 10 4 13 2"/>',
-  caravan: '<path d="M2 70V28C2 16 8 10 20 10h42c12 0 18 6 18 18v42H50M26 70H2M14 24h54v24H14ZM8 48h66M80 66h16"/><circle cx="38" cy="72" r="12"/>',
-  cat: '<path d="M8 6l24 18c10-3 22-3 32 0L88 6l-4 44c8 26-10 38-36 38S4 76 12 50ZM24 48h14M58 48h14M42 62h12l-6 7Z"/>',
-  eye: '<path d="M0 48C24 8 72 8 96 48 72 88 24 88 0 48Z"/><circle cx="48" cy="48" r="22"/><circle cx="48" cy="48" r="8"/>',
-  facet: '<path d="M34 4 84 18 56 40 94 78 2 88ZM34 4l22 36L22 86M56 40 2 88M34 4 20 86"/>'
-};
-const icon = n => `<svg class="pi" viewBox="-6 0 108 96" aria-hidden="true">${ICONS[n]}</svg>`;
 const slot = (kind = 'Photograph') => `<span class="slot-in">${kind} to follow</span>`;
 
 /* ---------------- the cabin: a transparent film, from technical drawing to finished cabin ---------------- */
 const clamp01 = x => Math.max(0, Math.min(1, x));
 function cabin(link) {
   const box = `<span class="stagebox" data-stagebox data-now="${CABIN.length - 1}" role="img" aria-label="The cabin as a technical drawing, a 3D model and the finished cabin">
-      ${CABIN.map((s, i) => `<img class="st" src="${IMG}${s.f}.webp?v=11" alt="" width="1280" height="1024" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</span>`;
+      ${CABIN.map((s, i) => `<img class="st" src="${IMG}${s.f}.webp?v=12" alt="" width="1280" height="1024" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</span>`;
   return `<figure class="cabin">
     ${link ? `<a class="cabin-a" href="${link}" aria-label="Automotive Tech Simulator: view the project">${box}</a>` : box}
-    <div class="srail" role="group" aria-label="Development stages">${CABIN.map((s, i) => `<button type="button" data-st="${i}" aria-pressed="false"><span>${s.n}</span></button>`).join('')}</div>
-    ${link ? `<figcaption><a href="${link}">Automotive Tech Simulator · From first sketch to working cabin</a></figcaption>` : ''}
   </figure>`;
 }
-/* plays once and rests on the finished cabin; the stage buttons play the film up to that stage */
+/* plays once and rests on the finished cabin */
 let stopCabin = null;
 function playCabin() {
   if (stopCabin) { stopCabin(); stopCabin = null; }
   const box = $('[data-stagebox]'); if (!box) return;
-  const rail = $('.srail', box.closest('figure')), last = CABIN.length - 1;
-  let raf = 0, live = true, film = null, until = Infinity, timers = [];
+  const last = CABIN.length - 1;
+  let raf = 0, live = true, film = null, timers = [];
   const show = n => {
-    box.dataset.now = n; $$('.st', box).forEach((im, i) => im.classList.toggle('on', i === n));
-    $$('[data-st]', rail).forEach((b, i) => { b.classList.toggle('on', i === n); b.classList.toggle('past', i < n); b.setAttribute('aria-pressed', i === n); });
-  };
+    box.dataset.now = n; $$('.st', box).forEach((im, i) => im.classList.toggle('on', i === n)); };
   const stills = () => { film = null; box.classList.remove('filming'); show(0); for (let i = 1; i <= last; i++) timers.push(setTimeout(() => live && show(i), i * 1500)); };
   const watch = () => {
     if (!live || !film) return;
     const t = film.currentTime; let n = 0; CABIN.forEach((s, i) => { if (t >= s.from + (i ? 0.55 : 0)) n = i; });
     if (n !== +box.dataset.now) show(n);
-    if (t >= until) { film.pause(); return; }
     if (!film.paused && !film.ended) raf = requestAnimationFrame(watch);
   };
   const run = () => { cancelAnimationFrame(raf); const p = film.play(); if (p) p.then(() => { raf = requestAnimationFrame(watch); }).catch(() => { if (live) { box.classList.remove('filming'); film = null; show(last); } }); };
@@ -68,18 +49,12 @@ function playCabin() {
     show(0);
     const v = document.createElement('video');
     if (v.canPlayType('video/webm; codecs="vp9"')) {
-      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.src = IMG + 'cabin.webm?v=11';
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.src = IMG + 'cabin.webm?v=12';
       v.addEventListener('loadeddata', () => { if (!live) return; if (!seeThrough(v)) { v.remove(); stills(); return; } film = v; box.classList.add('filming'); run(); }, { once: true });
       v.addEventListener('error', () => live && stills(), { once: true });
       box.append(v);
     } else stills();
   }
-  rail.addEventListener('click', e => {
-    const b = e.target.closest('[data-st]'); if (!b) return; const n = +b.dataset.st;
-    timers.forEach(clearTimeout); timers = [];
-    if (!film) { show(n); return; }
-    until = n === last ? Infinity : CABIN[n].hold; film.currentTime = CABIN[n].from; show(n ? n - 1 : 0); run();
-  });
   stopCabin = () => { live = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); const v = $('video', box); if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } film = null; };
 }
 
@@ -99,8 +74,8 @@ const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
 const world = () => `<section class="wm" aria-labelledby="h-world">
   <div class="container wm-in">
     <div class="wm-tx">
-      <h2 id="h-world">Where we have worked</h2>
-      <p class="lead">We started in Peru in 2014. Since then, we have worked with clients in 15 countries. Today, we operate from Barcelona and travel wherever our clients need us.</p>
+      <h2 id="h-world">Where we work</h2>
+      <p class="lead">We are based in Europe, but we adapt to our clients’ needs and travel wherever their projects take us. To date, we have worked with clients across 15 countries.</p>
       <p class="wm-next">Coming soon: Rimini, Italy</p>
       <p class="wm-n"><b>15</b><span>countries</span></p>
     </div>
@@ -119,18 +94,20 @@ const selCard = (p, i) => `<article class="sl-card" data-card="${p.k}" style="--
     <p class="sl-with">${p.with}</p>
     <h3><a href="#projects/${p.k}">${p.n}</a></h3>
     <p class="sl-tx">${p.card}</p>
+    <dl class="figs" aria-label="Results">${p.figs.map(f => f.length === 3
+    ? `<div><dt>${f[2]}</dt><dd><span class="was">${f[0]}</span><i class="ar" aria-hidden="true">→</i><span class="sr"> to </span>${f[1]}</dd></div>`
+    : `<div><dt>${f[1]}</dt><dd>${f[0]}</dd></div>`).join('')}</dl>
     ${viewLink(p)}
   </article>`;
 const selected = () => `<section class="sl" id="selected" aria-labelledby="h-sel">
   <div class="container">
-    <div class="sl-grid"><div class="hd"><h2 id="h-sel">Selected Projects</h2><p class="lead">These are some of the projects we are very proud of. Each was developed for a different client with specific needs, industry requirements and timelines.</p></div>
-      ${SELECTED.map(selCard).join('')}</div>
+    <div class="hd"><h2 id="h-sel">Selected Projects</h2><p class="lead">These are some of the projects we are very proud of. Each was developed for a different client with specific needs, industry requirements and timelines.</p></div>
+    <div class="sl-grid">${SELECTED.map(selCard).join('')}</div>
   </div>
 </section>`;
 
-const tile = p => p.img ? pic(p.img, p.alt) : icon(p.icon);
 const card = p => `<li class="pc" data-card="${p.k}">
-      <a class="pc-pic${p.img ? '' : ' ic'}" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${tile(p)}</a>
+      <a class="pc-pic" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(p.img, p.alt)}${p.ref ? refTag : ''}</a>
       <h4><a href="#projects/${p.k}">${p.n}</a>${p.tag ? ` <span class="tag">${p.tag}</span>` : ''}</h4>
       <p>${p.card}</p>
       ${viewLink(p)}
@@ -138,7 +115,7 @@ const card = p => `<li class="pc" data-card="${p.k}">
 /* one row per category; each row slides sideways on its own */
 const others = () => `<section class="ot" id="other" aria-labelledby="h-oth">
   <div class="container">
-    <div class="hd"><h2 id="h-oth">Other Projects</h2></div>
+    <div class="hd"><h2 id="h-oth">Other projects</h2><p class="lead">Engineering takes many forms. Here are a few more projects we have brought to life based on what each client had in mind.</p></div>
     ${OTHER.map(([t, ps], i) => `<div class="cat" data-cat role="group" aria-labelledby="h-cat${i}">
       <div class="cat-hd"><h3 id="h-cat${i}">${t.replace('&', '&amp;')}</h3>
         <div class="cat-nav"><button type="button" data-slide="-1" aria-label="Previous projects: ${t.replace('&', 'and')}"><i class="ar" aria-hidden="true">←</i></button><button type="button" data-slide="1" aria-label="Next projects: ${t.replace('&', 'and')}"><i class="ar" aria-hidden="true">→</i></button></div></div>
@@ -146,25 +123,14 @@ const others = () => `<section class="ot" id="other" aria-labelledby="h-oth">
   </div>
 </section>`;
 
-/* Why Zolid: five parts of one solid. Each commitment sets its own part in place. */
-const HEX = (r, y = 0) => [[1, 0], [.5, .866], [-.5, .866], [-1, 0], [-.5, -.866], [.5, -.866]].map(([a, b]) => `${(a * r).toFixed(1)},${(b * r * .52 + y).toFixed(1)}`);
-const T = 44; /* thickness of a part */
-const line = pts => `M${pts.join('L')}Z`, down = (p, n = T) => { const [x, y] = p.split(','); return `${x},${(+y + n).toFixed(1)}`; };
-const part = i => {
-  const [a, b, c, d] = HEX(178), bore = [96, 128, 74, 112, 64][i];
-  return `<g class="pz" data-part="${i}" style="--i:${i}"><g class="pz-in">
-      <path class="side" d="${line([d, c, down(c), down(d)])}"/><path class="side m" d="${line([c, b, down(b), down(c)])}"/><path class="side r" d="${line([b, a, down(a), down(b)])}"/>
-      <path class="top" d="${line(HEX(178))}"/><path class="bore${i === 4 ? ' core' : ''}" d="${line(HEX(bore))}"/>
-      ${HEX(154).map(p => { const [x, y] = p.split(','); return `<ellipse class="bolt" cx="${x}" cy="${y}" rx="5" ry="2.6"/>`; }).join('')}</g></g>`;
-};
-/* the finished solid as a dashed outline: what the five parts are going to fill */
-const ghost = () => { const h = HEX(178, -86), [a, b, c, d] = h, n = 5 * T; return `<path class="ghost" d="${line(h)}M${d}L${down(d, n)}L${down(c, n)}L${down(b, n)}L${down(a, n)}L${a}M${c}L${down(c, n)}M${b}L${down(b, n)}"/>`; };
+/* Why Zolid: each commitment brings its own photograph. Beside the list on a large screen, inside it on a small one. */
+const whyPic = ([f, at, alt], when) => pic(f, alt, when).replace('<img ', `<img style="object-position:${at}" `);
 const why = () => `<section class="wy" aria-labelledby="h-why" data-why>
   <div class="wy-pin"><div class="container wy-in">
     <div class="wy-tx"><h2 id="h-why">Why Zolid?</h2>
-      <ol class="wy-list">${WHY.map(([t, x], i) => `<li data-i="${i}"><h3><button type="button" data-why-go="${i}"><span>${num(i)}</span>${t}</button></h3><div class="wy-p"><p>${x}</p></div></li>`).join('')}</ol>
+      <ol class="wy-list">${WHY.map(([t, x, ph], i) => `<li data-i="${i}"><h3><button type="button" data-why-go="${i}"><span>${num(i)}</span>${t}</button></h3><div class="wy-p"><p>${x}</p></div><div class="wy-in-ph">${whyPic(ph)}</div></li>`).join('')}</ol>
       <p class="wy-foot">${more('#about', 'Meet the team')}</p></div>
-    <div class="wy-fig" aria-hidden="true"><svg viewBox="-190 -196 380 424">${ghost()}${WHY.map((_, i) => part(i)).join('')}</svg></div>
+    <div class="wy-fig" aria-hidden="true">${WHY.map(([, , ph], i) => `<div class="wy-ph" data-part="${i}">${whyPic(ph, 'ahead')}</div>`).join('')}<span class="wy-scan"></span></div>
   </div></div>
 </section>`;
 
@@ -204,34 +170,71 @@ const call = () => `<section class="cl" id="call" aria-labelledby="h-call">
     <div class="cl-tx">${callCopy}</div>
   </div>
 </section>`;
-const callShort = () => `<section class="cl short" aria-labelledby="h-call"><div class="container cl-in"><h2 id="h-call">Tell us what you’re working on.</h2><div class="cl-tx">${callCopy}</div></div></section>`;
+const callShort = (title = 'Tell us what you’re working on.') => `<section class="cl short" aria-labelledby="h-call"><div class="container cl-in"><h2 id="h-call">${title}</h2><div class="cl-tx">${callCopy}</div></div></section>`;
 
 /* ---------------- project page ---------------- */
 let from = 'projects';
 const backLink = p => `<a class="back" href="#${from}?at=${p.k}"><i class="ar" aria-hidden="true">←</i> ${from === 'showcase' ? 'Back to Showcase &amp; Events' : 'Back to projects'}</a>`;
 const fig = ([f, ar, cap, alt, kind], name) => `<figure style="--ar:${ar}">
-    <div class="ph${!f ? ' slot' : f.startsWith('cabin-') ? ' clear' : ''}">${f === 'lab-set' ? `<picture><source media="(max-width: 40rem)" srcset="${src('lab-set-m')}">` : ''}${f ? `<img src="${f.startsWith('cabin-') ? IMG + f + '.webp?v=11' : src(f)}" alt="${alt || `${name}: ${cap}`}" loading="lazy">${f === 'lab-set' ? '</picture>' : ''}` : slot(kind === 'video' ? 'Short video' : 'Photograph')}</div>
+    <div class="ph${!f ? ' slot' : f.startsWith('cabin-') ? ' clear' : ''}">${f === 'lab-set' ? `<picture><source media="(max-width: 40rem)" srcset="${src('lab-set-m')}">` : ''}${f ? `<img src="${f.startsWith('cabin-') ? IMG + f + '.webp?v=12' : src(f)}" alt="${alt || `${name}: ${cap}`}" loading="lazy">${f === 'lab-set' ? '</picture>' : ''}` : slot(kind === 'video' ? 'Short video' : 'Photograph')}</div>
     ${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+/* inside the cabin: each technology lights up its own part of the picture */
+const GLASS = '505,163 955,165 917,408 376,350', ROOF = '486,146 573,121 757,113 1052,102 964,152 700,156';
+const LAYERS = {
+  hud: `<polygon class="x-glass" points="${GLASS}"/><text class="x-speed" x="655" y="300"><tspan data-speed>0</tspan><tspan class="x-unit" dx="10">km/h</tspan></text>`,
+  solar: `<polygon points="${ROOF}" fill="url(#x-cells)"/><polygon class="x-line" points="${ROOF}"/>`,
+  tint: `<polygon class="x-tint" points="${ROOF}"/><polygon class="x-line" points="${ROOF}"/>`,
+  light: `<g class="x-amb"><polygon points="${GLASS}"/><polyline points="172,510 218,477 270,562"/><polyline points="650,620 913,585"/><polyline points="486,146 573,121 757,113 1052,102"/></g>`,
+  drive: `<g clip-path="url(#x-clip)"><polygon class="x-road" points="640,232 700,232 860,420 430,420"/><path class="x-lane" d="M670 232L650 420"/><path class="x-hor" d="M380 232H960"/></g><polygon class="x-line" points="${GLASS}"/>`
+};
+const explore = b => `<section class="pt-tx xp" data-xp aria-labelledby="h-xp"><div class="container">
+    <div class="col"><h2 id="h-xp">${b.h}</h2></div>
+    <div class="xp-tabs" role="tablist" aria-labelledby="h-xp">${b.explore.map(([t], i) => `<button type="button" role="tab" id="xt${i}" aria-controls="xp-tx" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-xt="${i}">${t}</button>`).join('')}</div>
+    <div class="xp-pic"><img src="${IMG}cabin-built.webp?v=12" alt="The finished cabin" width="1280" height="1024" loading="lazy">
+      <svg viewBox="0 0 1280 1024" aria-hidden="true"><defs><clipPath id="x-clip"><polygon points="${GLASS}"/></clipPath>
+        <pattern id="x-cells" width="34" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)"><rect x="2" y="2" width="30" height="10" rx="1.5"/></pattern></defs>
+        ${b.explore.map(([, , k], i) => `<g class="x-layer${i ? '' : ' on'}" data-xl="${k}">${LAYERS[k]}</g>`).join('')}</svg></div>
+    <label class="xp-dim" hidden><span>Roof tint</span><input type="range" min="8" max="92" value="55" data-tint></label>
+    <div class="col xp-tx" id="xp-tx" role="tabpanel" aria-labelledby="xt0" aria-live="polite">${b.explore.map(([, x], i) => `<p class="big"${i ? ' hidden' : ''}>${x}</p>`).join('')}</div>
+  </div></section>`;
+let speed = 0;
+function countSpeed(el) {
+  cancelAnimationFrame(speed); const out = $('[data-speed]', el); if (!out) return; if (reduce.matches) { out.textContent = 60; return; }
+  const t0 = performance.now(), step = t => { const p = clamp01((t - t0) / 2400); out.textContent = Math.round(60 * (1 - (1 - p) ** 3)); if (p < 1 && out.isConnected) speed = requestAnimationFrame(step); }; speed = requestAnimationFrame(step);
+}
+function pickTab(b, focus) {
+  const el = b.closest('[data-xp]'), n = +b.dataset.xt;
+  $$('[data-xt]', el).forEach((x, i) => { x.setAttribute('aria-selected', i === n); x.tabIndex = i === n ? 0 : -1; });
+  $$('.x-layer', el).forEach((x, i) => x.classList.toggle('on', i === n));
+  $$('.xp-tx p', el).forEach((x, i) => { x.hidden = i !== n; }); $('.xp-tx', el).setAttribute('aria-labelledby', b.id);
+  const k = $$('.x-layer', el)[n].dataset.xl; $('.xp-dim', el).hidden = k !== 'tint'; if (k === 'hud') countSpeed(el);
+  if (focus) b.focus(); const row = b.parentElement; row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: reduce.matches ? 'instant' : 'smooth' });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-xt]'); if (b) pickTab(b); });
+document.addEventListener('keydown', e => {
+  const b = e.target.closest('[data-xt]'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!b || !d) return;
+  const all = $$('[data-xt]', b.parentElement); e.preventDefault(); pickTab(all[(all.indexOf(b) + d + all.length) % all.length], true);
+});
+document.addEventListener('input', e => { if (e.target.matches('[data-tint]')) e.target.closest('[data-xp]').style.setProperty('--tint', e.target.value / 100); });
 function block(b, p, i) {
   const paras = a => a.map(x => `<p>${x}</p>`).join('');
-  if (b.p) return `<section class="pt-tx"><div class="container"><div class="half${b.p.length > 1 || b.h ? '' : ' one'}">${b.h ? `<h2>${b.h}</h2><div>${paras(b.p)}</div>` : `<p class="big">${b.p[0]}</p>${b.p.length > 1 ? `<div>${paras(b.p.slice(1))}</div>` : ''}`}</div></div></section>`;
-  if (b.list) return `<section class="pt-tx"><div class="container"><div class="half"><h2>${b.h}</h2><dl class="parts">${b.list.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></div></div></section>`;
-  if (b.pair) return `<section class="pt-pair"><div class="container"><div class="pair">${b.pair.map(([t, x, f, alt]) => `<article><div class="ph">${pic(f, alt)}</div><h2>${t}</h2>${paras(x)}</article>`).join('')}</div></div></section>`;
+  if (b.p) return `<section class="pt-tx"><div class="container"><div class="col">${b.h ? `<h2>${b.h}</h2>${paras(b.p)}` : `<p class="big">${b.p[0]}</p>${paras(b.p.slice(1))}`}</div></div></section>`;
+  if (b.explore) return explore(b);
+  if (b.list) return `<section class="pt-tx"><div class="container"><div class="col"><h2>${b.h}</h2><dl class="parts">${b.list.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></div></div></section>`;
   if (b.results) return `<section class="pt-res" aria-label="Results"><div class="container"><dl>${b.results.map(r => r.length === 3
     ? `<div><dt>${r[2]}</dt><dd class="ba"><span><small>Before</small>${r[0]}</span><i class="ar" aria-hidden="true">→</i><span class="af"><small>After</small>${r[1]}</span></dd></div>`
     : `<div><dt>${r[1]}</dt><dd>${r[0]}</dd></div>`).join('')}</dl>${b.by ? `<p class="by">${b.by}</p>` : ''}</div></section>`;
-  if (b.grid) return `<section class="pt-pics" aria-label="Gallery"><div class="container"><div class="gg">${b.grid.map(r => fig(r, p.n)).join('')}</div></div></section>`;
-  return `<section class="pt-pics"><div class="container"><div class="jr${b.row.length === 1 && b.row[0][1] > 3 ? ' pano' : ''}">${b.row.map(r => fig(r, p.n)).join('')}</div></div></section>`;
+  return `<section class="pt-pics"><div class="container"><div class="jr${b.row.length === 1 && b.row[0][1] > 3 ? ' pano' : b.row.length === 1 ? ' one' : ''}">${b.row.map(r => fig(r, p.n)).join('')}</div></div></section>`;
 }
 function projectView(p) {
-  const nx = ORDER[(ORDER.indexOf(p) + 1) % ORDER.length], [hf, har] = p.hero || ['', 1.5];
+  const nx = ORDER[(ORDER.indexOf(p) + 1) % ORDER.length], [hf, har] = p.hero || ['', 1];
   const media = p.viewer ? cabin('')
-    : `<div class="ph ${hf ? 'scanin' : 'ic'}" style="--ar:${har}">${hf ? pic(hf, p.alt, true) + '<span class="scanin-l"></span>' + (p.ref ? refTag : '') : icon(p.icon)}</div>`;
-  const links = !p.links ? '' : `<section class="pt-links" aria-labelledby="h-links"><div class="container half"><h2 id="h-links">${typeof p.links === 'string' ? p.links : 'In the press'}</h2>
+    : `<div class="ph scanin" style="--ar:${har}">${pic(hf, p.alt, true)}<span class="scanin-l"></span>${p.ref ? refTag : ''}</div>`;
+  const links = !p.links ? '' : `<section class="pt-links" aria-labelledby="h-links"><div class="container"><div class="col"><h2 id="h-links">${typeof p.links === 'string' ? p.links : 'In the press'}</h2>
       ${typeof p.links === 'string' ? '<p class="slot line"><span class="slot-in">Link to follow</span></p>'
-      : `<ul>${p.links.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span>${s}</span><b>${t}</b>${UP}</a></li>`).join('')}</ul>`}</div></section>`;
+      : `<ul>${p.links.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span>${s}</span><b>${t}</b>${UP}</a></li>`).join('')}</ul>`}</div></div></section>`;
   return `<article class="pj">
-    <header class="pj-hd ${!p.viewer && har <= 1 ? 'tall' : ''}" data-enter><div class="container">
+    <header class="pj-hd ${p.viewer ? 'view' : har <= 1 ? 'tall' : ''}" data-enter><div class="container">
       <div class="pj-tx">${backLink(p)}
         <h1>${p.n}</h1>
         ${p.with ? `<p class="lead">${p.with}</p>` : `<p class="lead">${p.card}</p>`}
@@ -246,7 +249,7 @@ function projectView(p) {
 
 /* ---------------- Showcase & Events: a page to send as a link ---------------- */
 const showItem = m => { const p = P(m.k); return `<article class="sh" data-card="${p.k}">
-    <a class="ph sh-pic scanin" style="--ar:1.25; --at:${m.img[1]}" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(m.img[0], m.img[2], 'ahead')}<span class="scanin-l"></span>${p.ref ? refTag : ''}</a>
+    <a class="ph sh-pic scanin" style="--ar:1.25; --at:${m.img[1]}" href="#projects/${p.k}" tabindex="-1" aria-hidden="true">${pic(m.img[0], m.img[2], 'ahead')}<span class="scanin-l"></span></a>
     <div class="sh-tx"><h3><a href="#projects/${p.k}">${p.n}</a></h3>
       <p class="big">${m.see}</p>
       <p class="sh-fact"><b>${m.fact[0]}</b><span>${m.fact[1]}</span></p>
@@ -264,12 +267,12 @@ const showcase = () => `<section class="shh" data-enter aria-labelledby="h-show"
 
 /* ---------------- views ---------------- */
 const soon = (h, x) => `<section class="pg" data-enter><div class="container"><h1>${h}</h1><p class="lead">${x}</p><p>Questions? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div></section>`;
-const person = m => `<li><div class="tm-pic${m.img ? '' : ' slot'}">${m.img ? pic(m.img, m.alt) : slot()}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p>${m.d ? `<p>${m.d}</p>` : ''}</div></li>`;
+const person = m => `<li><div class="tm-pic">${pic(m.img, m.alt)}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p><div class="tm-d">${m.d.map(x => `<p>${x}</p>`).join('')}</div></div></li>`;
 const VIEWS = {
-  home: () => hero() + world() + selected() + others() + why() + how() + testimonials() + faq() + call(),
+  home: () => hero() + world() + why() + selected() + others() + how() + testimonials() + faq() + call(),
   projects: () => `<section class="pg slim" data-enter><div class="container pg-two"><h1>Projects</h1><div class="pg-ev"><p>Planning a trade fair, showroom or product launch?</p>${more('#showcase', 'See Showcase &amp; Events')}</div></div></section>` + selected() + others() + callShort(),
   about: () => `<section class="pg slim" data-enter><div class="container"><h1>The people behind Zolid</h1></div></section>
-    <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${person(TEAM[0])}</ul><ul class="tm-rest">${TEAM.slice(1).map(person).join('')}</ul></div></section>` + callShort(),
+    <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${person(TEAM[0])}</ul><ul class="tm-rest">${TEAM.slice(1).map(person).join('')}</ul></div></section>` + callShort('Are you ready to make your idea a reality?'),
   showcase,
   book: () => `<section class="bk" data-enter><div class="container bk-in">
       <div class="bk-hd"><h1>Book a call</h1>
@@ -288,9 +291,10 @@ const TITLES = {
 
 /* ---------------- booking flow (prototype: nothing is sent) ---------------- */
 let bstep = 0, booking = {};
-const fld = (n, label, { type = 'text', req = false, ac = '', hint = '', area = false } = {}) => `<label class="fld"><span>${label}</span>
-  ${area ? `<textarea name="${n}" rows="4" ${req ? 'required' : ''}></textarea>` : `<input name="${n}" type="${type}" ${req ? 'required' : ''} ${ac ? `autocomplete="${ac}"` : ''}>`}
+const fld = (n, label, { type = 'text', req = false, ac = '', hint = '', area = false, min = '' } = {}) => `<label class="fld"><span>${label}</span>
+  ${area ? `<textarea name="${n}" rows="4" ${req ? 'required' : ''}></textarea>` : `<input name="${n}" type="${type}" ${req ? 'required' : ''} ${ac ? `autocomplete="${ac}"` : ''} ${min ? `min="${min}"` : ''}>`}
   ${hint ? `<small>${hint}</small>` : ''}<small class="err" role="alert"></small></label>`;
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
 function bookDraw() {
   const el = $('#bpanel'); if (!el) return;
   $$('.bsteps li').forEach((li, i) => { li.classList.toggle('on', i === bstep); li.classList.toggle('done', i < bstep); i === bstep ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
@@ -299,7 +303,7 @@ function bookDraw() {
       <div><h2>What would you like to build, test or improve?</h2><p>Tell us a little about your project so we can come prepared. A couple of sentences are enough.</p></div>
       <div class="grid2">${fld('name', 'Full name', { req: true, ac: 'name' })}${fld('email', 'Email address', { type: 'email', req: true, ac: 'email' })}${fld('company', 'Company', { req: true, ac: 'organization' })}${fld('location', 'Location (optional)', { ac: 'address-level2' })}</div>
       ${fld('project', 'Project description', { req: true, area: true, hint: 'Please leave out confidential details for now.' })}
-      ${fld('date', 'When do you need the project to be delivered? (optional)', { hint: 'For example, a trade fair, installation date or product launch.' })}
+      ${fld('date', 'When do you need the project to be delivered?', { type: 'date', req: true, min: today(), hint: 'For example, a trade fair, installation date or product launch.' })}
       <div class="acts"><button class="btn" type="submit">See available times ${UP}</button></div>
       <p class="pol">Read our <a href="#privacy">privacy policy</a>.</p></form>`;
     $$('input,textarea', el).forEach(x => { x.value = booking[x.name] || ''; });
@@ -323,12 +327,14 @@ document.addEventListener('click', e => {
   const sl = e.target.closest('.tslot');
   if (sl) { $$('.tslot').forEach(x => x.setAttribute('aria-pressed', x === sl)); $('[data-b="1"]').disabled = false; }
 });
+/* the calendar opens from anywhere in the date field */
+document.addEventListener('click', e => { const d = e.target.closest('input[type="date"]'); if (d && d.showPicker) { try { d.showPicker(); } catch (x) { /* the browser opens its own */ } } });
 document.addEventListener('submit', e => {
   const f = e.target.closest('.bform'); if (!f) return;
   e.preventDefault(); let ok = true;
   $$('input,textarea', f).forEach(x => {
     booking[x.name] = x.value;
-    const m = x.required && !x.value.trim() ? 'Please complete this field.' : x.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value) ? 'Enter a valid email address.' : '';
+    const m = x.type === 'date' && !x.value ? 'Choose a date from the calendar.' : x.type === 'date' && x.value < x.min ? 'Choose a date from today on.' : x.required && !x.value.trim() ? 'Please complete this field.' : x.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value) ? 'Enter a valid email address.' : '';
     x.closest('.fld').querySelector('.err').textContent = m; x.setAttribute('aria-invalid', !!m); if (m && ok) { x.focus(); ok = false; }
   });
   if (ok) { bstep = 1; bookDraw(); }
@@ -359,6 +365,7 @@ function render() {
   menu(false);
   if (key === 'book') { bstep = 0; booking = {}; bookDraw(); }
   setupReveal(); playCabin(); rails(); progress(); assemble();
+  const xp = $('[data-xp]'); if (xp) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); countSpeed(xp); } }, { threshold: 0.4 }).observe($('.xp-pic', xp));
   if (!(r.at && land(r.at))) { scrollTo({ top: 0, behavior: 'instant' }); if (!first) view.focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', render);
@@ -422,16 +429,17 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-slide]'); if (!b) return; const r = $('.rail', b.closest('[data-cat]'));
   r.scrollBy({ left: +b.dataset.slide * r.clientWidth, behavior: reduce.matches ? 'instant' : 'smooth' });
 });
-/* Why Zolid: on a large screen the section holds while the five parts lock together, one per commitment */
+/* Why Zolid: on a large screen the section holds while the photographs change, one per commitment */
 const pinned = matchMedia('(min-width: 60.01rem) and (min-height: 39rem) and (prefers-reduced-motion: no-preference)');
 function assemble() {
   const el = $('[data-why]'); if (!el) return; const r = el.getBoundingClientRect(), n = WHY.length;
   let k = n - 1;
   if (pinned.matches) k = Math.min(n - 1, Math.floor(clamp01((-r.top) / (r.height - innerHeight)) * n));
-  else if (!reduce.matches && $('.wy-fig', el).getBoundingClientRect().top > innerHeight * 0.7) k = -1;
-  if (el.dataset.k === String(k) && el.dataset.pin === String(pinned.matches)) return; el.dataset.k = k; el.dataset.pin = pinned.matches;
+  if (el.dataset.k === String(k) && el.dataset.pin === String(pinned.matches)) return; const was = el.dataset.k; el.dataset.k = k; el.dataset.pin = pinned.matches;
   $$('[data-i]', el).forEach((li, i) => { li.classList.toggle('on', i === k); $('button', li).setAttribute('aria-expanded', !pinned.matches || i === k); });
-  $$('[data-part]', el).forEach((g, i) => { g.classList.toggle('set', i <= k); g.classList.toggle('on', i === k); });
+  $$('[data-part]', el).forEach((g, i) => g.classList.toggle('set', i <= k));
+  const fig = $('.wy-fig', el), scan = $('.wy-scan', el);
+  if (pinned.matches && was !== undefined && +was !== k) { const w = fig.clientWidth, back = k < +was; scan.animate([{ transform: `translateX(${back ? w : 0}px)`, opacity: 1 }, { transform: `translateX(${back ? 0 : w}px)`, opacity: 1, offset: 0.96 }, { transform: `translateX(${back ? 0 : w}px)`, opacity: 0 }], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }); }
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-why-go]'); if (!b || !pinned.matches) return; const el = $('[data-why]');

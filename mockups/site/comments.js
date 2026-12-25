@@ -6,7 +6,7 @@
   const key = () => THEME + ':' + ((location.hash || '#home').slice(1).split('?')[0] || 'home');
   const devNow = () => innerWidth < 820 ? 'mob' : 'desk';
   const post = m => parent.postMessage(m, '*');
-  const VERSION = 'r6';   /* pins belong to the version of the page they were left on; earlier ones stay in the list */
+  const VERSION = 'r7';   /* pins belong to the version of the page they were left on; earlier ones stay in the list */
   let comments = [], cFocus = '', cTemp = null;
 
   function layer() {

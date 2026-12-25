@@ -21,7 +21,7 @@ const CABIN = [
   { f: 'cabin-built', n: 'Finished cabin', from: 3.9, hold: 8.4 }
 ];
 
-/* Projects. The seven selected ones follow "Zolid Selected Projects" (23 Dec 2026): order, labels, card texts and pictures.
+/* Projects. The first three are the selected ones (comments of 24 Dec 2026), in the client's order; figs are the figures on their cards.
    sel: a selected project. with: its label. ref: its pictures are references, and say so. k: the page address. img: card picture. hero: page picture [file, ratio, alt].
    card: caption on the card. facts: label and value. body: blocks of the page, in order.
      { h, p: [] }        text, with an optional heading
@@ -32,56 +32,9 @@ const CABIN = [
    links: press, [source, title, url]; a string reserves the place. */
 const PROJECTS = [
   {
-    k: 'automotive-tech-simulator', n: 'Automotive Tech Simulator', sel: true, with: 'Immersive technology and modular engineering',
-    img: 'sim-sq', alt: 'Finished simulator cabin with blue headlights', viewer: true,
-    card: 'We built a modular cabin where visitors can sit in the driver’s seat, adjust the roof’s tint and see driving information projected onto the windshield.',
-    facts: [['Client', 'AGP']],
-    body: [
-      { p: ['AGP wanted automotive teams to experience different glass technologies from inside a vehicle. Taking a car to every exhibition would have been impractical, especially when the next client wanted to see a different roof or windshield.',
-        'We built a modular aluminium cabin. The structure could be lengthened or shortened and individual components changed to fit different glass dimensions.',
-        'Before a meeting, the sales team could configure the cabin around the visitor’s interests. Once everyone was inside, the representative could run the demonstration from a tablet.'] },
-      { h: 'Inside the cabin', list: [
-        ['Head-up display', 'As visitors watched a simulated drive, the speed appeared on the windshield. When the car accelerated on screen, the projected speed changed with it.'],
-        ['Solar glass', 'Visitors could sit inside and see what the pattern of solar cells in the roof looked like from the driver’s or passenger’s seat.'],
-        ['Switchable glass', 'By adjusting the lighting and the transparency of the roof, the representative could show how much light each type of glass let into the cabin.'],
-        ['Ambient lighting', 'Under simulated night conditions, visitors could see lighting patterns in the glass and compare different intensities.'],
-        ['Driving simulation', 'The projected surroundings brought the demonstrations together so visitors could experience the technologies during the same journey.']
-      ] },
-      { h: 'Where it was used', p: ['AGP also used the simulator at its Technology Center in Germany for meetings with automotive clients.'] },
-      { grid: [['cabin-drawing', 1.25, 'Technical drawing', 'Line drawing of the cabin structure'], ['cabin-model', 1.25, '3D model', '3D model of the cabin in light grey'], ['cabin-built', 1.25, 'Finished cabin', 'Finished cabin with blue headlights'],
-        ['sim-inside', 1.25, 'Interior', 'View from inside the cabin through the windshield to a projected beach'], ['sim-roof', 1.25, 'Roof and side structure', 'The built cabin from the side, with its open roof frame'], ['sim-front', 1.25, 'Dashboard and windshield frame', 'The built cabin from the front, with its dashboard and windshield frame']] }
-    ]
-  },
-  {
-    k: 'agp-interactive-showrooms', n: 'AGP Interactive Showrooms', sel: true, with: 'Showroom automation and personalized demonstrations',
-    img: 'showroom-sq', alt: 'White showroom with a row of lit glass samples', ref: true, hero: ['showroom-wide', 2.017],
-    card: 'We connected the lighting, video and smart glass to a single tablet so AGP’s team could tailor each demonstration to the visitor’s interests.',
-    facts: [['Client', 'AGP']],
-    body: [
-      { h: 'Two ways to explore the glass', p: ['In the showroom, visitors could choose what to explore. In each of the three technology rooms, sales representatives could plan the demonstration around a particular customer.'] },
-      { row: [['showroom-light', 1.0536, 'Reference image: light and glass', 'Silhouette of a visitor pointing at a dark glass panel in orange light'], ['showroom-hall', 1.0792, 'Reference image: entrance hall', 'White entrance hall with a green glass counter and a curved staircase'], ['showroom-model', 1.5796, 'Reference image: 3D view of a room', 'Grey 3D view of a room with glass samples on stands']] },
-      { p: ['A visitor interested in solar glass could see the relevant panel light up as the presenter selected it on a tablet. We integrated the lighting, electronics and presentation controls so the team could prepare each visit in advance.',
-        'A softer light marked the next panel. The presenter could play a video or repeat a demonstration, and our team could update the sequence remotely before the meeting.'] }
-    ]
-  },
-  {
-    k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, with: 'Fast installation and structural engineering',
-    img: 'led-sq', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-sq', 1],
-    card: 'In two months, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has 11 safety sensors and a design load of 600 kg.',
-    body: [
-      { p: ['Once the LED screen was on the wall, the bank realised that people in the front row had to tilt their heads back to see it.',
-        'The architects had just finished the room. The client wanted to keep the wall finishes intact.',
-        'We assessed the structure, the space behind the wall finishes and the weight the mechanism would need to support. The meeting room was on the 19th floor in a seismically active area, so we also had to account for that in the engineering.'] },
-      { row: [['led-room', 1.7613, 'The meeting room on the 19th floor', 'Wide meeting room with a curved timber wall and the LED screen playing a concert video'], ['led-front', 1.3333, 'Screen lowered to viewing height', 'LED screen with the Zolid logo, lowered in front of a curved timber wall']] },
-      { p: ['We developed a custom electromechanical rack that lowered the screen into a comfortable viewing position. It had a design load of 600 kg and incorporated 11 safety sensors.',
-        'Two months later, the system was operational. We trained the bank’s team to use it.'] },
-      { results: [['600 kg', 'design load'], ['11', 'safety sensors'], ['2 months', 'to operation']] },
-      { row: [['led-mechanism', 0.75, 'Detail of the mechanism', 'Zolid engineer in a hard hat adjusting the motor and frame of the mount'], ['led-side', 1.3333, 'The arms that hold the screen', 'Side view of the screen held away from the wall by two steel arms'], ['led-install', 0.75, 'Installation', 'Technician in a harness working on the mount behind the screen']] }
-    ]
-  },
-  {
-    k: 'electrochromic-glass-demonstrator', n: 'Electrochromic Glass Demonstrator', sel: true, with: 'Scientific collaboration and measurable results',
+    k: 'electrochromic-glass-demonstrator', n: 'Electrochromic Glass Assembly System', sel: true, with: 'Working with scientists',
     img: 'glass-sq', alt: 'Two people inspecting a backlit panel of electrochromic glass in a dark room', hero: ['glass-sq', 1],
+    figs: [['53', '30 min', 'per assembly'], ['10%', '90%', 'passed inspection'], ['12', '4', 'particles in the test area']],
     card: 'We developed assembly equipment with scientists working on smart glass. Assembly time dropped from 53 to 30 minutes, and the share of units passing inspection rose from 10% to 90%.',
     facts: [['Glass technology', 'Developed by the team of scientists']],
     body: [
@@ -95,8 +48,9 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'masi-mechanical-ventilator', n: 'MASI Mechanical Ventilator', sel: true, with: 'Rapid prototyping under pressure',
+    k: 'masi-mechanical-ventilator', n: 'MASI Mechanical Ventilator', sel: true, with: 'Working with medical professionals',
     img: 'masi-sq', alt: 'Production hall with long rows of tables holding finished MASI ventilators', hero: ['masi-sq', 1],
+    figs: [['10 days', 'to a working prototype'], ['275', 'ventilators delivered']],
     card: 'During Peru’s COVID-19 emergency, we helped develop and manufacture MASI. The joint team built a working prototype in 10 days and delivered 275 ventilators to the Peruvian government.',
     facts: [['Results', 'Achieved by the whole project team']],
     body: [
@@ -117,39 +71,82 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'portable-glass-testing-laboratory', n: 'Portable Glass Testing Laboratory', sel: true, with: 'Portable testing and live demonstrations',
-    img: 'lab-sq', alt: 'Black testing tower made of stacked modules', hero: ['lab-card', 1.5],
-    card: 'We built a modular lab that lets AGP compare glass samples live at trade fairs, showing how each handles heat, wireless signals and impact.',
-    facts: [['Client', 'AGP']],
+    k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, with: 'Working with architects',
+    img: 'led-sq', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-sq', 1],
+    figs: [['600 kg', 'design load'], ['11', 'safety sensors'], ['2 months', 'to operation']],
+    card: 'In two months, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has 11 safety sensors and a design load of 600 kg.',
     body: [
-      { p: ['How much heat gets through this glass? Will it affect a phone signal? What happens when something strikes it?',
-        'AGP’s representatives wanted to answer those questions in a meeting or at a trade fair. We built a testing platform they could pack, transport and reassemble at their destination.'] },
-      { row: [['lab-set', 4.3233, 'The assembled platform and its modules', 'The assembled tower beside four of its test modules']] },
-      { p: ['Depending on the visit, the team could set up comparisons of heat and signal transmission, impact resistance, reflections and optical performance. Customers could watch different samples go through the same test.'] },
-      { row: [['lab-optics', 1.9251, 'Optical module', 'Camera lens pointing at an inclined glass sample on a black base'], ['lab-module', 1.4191, 'A single module, closed', 'Closed black module with a row of controls']] },
-      { row: [['lab-samples', 1.5, 'Three samples side by side', 'Open black module with three glass samples in a row'], ['lab-tube', 0.7059, 'Module with a vertical tube', 'Tall clear tube standing on a black base']] },
-      { row: [['lab-above', 0.7059, 'Optical module from above', 'Black module seen from above, with its tray pulled out'], ['lab-open', 1.5, 'Module with its door open', 'Black module with a sliding tray and an open side door']] }
+      { p: ['Once the LED screen was on the wall, the bank realised that people in the front row had to tilt their heads back to see it.',
+        'The architects had just finished the room. The client wanted to keep the wall finishes intact.',
+        'We assessed the structure, the space behind the wall finishes and the weight the mechanism would need to support. The meeting room was on the 19th floor in a seismically active area, so we also had to account for that in the engineering.'] },
+      { row: [['led-room', 1.7621, 'The meeting room on the 19th floor', 'Wide meeting room with a curved timber wall and the LED screen playing a concert video'], ['led-front', 1.3333, 'Screen lowered to viewing height', 'LED screen with the Zolid logo, lowered in front of a curved timber wall']] },
+      { p: ['We developed a custom electromechanical rack that lowered the screen into a comfortable viewing position. It had a design load of 600 kg and incorporated 11 safety sensors.',
+        'Two months later, the system was operational. We trained the bank’s team to use it.'] },
+      { results: [['600 kg', 'design load'], ['11', 'safety sensors'], ['2 months', 'to operation']] },
+      { row: [['led-mechanism', 0.75, 'Detail of the mechanism', 'Zolid engineer in a hard hat adjusting the motor and frame of the mount'], ['led-side', 1.3333, 'The arms that hold the screen', 'Side view of the screen held away from the wall by two steel arms'], ['led-install', 0.75, 'Installation', 'Technician in a harness working on the mount behind the screen']] }
     ]
   },
   {
-    k: 'tech-display', n: 'Tech Display', sel: true, with: 'Product development and portability',
-    img: 'display-sq', alt: 'Curved black glass sample standing upright in its controller', hero: ['display-sq', 1],
+    k: 'agp-interactive-showrooms', n: 'AGP Interactive Showrooms', with: 'Showroom automation and personalized demonstrations',
+    img: 'showroom-card', alt: 'White showroom with a row of lit glass samples', ref: true, hero: ['showroom-wide', 2.0177],
+    card: 'We connected the lighting, video and smart glass to a single tablet so AGP’s team could tailor each demonstration to the visitor’s interests.',
+    body: [
+      { h: 'Two ways to explore the glass', p: ['In the showroom, visitors could choose what to explore. In each of the three technology rooms, sales representatives could plan the demonstration around a particular customer.'] },
+      { row: [['showroom-light', 1.0536, 'Light and glass', 'Silhouette of a visitor pointing at a dark glass panel in orange light'], ['showroom-hall', 1.0792, 'Entrance hall', 'White entrance hall with a green glass counter and a curved staircase'], ['showroom-model', 1.5796, '3D view of a room', 'Grey 3D view of a room with glass samples on stands']] },
+      { p: ['A visitor interested in solar glass could see the relevant panel light up as the presenter selected it on a tablet. We integrated the lighting, electronics and presentation controls so the team could prepare each visit in advance.',
+        'A softer light marked the next panel. The presenter could play a video or repeat a demonstration, and our team could update the sequence remotely before the meeting.'] }
+    ]
+  },
+  {
+    k: 'portable-glass-testing-laboratory', n: 'Portable Glass Testing Laboratory', with: 'Portable testing and live demonstrations',
+    img: 'lab-card', alt: 'Black testing tower made of stacked modules', hero: ['lab-card', 1.5],
+    card: 'We built a modular lab that lets AGP compare glass samples live at trade fairs, showing how each handles heat, wireless signals and impact.',
+    body: [
+      { p: ['How much heat gets through this glass? Will it affect a phone signal? What happens when something strikes it?',
+        'AGP’s representatives wanted to answer those questions in a meeting or at a trade fair. We built a testing platform they could pack, transport and reassemble at their destination.'] },
+      { row: [['lab-set', 4.3243, 'The assembled platform and its modules', 'The assembled tower beside four of its test modules']] },
+      { p: ['Depending on the visit, the team could set up comparisons of heat and signal transmission, impact resistance, reflections and optical performance. Customers could watch different samples go through the same test.'] },
+      { row: [['lab-optics', 1.9255, 'Optical module', 'Camera lens pointing at an inclined glass sample on a black base'], ['lab-module', 1.4191, 'A single module, closed', 'Closed black module with a row of controls']] },
+      { row: [['lab-samples', 1.5, 'Three samples side by side', 'Open black module with three glass samples in a row'], ['lab-tube', 0.7059, 'Module with a vertical tube', 'Tall clear tube standing on a black base']] },
+      { row: [['lab-above', 0.5626, 'Optical module from above', 'Black module seen from above, with its tray pulled out'], ['lab-open', 1.5, 'Module with its door open', 'Black module with a sliding tray and an open side door']] }
+    ]
+  },
+  {
+    k: 'tech-display', n: 'Tech Display', with: 'Product development and portability',
+    img: 'display-card', alt: 'Curved black glass sample standing upright in its controller', hero: ['display-sq', 1],
     card: 'We reworked AGP’s portable display so sales teams could demonstrate up to six interchangeable glass samples with one controller. The entire kit fits in a carry-on.',
-    facts: [['Client', 'AGP']],
     body: [
       { p: ['AGP’s sales representatives needed something they could take into a meeting, place on a table and use to demonstrate how their glass worked. It also had to fit in their hand luggage.'] },
-      { pair: [
-        ['V1 / A display for the road', ['Developed around the opening of an AGP facility in Belgium, the first version had two buttons. Each controlled one half of the glass, so visitors could change its transparency and compare both sides at a glance.'], 'display-v1', 'Tall curved glass in a frame with two round buttons on its base'],
-        ['V2 / One unit, up to six samples', ['As AGP introduced more technologies, the team had more samples to present. The original glass was fixed to its electronic unit, so each sample needed its own display.',
-          'We changed the way the glass attached to the electronics. Representatives could now travel with a single unit and up to six interchangeable samples. The presenter could swap samples like cartridges or hold a button to start an automatic demonstration.'], 'display-v2', 'Curved glass sample held upright on a slim electronic unit']
-      ] },
+      { row: [['display-v1', 0.8702, 'V1', 'Tall curved glass in a frame with two round buttons on its base'], ['display-v2', 0.8702, 'V2', 'Curved glass sample held upright on a slim electronic unit']] },
+      { h: 'V1 / A display for the road', p: ['Developed around the opening of an AGP facility in Belgium, the first version had two buttons. Each controlled one half of the glass, so visitors could change its transparency and compare both sides at a glance.'] },
+      { h: 'V2 / One unit, up to six samples', p: ['As AGP introduced more technologies, the team had more samples to present. The original glass was fixed to its electronic unit, so each sample needed its own display.',
+        'We changed the way the glass attached to the electronics. Representatives could now travel with a single unit and up to six interchangeable samples. The presenter could swap samples like cartridges or hold a button to start an automatic demonstration.'] },
       { row: [['display-swap', 0.9053, 'Changing the sample', 'Hand lifting a glass sample away from its controller'], ['display-glass', 0.8921, 'One controller for every sample', 'Glass sample held above the controller'], ['display-control', 0.7496, 'Changing the transparency', 'Hand turning the knob on the controller']] },
       { row: [['display-milling', 1.3333, 'Milling the housing', 'Black housing part being milled'], ['display-housings', 1.3333, 'Housings', 'Rows of black housings with their connectors'], ['display-row', 1.3333, 'Series production', 'Two long rows of controllers being wired on a table']] },
       { row: [['display-base', 1.1482, 'Base', 'The base with its two supports, under the controller'], ['display-side', 1.1482, 'Side view', 'Display leaning on its base, seen from the side'], ['display-back', 1.1482, 'Back view', 'Back of the display resting on its base']] }
     ]
   },
   {
-    k: 'electric-violin', n: 'Electric Violin', img: 'violin-card', alt: 'Musician playing a faceted black electric violin', hero: ['violin-card', 1.5],
+    k: 'automotive-tech-simulator', n: 'Automotive Tech Simulator', with: 'Immersive technology and modular engineering',
+    img: 'sim-card', alt: 'Finished simulator cabin with blue headlights', viewer: true,
+    card: 'We built a modular cabin where visitors can sit in the driver’s seat, adjust the roof’s tint and see driving information projected onto the windshield.',
+    body: [
+      { p: ['We built a modular aluminium cabin. The structure could be lengthened or shortened and individual components changed to fit different glass dimensions.',
+        'Before a meeting, the sales team could configure the cabin around the visitor’s interests. Once everyone was inside, the representative could run the demonstration from a tablet.'] },
+      { h: 'Inside the cabin', explore: [
+        ['Head-up display', 'As visitors watched a simulated drive, the speed appeared on the windshield. When the car accelerated on screen, the projected speed changed with it.', 'hud'],
+        ['Solar glass', 'Visitors could sit inside and see what the pattern of solar cells in the roof looked like from the driver’s or passenger’s seat.', 'solar'],
+        ['Switchable glass', 'By adjusting the lighting and the transparency of the roof, the representative could show how much light each type of glass let into the cabin.', 'tint'],
+        ['Ambient lighting', 'Under simulated night conditions, visitors could see lighting patterns in the glass and compare different intensities.', 'light'],
+        ['Driving simulation', 'The projected surroundings brought the demonstrations together so visitors could experience the technologies during the same journey.', 'drive']
+      ] },
+      { h: 'Where it was used', p: ['AGP also used the simulator at its Technology Center in Germany for meetings with automotive clients.'] },
+      { row: [['sim-inside', 1.6, 'Interior', 'View from inside the cabin through the windshield to a projected beach']] },
+      { row: [['sim-roof', 1.6, 'Roof and side structure', 'The built cabin from the side, with its open roof frame'], ['sim-front', 1.6, 'Dashboard and windshield frame', 'The built cabin from the front, with its dashboard and windshield frame']] }
+    ]
+  },
+  {
+    k: 'electric-violin', n: 'Electric Violin', img: 'violin-card', alt: 'Musician playing a faceted black electric violin', hero: ['violin-card', 1.4981],
     card: 'How does a violin sound with a different bridge?',
     facts: [['Concept and 3D model', 'Lorenzo Bouroncle']],
     body: [
@@ -157,7 +154,7 @@ const PROJECTS = [
         'Lorenzo brought us his concept and a 3D model. We reviewed how to manufacture it and developed a set of interchangeable bridges. Each material changed the way the strings vibrated. With electrical amplification, Lorenzo could experiment with materials that produced very subtle vibrations.'] },
       { row: [['violin-print', 1.8657, '3D printing the body', 'Violin body being 3D printed under purple light'], ['violin-head', 1.4977, 'Pegbox and strings', 'Hand tuning the pegs of the black violin']] },
       { p: ['We built the instrument, integrated the electronics and completed the assembly and finishing. The work took around three to four weeks. The violin was later presented in Dubai.'] },
-      { row: [['violin-play', 1.4185, 'Finished violin', 'Musician holding the finished violin by the neck']] }
+      { row: [['violin-play', 1.4184, 'Finished violin', 'Musician holding the finished violin by the neck']] }
     ],
     links: 'Dubai exhibition'
   },
@@ -168,7 +165,7 @@ const PROJECTS = [
     body: [
       { p: ['When we worked with fashion designer Genaro Rivas, we explored whether someone with a 3D printer could make a dress one piece at a time.',
         'We developed elongated hexagonal pieces and small connectors to join them together. Printing them individually meant we could try a new colour, texture or arrangement without reproducing the entire dress.'] },
-      { row: [['dress-pieces', 0.5594, 'Pieces and connectors', 'Printed pieces linked together over a dressmaker’s form'], ['dress-fitting', 0.6187, 'Assembly', 'Half-assembled dress on a dressmaker’s form marked with blue tape'], ['dress-garment', 0.6496, 'Finished garment', 'Model wearing the finished dress beside concrete columns']] }
+      { row: [['dress-pieces', 0.5594, 'Pieces and connectors', 'Printed pieces linked together over a dressmaker’s form'], ['dress-fitting', 0.6188, 'Assembly', 'Half-assembled dress on a dressmaker’s form marked with blue tape'], ['dress-garment', 0.6496, 'Finished garment', 'Model wearing the finished dress beside concrete columns']] }
     ],
     links: 'In the press'
   },
@@ -178,7 +175,7 @@ const PROJECTS = [
     facts: [['Character design', 'Jaime Álvarez']],
     body: [
       { p: ['Artist Jaime Álvarez brought us his digital design for Real Plaza’s lion mascot. We worked from his model to produce a sculpture for Real Plaza Puruchuco, preserving the proportions and features that made Layo recognizable.'] },
-      { row: [['layo-model', 0.5624, 'The model', 'Small purple model of the lion on a wooden base'], ['layo-plaza', 1.7763, 'The installation at Real Plaza Puruchuco', 'The finished sculpture in the shopping centre garden']] }
+      { row: [['layo-model', 0.5625, 'The model', 'Small purple model of the lion on a wooden base'], ['layo-plaza', 0.7505, 'The installation at Real Plaza Puruchuco', 'The finished sculpture on its base, with the Real Plaza sign behind it']] }
     ]
   },
   {
@@ -192,7 +189,7 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'smart-growing-system', n: 'Smart Growing System', img: '', icon: 'plant',
+    k: 'smart-growing-system', n: 'Smart Growing System', img: 'growing-card', alt: 'Phone showing the plant’s readings beside a plant under purple light', hero: ['growing-phone', 1.3738],
     card: 'An indoor garden controlled from a phone.',
     body: [
       { p: ['Our client wanted to grow plants in an apartment without affecting the neighbours. We built an enclosed garden that he could manage from his phone.'] },
@@ -200,11 +197,12 @@ const PROJECTS = [
         ['Air', 'An activated carbon filter helped contain odours.'],
         ['Water', 'An automatic irrigation system watered the plants.'],
         ['Controls', 'The grower could adjust light, humidity and temperature remotely.']
-      ] }
+      ] },
+      { row: [['growing-closed', 1.0745, 'The enclosure, closed', 'Tall black enclosure with a line of green light along its door'], ['growing-open', 1.7778, 'The enclosure, open', 'Enclosure with its door open and a plant under purple light']] }
     ]
   },
   {
-    k: 'telemedicine-device', n: 'Telemedicine Device', img: '', icon: 'pulse',
+    k: 'telemedicine-device', n: 'Telemedicine Device', img: 'telemed-card', alt: 'Small stand with a phone showing live readings and sensor cables', hero: ['telemed-card', 1.5009],
     card: 'A way for patients to share readings with a clinician from home.',
     body: [
       { p: ['When the nearest clinic is far away, regular check-ups can mean frequent journeys. This project explored how to collect readings at home and share them with a clinician between visits.',
@@ -212,49 +210,47 @@ const PROJECTS = [
     ]
   },
   {
-    k: 'fernando-de-szyszlo', n: 'Fernando de Szyszlo', img: '', icon: 'facet',
+    k: 'fernando-de-szyszlo', n: 'Fernando de Szyszlo', img: 'szyszlo-card', alt: 'Two dark models of sculptures by Fernando de Szyszlo', hero: ['szyszlo-card', 1.4995],
     card: 'Wooden models for sculptures intended for sheet metal.',
     facts: [['Artist', 'Fernando de Szyszlo']],
     body: [
       { p: ['Fernando de Szyszlo showed us small clay models of sculptures he intended to make from metal sheets. The clay’s soft curves made it difficult to see how the finished pieces would look.',
-        'Working directly with him, we translated those forms into wooden models. Digital fabrication let us introduce the straighter surfaces and sharper edges he wanted to see before the sculptures were made.'] }
+        'Working directly with him, we translated those forms into wooden models. Digital fabrication let us introduce the straighter surfaces and sharper edges he wanted to see before the sculptures were made.'] },
+      { row: [['szyszlo-milling', 0.5594, 'Milling the wood', 'CNC machine milling a block of laminated wood'], ['szyszlo-artist', 0.7306, 'Fernando de Szyszlo with one of the models', 'Fernando de Szyszlo seated beside one of the models']] }
     ]
   },
   {
-    k: 'portable-ultrasound-device', n: 'Portable Ultrasound Device', img: '', icon: 'scan',
+    k: 'portable-ultrasound-device', n: 'Portable Ultrasound Device', img: 'ultrasound-card', alt: 'Portable ultrasound device with its screen tilted on a stand', hero: ['ultrasound-sq', 1],
     card: 'A portable device for ultrasound research.',
     body: [{ p: ['One of our earliest projects was a portable ultrasound device for a university research team in Peru.'] }]
   },
   {
-    k: 'glass-inspection-system', n: 'Glass Inspection System', img: '', icon: 'inspect',
+    k: 'glass-inspection-system', n: 'Glass Inspection System', img: 'inspection-card', alt: 'Front view of the fixture that holds glass samples for photography', hero: ['inspection-card', 1.4995],
     card: 'A tool for photographing glass samples before and after ageing tests.',
-    facts: [['Client', 'AGP']],
-    body: [{ p: ['Researchers needed to document how glass changed during testing. We built a fixture for photographing the samples at both stages so the team could compare the results.'] }]
+    body: [{ p: ['Researchers needed to document how glass changed during testing. We built a fixture for photographing the samples at both stages so the team could compare the results.'] },
+      { row: [['inspection-guide', 1, 'Guide and roller', 'Close view of the sliding guide and its red roller'], ['inspection-light', 1, 'Light bar', 'Close view of the light bar along the edge of the fixture']] }]
   },
   {
-    k: 'custom-fruit-processing-tools', n: 'Custom Fruit Processing Tools', img: '', icon: 'fruit',
+    k: 'custom-fruit-processing-tools', n: 'Custom Fruit Processing Tools', img: 'fruit-card', alt: 'Corn tool with a steel chute on a stainless steel bench', hero: ['fruit-card', 1.5],
     card: 'Hand tools developed for a fruit processing team.',
-    body: [{ p: ['A fruit processing company asked us to develop tools for tasks its operators performed by hand. We made several versions for the production team.'] }]
+    body: [{ p: ['A fruit processing company asked us to develop tools for tasks its operators performed by hand. We made several versions for the production team.'] },
+      { row: [['fruit-render', 1, '3D view of the tool', '3D view of the corn tool on its table'], ['fruit-top', 1, 'From above', 'The corn tool seen from above'], ['fruit-model', 1, 'Another version', '3D model of a tool with a row of red fruit']] }]
   },
   {
-    k: 'swimming-starting-blocks', n: 'Swimming Starting Blocks', img: '', icon: 'block',
+    k: 'swimming-starting-blocks', n: 'Swimming Starting Blocks', img: 'blocks-card', alt: 'Starting block at lane 8 of a swimming pool', hero: ['blocks-card', 1.5011],
     card: 'Custom platforms for competitive swimmers.',
-    body: [{ p: ['We made a small batch of starting blocks for a swimming pool. The project took us from manufacturing a single platform to reproducing it across the lanes.'] }]
+    body: [{ p: ['We made a small batch of starting blocks for a swimming pool. The project took us from manufacturing a single platform to reproducing it across the lanes.'] },
+      { row: [['blocks-lanes', 0.6905, 'One block per lane', 'Row of starting blocks along the edge of the pool'], ['blocks-pool', 1.7778, 'Beside the pool', 'Starting block with its footrest beside the pool']] }]
   },
   {
-    k: 'coffee-caravan', n: 'Coffee Caravan', img: '', icon: 'caravan',
+    k: 'coffee-caravan', n: 'Coffee Caravan', img: 'caravan-card', alt: 'White coffee caravan with its serving window open', hero: ['caravan-card', 1.5],
     card: 'A coffee shop on wheels for a brand event.',
     body: [{ p: ['A coffee brand wanted to serve its own coffee at an event. We adapted a caravan so the team could prepare drinks inside and serve visitors at the counter.'] }]
   },
   {
-    k: 'art-toys', n: 'Art Toys', img: '', icon: 'cat',
+    k: 'art-toys', n: 'Art Toys', img: 'toys-card', alt: 'Two skull art toys, one plain and one covered in drawings', hero: ['toys-card', 1.4995],
     card: 'Two sculptural characters, Mr. Cat and Skull Art Toy.',
     body: [{ p: ['A drawing shows a character from one angle. A collector can turn a figure in their hands. For Mr. Cat and Skull Art Toy, the challenge was to keep each character recognisable from every side.'] }]
-  },
-  {
-    k: 'creative-accessories', n: 'Creative Accessories', img: '', icon: 'eye',
-    card: 'A competition piece made with resin printing and lost-wax casting.',
-    body: [{ p: ['The designer needed a single piece for a competition. We used a resin printer to create the model and lost-wax casting to produce the final form.'] }]
   }
 ];
 
@@ -262,8 +258,8 @@ const PROJECTS = [
    A project that is already in Selected Projects is not shown twice; a category left empty is not shown. */
 const CATEGORIES = [
   ['Product Development', ['electric-violin', 'smart-growing-system', 'telemedicine-device', 'portable-ultrasound-device', 'conceptual-phone', 'glass-inspection-system', 'custom-fruit-processing-tools', 'swimming-starting-blocks']],
-  ['Technology Showcase', ['automotive-tech-simulator', 'tech-display', 'portable-glass-testing-laboratory', 'agp-interactive-showrooms', 'coffee-caravan']],
-  ['Art & Design', ['3d-printed-dress', 'fernando-de-szyszlo', 'layo-at-real-plaza', 'art-toys', 'creative-accessories']]
+  ['Technology Showcase', ['agp-interactive-showrooms', 'portable-glass-testing-laboratory', 'tech-display', 'automotive-tech-simulator', 'coffee-caravan']],
+  ['Art & Design', ['3d-printed-dress', 'fernando-de-szyszlo', 'layo-at-real-plaza', 'art-toys']]
 ];
 
 /* Showcase & Events: a page to send as a link. k: project, img: [file, ratio, alt], see: what the visitor does, tech: what it combines, fact: [figure, label] */
@@ -286,11 +282,11 @@ const SHOWCASE = [
 ];
 
 const WHY = [
-  ['Founder-led projects', 'Our founder leads your project from the first call to delivery.'],
-  ['One project at a time', 'Your project has our full attention from start to finish.'],
-  ['We deliver on time', 'We know a delay on our end can affect everything on yours. We agree on a realistic delivery date with you and stick to it.'],
-  ['A team tailored to your project', 'We carefully select each specialist based on the skills and experience your project requires.'],
-  ['Portable prototyping lab', 'We have our own prototyping facilities and, when needed, we can bring our portable lab to you.']
+  ['Founder-led projects', 'Our founder leads your project from the first call to delivery.', ['team-founder', '50% 55%', 'Portrait of Zolid’s founder']],
+  ['One project at a time', 'Your project has our full attention from start to finish.', ['glass-assembly', '42% 50%', 'Technician working on a glass panel']],
+  ['We deliver on time', 'We know a delay on our end can affect everything on yours. We agree on a realistic delivery date with you and stick to it.', ['masi-delivery', '40% 50%', 'Team member holding a packed MASI ventilator']],
+  ['A team tailored to your project', 'We carefully select each specialist based on the skills and experience your project requires.', ['led-mechanism', '50% 45%', 'Zolid engineer adjusting a mechanism']],
+  ['Portable prototyping lab', 'We have our own prototyping facilities and, when needed, we can bring our portable lab to you.', ['violin-print', '50% 50%', 'Part being 3D printed in Zolid’s workshop']]
 ];
 
 const STEPS = [
@@ -305,11 +301,13 @@ const STEPS = [
 
 /* n: name shown, r: role, d: the work that person handles */
 const TEAM = [
-  { n: 'Our founder', r: 'CEO / Engineering & Product Development', d: 'Leads every project from the first call to delivery.', img: 'team-founder', alt: 'Portrait of Zolid’s founder' },
-  { n: 'Javier Chang', r: 'Head of Electronics & Programming', d: 'Handles the electronics and the programming that make each project work.', img: 'team-javier', alt: 'Portrait of Javier Chang' },
-  { n: 'Felipe Ferrer', r: 'Head of Architecture & Environments', d: 'Handles the architecture and the spaces our projects become part of.', img: 'team-felipe', alt: 'Portrait of Felipe Ferrer' },
-  { n: 'Toshiro Tabuchi', r: 'Lead Mechanical Engineer', d: 'Handles the mechanical engineering: how the parts fit, move and hold together.', img: 'team-toshiro', alt: 'Portrait of Toshiro Tabuchi in a hard hat' },
-  { n: 'Juan Pablo', r: 'Role to follow', d: '', img: '' }
+  { n: 'Our founder', r: 'CEO / Engineering & Product Development', img: 'team-founder', alt: 'Portrait of Zolid’s founder', d: ['With over a decade of experience in engineering and product development, our founder has worked alongside scientists, architects, medical professionals, engineers and artists across 15 countries.',
+    'His first project came while he was still at university, when he developed a protective enclosure to prevent vibrations from damaging onboard computers in a fleet of buses.',
+    'In 2014, he founded Zolid. Today, he personally leads every project, from the first conversation to delivery.'] },
+  { n: 'Javier Chang', r: 'Head of Electronics & Programming', img: 'team-javier', alt: 'Portrait of Javier Chang', d: ['With over 30 years of experience, Javier specialises in developing electronic systems and programming embedded devices for a wide range of industries.'] },
+  { n: 'Felipe Ferrer', r: 'Head of Architecture & Environments', img: 'team-felipe', alt: 'Portrait of Felipe Ferrer', d: ['Columbia-trained architect with 20+ years of experience in architectural design and digital fabrication, including work on Lincoln Center and the Hirshhorn Museum.'] },
+  { n: 'Toshiro Tabuchi', r: 'Lead Mechanical Engineer', img: 'team-toshiro', alt: 'Portrait of Toshiro Tabuchi in a hard hat', d: ['Specialises in structural analysis, prototyping and the development of mechanical systems.'] },
+  { n: 'Juan Pablo', r: 'AI & Machine Learning Engineer', img: 'team-juan-pablo', alt: 'Portrait of Juan Pablo', d: ['AI and machine learning engineer with a PhD who builds systems that help machines understand their surroundings and make decisions in real time.'] }
 ];
 
 const FAQ = [
