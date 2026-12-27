@@ -77,7 +77,11 @@ function playCabin() {
 
 /* ---------------- home sections, in the order of the brief ---------------- */
 const SIM = '#projects/automotive-tech-simulator';
-const fact = ([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`;
+const REEL = [...'01234567890123456789'].join('<br>');
+/* one company figure: every digit is a reel that rolls into place when the figures come into view (rolls) */
+const fact = ([n, t], i) => `<div style="--i:${i}"><dt>${t}</dt><dd><span class="sr">${n}</span><span aria-hidden="true">${[...n].map((c, k) => /\d/.test(c) ? `<span class="dg" style="--k:${k};--to:${10 + +c}"><b>${c}</b><i><em>${REEL}</em></i></span>` : c).join('')}</span></dd></div>`;
+/* they roll each time they come back into view, so the movement is not lost to whoever was reading above */
+const rolls = () => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= 0.6) e.target.classList.add('rolled'); else if (!e.isIntersecting) e.target.classList.remove('rolled'); }), { threshold: [0, 0.6] }); $$('.reels').forEach(x => o.observe(x)); };
 const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
   <div class="container ho-in">
     <div class="ho-tx">
@@ -86,7 +90,7 @@ const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
       <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#home?at=selected', 'Explore our projects', 'ghost', DOWN)}</div>
     </div>
     ${cabin(SIM)}
-    ${HOME === 'a' ? `<dl class="ho-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl>` : ''}
+    ${HOME === 'a' ? `<dl class="reels ho-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl>` : ''}
   </div>
 </section>`;
 
@@ -117,8 +121,7 @@ const world = () => `<section class="wm" aria-labelledby="h-world">
       ${PLACES.map(([n, x, y, s, dy = 0], i) => `<span class="pt ${s}" data-pt="${WEST.indexOf(i)}" style="left:${x}%;top:${y}%;--dy:${dy}px"><i></i><b>${n}</b></span>`).join('')}
     </div></div>
   </div>
-  ${HOME === 'b' ? `<div class="container wm-more"><dl class="wm-fig">${FIGURES.map(fact).join('')}</dl>
-    <div class="wd-sec"><h3>Some of the industries we’ve worked in</h3><ul>${SECTORS.map(([t, u]) => `<li><a href="${u}">${t.replace('&', '&amp;')}</a></li>`).join('')}</ul></div></div>` : ''}
+  ${HOME === 'b' ? `<div class="container"><dl class="reels wm-fig">${FIGURES.map(fact).join('')}</dl></div>` : ''}
 </section>`;
 
 const refTag = '<span class="ref">Reference image</span>';
@@ -377,7 +380,7 @@ function render() {
   $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', p ? 'true' : 'page') : a.removeAttribute('aria-current'));
   menu(false);
   if (key === 'book') { bstep = 0; booking = {}; bookDraw(); }
-  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rails(); pins(); drive();
+  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rolls(); rails(); pins(); drive();
   const xp = $('[data-xp]'); if (xp) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); countSpeed(xp); } }, { threshold: 0.4 }).observe($('.xp-pic', xp));
   if (!(r.at && land(r.at))) { scrollTo({ top: 0, behavior: 'instant' }); if (!first) view.focus({ preventScroll: true }); }
 }
@@ -450,22 +453,16 @@ function deal(r, p, holds) {
 }
 /* the countries light up one after the other, from west to east, and the number counts them. Large screens: all in a row, once number and map
    are in view. Phones: the map is wider than the screen and travels with the scroll, so each country is counted when it comes in;
-   if the visitor stops half way, the count finishes by itself a moment later. In version b there is no number on the map; the figures below run instead. */
+   if the visitor stops half way, the count finishes by itself a moment later. In version b there is no number on the map. */
 let counting = 0;
 function count() {
   const v = $('[data-world]'); if (!v || v.dataset.done) return; const pts = $$('[data-pt]').sort((a, b) => a.dataset.pt - b.dataset.pt), n = $('.wm-n'), out = n && $('[data-count]', n);
   if (reduce.matches) { v.dataset.done = 1; pts.forEach(x => x.classList.add('in')); return; }
   if (!v.dataset.set) { v.dataset.set = 1; v.k = 0; if (out) out.textContent = 0; }
   const m = v.getBoundingClientRect(), wide = v.firstElementChild.offsetWidth > v.clientWidth + 4, seen = Math.min(m.bottom, innerHeight) - Math.max(m.top, 0);
-  if (m.bottom < innerHeight * 0.6) { v.goal = pts.length; figures(); }
+  if (m.bottom < innerHeight * 0.6) { v.goal = pts.length; }
   else if (seen > m.height * (wide ? 0.4 : 0.55) && (wide || !n || n.getBoundingClientRect().bottom < innerHeight)) v.goal = Math.max(v.goal || 0, wide ? pts.filter(x => x.getBoundingClientRect().left < innerWidth * 0.9).length : pts.length);
-  if (v.goal > v.k && !counting) { clearTimeout(v.rest); const step = () => { if (!v.isConnected) { counting = 0; return; } if (v.k >= v.goal) { counting = 0; v.rest = setTimeout(() => { v.goal = pts.length; count(); }, 900); return; } pts[v.k].classList.add('in'); v.k++; if (out) out.textContent = v.k; if (v.k === 10) figures(); if (v.k === pts.length) v.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
-}
-/* the company figures under the map run up to their value as the map fills */
-function figures() {
-  const el = $('.wm-fig'); if (!el || el.dataset.done) return; el.dataset.done = 1; const t0 = performance.now();
-  const all = $$('dd', el).map(d => { const [, n, tail] = d.textContent.match(/([\d,]+)(.*)/); d.setAttribute('aria-label', d.textContent); return [d, +n.replace(',', ''), tail]; });
-  const step = t => { const p = clamp01((t - t0) / 1500), e = 1 - (1 - p) ** 3; all.forEach(([d, n, tail]) => { d.textContent = Math.round(n * e).toLocaleString('en-US') + tail; }); if (p < 1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  if (v.goal > v.k && !counting) { clearTimeout(v.rest); const step = () => { if (!v.isConnected) { counting = 0; return; } if (v.k >= v.goal) { counting = 0; v.rest = setTimeout(() => { v.goal = pts.length; count(); }, 900); return; } pts[v.k].classList.add('in'); v.k++; if (out) out.textContent = v.k; if (v.k === pts.length) v.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
 }
 function drive() {
   count();

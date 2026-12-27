@@ -284,11 +284,11 @@ const HOME = document.documentElement.dataset.home === 'b' ? 'b' : 'a';
 /* The layers of the object under the hero: title, one sentence, the plate that stands for it (draw.js). From the top of the object to its base.
    a: what Zolid does, one ability per layer. b: how Zolid works, one stage per layer, numbered from 00. */
 const ACTS = HOME === 'a' ? [
-  ['Concepts', 'Sketches and 3D models, so you can see your idea before it is built.', 'form'],
-  ['Software', 'The controls and screens people will use.', 'code'],
-  ['Electronics', 'The boards, sensors and lights that make it respond.', 'elec'],
-  ['Mechanics', 'The structure and the parts that make it move.', 'mech'],
-  ['Manufacturing', 'Machining, 3D printing and assembly of the finished piece.', 'make']
+  ['Concepts', 'We turn your idea into sketches and 3D models, so you can see it before we build it.', 'form'],
+  ['Software', 'We program the screens and controls people use to operate your product.', 'code'],
+  ['Electronics', 'We build the circuits that power your product and connect its sensors, screens and lights.', 'elec'],
+  ['Mechanics', 'We engineer your product’s frame, its casing and all its moving parts.', 'mech'],
+  ['Manufacturing', 'We machine and 3D print the parts, then assemble and test the finished product.', 'make']
 ] : [
   ['Discovery & Understanding', 'We listen to your ideas, understand your challenges and get to know what matters to you.', 'idea'],
   ['Technical Assessment', 'We explore what’s possible, assess your requirements and visit your location when needed.', 'meas'],
@@ -300,14 +300,13 @@ const ACTS = HOME === 'a' ? [
 /* Company figures: investor deck (Nov 2026), sales deck (7 Dec 2026) and the client's comment of 26 Dec 2026, which also gives 15 countries. */
 const FIGURES = [['2,100+', 'projects completed'], ['350+', 'clients'], ['80+', 'industries'], ['15', 'countries'], ['13+', 'years of experience']];
 
-/* the sectors of the projects on this site, each with one of its projects */
-const SECTORS = [
-  ['Automotive', '#projects/automotive-tech-simulator'], ['Healthcare', '#projects/masi-mechanical-ventilator'], ['Architecture', '#projects/retractable-led-screen-mount'],
-  ['Scientific Research', '#projects/electrochromic-glass-demonstrator'], ['Trade Shows & Showrooms', '#showcase'], ['Food Processing', '#projects/custom-fruit-processing-tools'],
-  ['Sports', '#projects/swimming-starting-blocks'], ['Art & Fashion', '#projects/3d-printed-dress']
-];
-
-const WHY = [
+/* a: listening comes first, as in the client's first stage; the founder, the team and the full attention are one point (request of 26 Dec 2026). b: the client's five. */
+const WHY = HOME === 'a' ? [
+  ['We listen before we build', 'We start by understanding your idea, your challenges and what matters most to you. Only then do we propose a solution.'],
+  ['Founder-led projects', 'Our founder leads your project from the first call to delivery, chooses the right specialists for it and gives it full attention.'],
+  ['We deliver on time', 'We know a delay on our end can affect everything on yours. We agree on a realistic delivery date with you and stick to it.'],
+  ['Portable prototyping lab', 'We have our own prototyping facilities and, when needed, we can bring our portable lab to you.']
+] : [
   ['Founder-led projects', 'Our founder leads your project from the first call to delivery.'],
   ['One project at a time', 'Your project has our full attention from start to finish.'],
   ['We deliver on time', 'We know a delay on our end can affect everything on yours. We agree on a realistic delivery date with you and stick to it.'],
