@@ -86,13 +86,14 @@ const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
   <div class="container ho-in">
     <div class="ho-tx">
       <h1 id="h-hero">When standard solutions don’t work, we develop and build what does.</h1>
-      <p class="lead">We create products tailored to your needs and specifications to bring your ideas and dreams to life.</p>
+      <p class="lead">${HOME === 'a' ? 'We turn your idea or technical challenge into a working product, built to your specifications and ready to use.' : 'We create products tailored to your needs and specifications to bring your ideas and dreams to life.'}</p>
       <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#home?at=selected', 'Explore our projects', 'ghost', DOWN)}</div>
     </div>
     ${cabin(SIM)}
-    ${HOME === 'a' ? `<dl class="reels ho-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl>` : ''}
   </div>
 </section>`;
+/* version a: the experience in four figures, on their own right under the first screen */
+const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div class="container"><dl class="reels wm-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl></div></section>`;
 
 /* The section that explains Zolid. The object opens, each layer plays alone in the centre with its note, and the object closes again.
    a: What we do, with the sentence that says it in view all the time. b: How we work, the client's five stages. */
@@ -128,14 +129,14 @@ const refTag = '<span class="ref">Reference image</span>';
 const viewLink = p => `<a class="go" href="#projects/${p.k}" aria-label="View project: ${p.n}">View project ${UP}</a>`;
 const selCard = (p, i) => `<article class="sl-card" data-card="${p.k}" style="--i:${i}">
     <a class="sl-pic scanin" href="#projects/${p.k}" tabindex="-1" aria-hidden="true"${p.at ? ` style="--at:${p.at}"` : ''}>${pic(p.img, p.alt, 'ahead')}<span class="scanin-l"></span>${p.ref ? refTag : ''}</a>
-    <p class="sl-with">${p.with}</p>
+    ${HOME === 'b' ? `<p class="sl-with">${p.with}</p>` : ''}
     <h3><a href="#projects/${p.k}">${p.n}</a></h3>
-    <p class="sl-tx">${p.card}</p>
+    <p class="sl-tx">${HOME === 'a' ? p.brief : p.card}</p>
     ${viewLink(p)}
   </article>`;
 const selected = () => `<section class="sl" id="selected" aria-labelledby="h-sel">
   <div class="container">
-    <div class="hd"><div class="sl-hd"><h2 id="h-sel">Selected Projects</h2>${more('#projects', 'See all projects')}</div><p class="lead">These are some of the projects we are very proud of. Each was developed for a different client with specific needs, industry requirements and timelines.</p></div>
+    <div class="hd"><div class="sl-hd"><h2 id="h-sel">Selected Projects</h2>${more('#projects', 'See all projects')}</div><p class="lead">${HOME === 'a' ? 'Three projects we are proud of, each built around a different client’s needs.' : 'These are some of the projects we are very proud of. Each was developed for a different client with specific needs, industry requirements and timelines.'}</p></div>
     <div class="sl-grid">${SELECTED.map(selCard).join('')}</div>
   </div>
 </section>`;
@@ -285,7 +286,7 @@ const showcase = () => `<section class="shh" data-enter aria-labelledby="h-show"
 const soon = (h, x) => `<section class="pg" data-enter><div class="container"><h1>${h}</h1><p class="lead">${x}</p><p>Questions? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div></section>`;
 const person = m => `<li><div class="tm-pic">${pic(m.img, m.alt)}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p><div class="tm-d">${m.d.map(x => `<p>${x}</p>`).join('')}</div></div></li>`;
 const VIEWS = {
-  home: () => HOME === 'a' ? hero() + what() + why() + world() + selected() + how() + faq() + call() : hero() + what() + why() + world() + selected() + faq() + call(),
+  home: () => HOME === 'a' ? hero() + stats() + what() + why() + world() + selected() + how() + faq() + call() : hero() + what() + why() + world() + selected() + faq() + call(),
   projects: () => `<section class="pg slim" data-enter><div class="container pg-two"><div><h1>Projects</h1><p class="lead">Engineering takes many forms. Here are the projects we have brought to life, based on what each client had in mind.</p></div><div class="pg-ev"><p>Planning a trade fair, showroom or product launch?</p>${more('#showcase', 'See Showcase &amp; Events')}</div></div></section>` + all() + callShort(),
   about: () => `<section class="pg slim" data-enter><div class="container"><h1>The people behind Zolid</h1></div></section>
     <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${person(TEAM[0])}</ul><ul class="tm-rest">${TEAM.slice(1).map(person).join('')}</ul></div></section>` + callShort('Are you ready to make your idea a reality?'),

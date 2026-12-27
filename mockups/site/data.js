@@ -34,7 +34,7 @@ const PROJECTS = [
   {
     k: 'electrochromic-glass-demonstrator', n: 'Electrochromic Glass Assembly System', sel: true, with: 'Working with scientists',
     img: 'glass-sq', alt: 'Two people inspecting a backlit panel of electrochromic glass in a dark room', hero: ['glass-sq', 1],
-    card: 'We developed assembly equipment with scientists working on smart glass. Assembly time dropped <b>from 53 to 30 minutes</b>, and the share of units passing inspection rose <b>from 10% to 90%</b>.',
+    brief: 'Assembly time fell <b>from 53 to 30 minutes</b> and units passing inspection rose <b>from 10% to 90%</b>.', card: 'We developed assembly equipment with scientists working on smart glass. Assembly time dropped <b>from 53 to 30 minutes</b>, and the share of units passing inspection rose <b>from 10% to 90%</b>.',
     facts: [['Glass technology', 'Developed by the team of scientists']],
     body: [
       { p: ['A team of scientists was developing glass that changes transparency when an electrical signal is applied. Assembling each demonstrator took 53 minutes, and only one in ten met the team’s quality standards.',
@@ -49,7 +49,7 @@ const PROJECTS = [
   {
     k: 'masi-mechanical-ventilator', n: 'MASI Mechanical Ventilator', sel: true, with: 'Working with medical professionals',
     img: 'masi-sq', alt: 'Production hall with long rows of tables holding finished MASI ventilators', hero: ['masi-sq', 1],
-    card: 'During Peru’s COVID-19 emergency, we helped develop and manufacture MASI. The joint team built a working prototype in <b>10 days</b> and delivered <b>275 ventilators</b> to the Peruvian government.',
+    brief: 'Joint project during COVID-19: a prototype in <b>10 days</b> and <b>275 ventilators</b> delivered in Peru.', card: 'During Peru’s COVID-19 emergency, we helped develop and manufacture MASI. The joint team built a working prototype in <b>10 days</b> and delivered <b>275 ventilators</b> to the Peruvian government.',
     facts: [['Results', 'Achieved by the whole project team']],
     body: [
       { p: ['During the COVID-19 pandemic, Peru faced a shortage of mechanical ventilators. Hospitals needed equipment urgently, and importing it was difficult.',
@@ -71,7 +71,7 @@ const PROJECTS = [
   {
     k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, at: '50% 68%', with: 'Working with architects',
     img: 'led-sq', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-sq', 1],
-    card: 'In <b>two months</b>, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has <b>11 safety sensors</b> and is engineered for a load of <b>600 kg</b>.',
+    brief: 'Built and installed in <b>two months</b>, with <b>11 safety sensors</b> and engineered for <b>600 kg</b>.', card: 'In <b>two months</b>, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has <b>11 safety sensors</b> and is engineered for a load of <b>600 kg</b>.',
     body: [
       { p: ['Once the LED screen was on the wall, the bank realised that people in the front row had to tilt their heads back to see it.',
         'The architects had just finished the room. The client wanted to keep the wall finishes intact.',
