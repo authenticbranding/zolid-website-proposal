@@ -58,11 +58,11 @@ const PROJECTS = [
       { p: ['We contributed to development and manufacturing from the first working prototype through to series production. Together, the project team produced a working prototype in 10 days and delivered 275 ventilators to the Peruvian government.',
         'MASI is one of the projects we’re most proud to have been part of.'] },
       { results: [['10 days', 'to a working prototype'], ['275', 'ventilators delivered to the Peruvian government']], by: 'Results achieved by the whole project team.' },
-      { row: [['masi-delivery', 1.5103, 'Delivery', 'Team member in a hard hat and mask holding a MASI box beside rows of packed ventilators'], ['masi-table', 1.7778, 'Finished ventilators', 'Two MASI ventilators on a workshop table'], ['masi-design', 1, 'Enclosure design', 'Computer render of the MASI enclosure with its screen and controls']] }
+      { row: [['masi-delivery', 1.5103, 'Delivery', 'Team member in a hard hat and mask holding a MASI box beside rows of packed ventilators'], ['masi-table', 1.7778, 'Finished ventilators', 'Two MASI ventilators on a workshop table'], ['masi-design', 1, 'Enclosure model', 'Computer render of the MASI enclosure with its screen and controls']] }
     ],
     links: [
       ['ReVista, Harvard', 'MASI: the Peruvian ventilator', 'https://revista.drclas.harvard.edu/masi-the-peruvian-ventilator'],
-      ['PUCP Repository', 'MASI project record, with Zolid Design among the partners', 'https://repositorio.pucp.edu.pe/index/handle/123456789/186930'],
+      ['PUCP Repository', 'MASI project record, with Zolid among the partners', 'https://repositorio.pucp.edu.pe/index/handle/123456789/186930'],
       ['Andina', 'MASI mechanical ventilator receives authorisation for manufacturing and use', 'https://andina.pe/ingles/noticia-coronavirus-ventilador-mecanico-masi-obtiene-autorizacion-fabricacion-y-uso-802160.aspx'],
       ['RPP', 'The delivery of the 275 MASI ventilators to the Ministry of Health', 'https://rpp.pe/peru/actualidad/coronavirus-en-peru-proyecto-masi-burocracia-y-crisis-politica-causaron-que-el-minsa-tardara-en-recoger-ventiladores-mecanicos-noticia-1313373'],
       ['PUCP Punto Edu', 'PUCP researchers publish an article about MASI in an Elsevier journal', 'https://puntoedu.pucp.edu.pe/en/pucp-pride/masi-ventilators-pucp-researchers-publish-an-article-about-this-project-in-a-journal-by-elsevier/']
@@ -71,15 +71,15 @@ const PROJECTS = [
   {
     k: 'retractable-led-screen-mount', n: 'Retractable LED Screen Mount', sel: true, at: '50% 68%', with: 'Working with architects',
     img: 'led-sq', alt: 'Large LED screen showing the Zolid logo, lowered in front of a curved timber wall', hero: ['led-sq', 1],
-    card: 'In <b>two months</b>, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has <b>11 safety sensors</b> and a design load of <b>600 kg</b>.',
+    card: 'In <b>two months</b>, we built and installed a retractable screen mount in a bank’s 19th-floor meeting room. The system has <b>11 safety sensors</b> and is engineered for a load of <b>600 kg</b>.',
     body: [
       { p: ['Once the LED screen was on the wall, the bank realised that people in the front row had to tilt their heads back to see it.',
         'The architects had just finished the room. The client wanted to keep the wall finishes intact.',
         'We assessed the structure, the space behind the wall finishes and the weight the mechanism would need to support. The meeting room was on the 19th floor in a seismically active area, so we also had to account for that in the engineering.'] },
       { row: [['led-room', 1.7621, 'The meeting room on the 19th floor', 'Wide meeting room with a curved timber wall and the LED screen playing a concert video'], ['led-front', 1.3333, 'Screen lowered to viewing height', 'LED screen with the Zolid logo, lowered in front of a curved timber wall']] },
-      { p: ['We developed a custom electromechanical rack that lowered the screen into a comfortable viewing position. It had a design load of 600 kg and incorporated 11 safety sensors.',
+      { p: ['We developed a custom electromechanical rack that lowered the screen into a comfortable viewing position. It was engineered for a load of 600 kg and incorporated 11 safety sensors.',
         'Two months later, the system was operational. We trained the bank’s team to use it.'] },
-      { results: [['600 kg', 'design load'], ['11', 'safety sensors'], ['2 months', 'to operation']] },
+      { results: [['600 kg', 'load it was engineered for'], ['11', 'safety sensors'], ['2 months', 'to operation']] },
       { row: [['led-mechanism', 0.75, 'Detail of the mechanism', 'Zolid engineer in a hard hat adjusting the motor and frame of the mount'], ['led-side', 1.3333, 'The arms that hold the screen', 'Side view of the screen held away from the wall by two steel arms'], ['led-install', 0.75, 'Installation', 'Technician in a harness working on the mount behind the screen']] }
     ]
   },
@@ -147,7 +147,7 @@ const PROJECTS = [
     card: 'How does a violin sound with a different bridge?',
     facts: [['Concept and 3D model', 'Lorenzo Bouroncle']],
     body: [
-      { p: ['Designer Lorenzo Bouroncle wanted to hear how changing the material of a violin’s bridge would affect its sound. He wanted to try several materials on the same instrument.',
+      { p: ['Lorenzo Bouroncle wanted to hear how changing the material of a violin’s bridge would affect its sound. He wanted to try several materials on the same instrument.',
         'Lorenzo brought us his concept and a 3D model. We reviewed how to manufacture it and developed a set of interchangeable bridges. Each material changed the way the strings vibrated. With electrical amplification, Lorenzo could experiment with materials that produced very subtle vibrations.'] },
       { row: [['violin-print', 1.8657, '3D printing the body', 'Violin body being 3D printed under purple light'], ['violin-head', 1.4977, 'Pegbox and strings', 'Hand tuning the pegs of the black violin']] },
       { p: ['We built the instrument, integrated the electronics and completed the assembly and finishing. The work took around three to four weeks. The violin was later presented in Dubai.'] },
@@ -158,9 +158,9 @@ const PROJECTS = [
   {
     k: '3d-printed-dress', n: '3D-Printed Dress', img: 'dress-card', alt: 'Model wearing the black, white and purple dress made of printed pieces', hero: ['dress-worn', 0.8639],
     card: 'A dress assembled from individually printed pieces and tiny connectors.',
-    facts: [['Fashion designer', 'Genaro Rivas']],
+    facts: [['Fashion', 'Genaro Rivas']],
     body: [
-      { p: ['When we worked with fashion designer Genaro Rivas, we explored whether someone with a 3D printer could make a dress one piece at a time.',
+      { p: ['When we worked on this dress with Genaro Rivas, we explored whether someone with a 3D printer could make a dress one piece at a time.',
         'We developed elongated hexagonal pieces and small connectors to join them together. Printing them individually meant we could try a new colour, texture or arrangement without reproducing the entire dress.'] },
       { row: [['dress-pieces', 0.5594, 'Pieces and connectors', 'Printed pieces linked together over a dressmaker’s form'], ['dress-fitting', 0.6188, 'Assembly', 'Half-assembled dress on a dressmaker’s form marked with blue tape'], ['dress-garment', 0.6496, 'Finished garment', 'Model wearing the finished dress beside concrete columns']] }
     ],
@@ -169,9 +169,9 @@ const PROJECTS = [
   {
     k: 'layo-at-real-plaza', n: 'Layo at Real Plaza', img: 'layo-card', alt: 'Purple lion sculpture waving in front of the Real Plaza shopping centre', hero: ['layo-hero', 1.3333],
     card: 'Real Plaza’s digital mascot takes shape as a sculpture.',
-    facts: [['Character design', 'Jaime Álvarez']],
+    facts: [['Character', 'Jaime Álvarez']],
     body: [
-      { p: ['Artist Jaime Álvarez brought us his digital design for Real Plaza’s lion mascot. We worked from his model to produce a sculpture for Real Plaza Puruchuco, preserving the proportions and features that made Layo recognizable.'] },
+      { p: ['Artist Jaime Álvarez brought us his digital model of Real Plaza’s lion mascot. We worked from it to produce a sculpture for Real Plaza Puruchuco, preserving the proportions and features that made Layo recognizable.'] },
       { row: [['layo-model', 0.5625, 'The model', 'Small purple model of the lion on a wooden base'], ['layo-plaza', 0.7505, 'The installation at Real Plaza Puruchuco', 'The finished sculpture on its base, with the Real Plaza sign behind it']] }
     ]
   },
@@ -181,7 +181,7 @@ const PROJECTS = [
     facts: [['Status', 'Concept']],
     body: [
       { p: ['While one person speaks, the other can only listen. To respond, they have to wait for the first person to finish.',
-        'That simple rule was the idea behind a wired telephone concept we worked on with a designer. We helped translate it into a physical model, exploring the shape of the phone, its components and how it would come together.'] },
+        'That simple rule was the idea behind a wired telephone concept we worked on with its creator. We helped translate it into a physical model, exploring the shape of the phone, its components and how it would come together.'] },
       { row: [['phone-top', 0.8003, 'Controls', 'The phone from above, with its keypad and receiver'], ['phone-listen', 0.6676, 'Listening', 'Person holding the receiver to one ear'], ['phone-speak', 0.6676, 'Speaking', 'Person speaking into the receiver'], ['phone-receiver', 0.6676, 'The receiver', 'Hand holding up the receiver and its coiled cord']] }
     ]
   },
@@ -255,7 +255,7 @@ const PROJECTS = [
 const CATEGORIES = [
   ['Product Development', ['electrochromic-glass-demonstrator', 'masi-mechanical-ventilator', 'electric-violin', 'smart-growing-system', 'telemedicine-device', 'portable-ultrasound-device', 'conceptual-phone', 'glass-inspection-system', 'custom-fruit-processing-tools', 'swimming-starting-blocks']],
   ['Technology Showcase', ['agp-interactive-showrooms', 'portable-glass-testing-laboratory', 'tech-display', 'automotive-tech-simulator', 'retractable-led-screen-mount', 'coffee-caravan']],
-  ['Art & Design', ['3d-printed-dress', 'fernando-de-szyszlo', 'layo-at-real-plaza', 'art-toys']]
+  ['Art & Fashion', ['3d-printed-dress', 'fernando-de-szyszlo', 'layo-at-real-plaza', 'art-toys']]
 ];
 
 /* Showcase & Events: a page to send as a link. k: project, img: [file, ratio, alt], see: what the visitor does, tech: what it combines, fact: [figure, label] */
@@ -274,22 +274,37 @@ const SHOWCASE = [
     tech: ['Smart glass', 'Interchangeable samples', 'One controller'], fact: ['6', 'glass samples in one carry-on'] },
   { k: 'retractable-led-screen-mount', img: ['led-front', '50% 50%', 'LED screen with the Zolid logo, lowered in front of a curved timber wall'],
     see: 'A large LED screen comes down to a comfortable viewing height when the event starts and goes back up when it ends.',
-    tech: ['Electromechanical rack', 'Programmable electronics', '11 safety sensors'], fact: ['600 kg', 'design load, built and installed in two months'] }
+    tech: ['Electromechanical rack', 'Programmable electronics', '11 safety sensors'], fact: ['600 kg', 'load it was engineered for, built and installed in two months'] }
 ];
 
-/* What we do: name, what it covers, the plate that stands for it (draw.js). From the top of the object to its base. */
-const ACTS = [
-  ['Design', 'Concepts, 3D models and finishes', 'form'],
-  ['Code', 'Controls, interfaces and sequences', 'code'],
-  ['Electronics', 'Custom boards, sensors and light', 'elec'],
-  ['Mechanics', 'Structures, mechanisms and parts', 'mech'],
-  ['Manufacturing', 'Machining, 3D printing and assembly', 'make']
+/* Two versions of the home page, to be compared with people who do not know Zolid: "a", ours, and "b", the client's (request of 26 Dec 2026).
+   The page says which one it is in <html data-home>. */
+const HOME = document.documentElement.dataset.home === 'b' ? 'b' : 'a';
+
+/* The layers of the object under the hero: title, one sentence, the plate that stands for it (draw.js). From the top of the object to its base.
+   a: what Zolid does, one ability per layer. b: how Zolid works, one stage per layer, numbered from 00. */
+const ACTS = HOME === 'a' ? [
+  ['Concepts', 'Sketches and 3D models, so you can see your idea before it is built.', 'form'],
+  ['Software', 'The controls and screens people will use.', 'code'],
+  ['Electronics', 'The boards, sensors and lights that make it respond.', 'elec'],
+  ['Mechanics', 'The structure and the parts that make it move.', 'mech'],
+  ['Manufacturing', 'Machining, 3D printing and assembly of the finished piece.', 'make']
+] : [
+  ['Discovery & Understanding', 'We listen to your ideas, understand your challenges and get to know what matters to you.', 'idea'],
+  ['Technical Assessment', 'We explore what’s possible, assess your requirements and visit your location when needed.', 'meas'],
+  ['Prototyping & Testing', 'We build and test prototypes with you, making adjustments along the way.', 'proto'],
+  ['Engineering for Production', 'We refine the product, select materials and work out how every component will be manufactured and assembled.', 'parts'],
+  ['Manufacturing & Implementation', 'We build, assemble and deliver your solution, including installation and training when needed.', 'done']
 ];
+
+/* Company figures: investor deck (Nov 2026), sales deck (7 Dec 2026) and the client's comment of 26 Dec 2026, which also gives 15 countries. */
+const FIGURES = [['2,100+', 'projects completed'], ['350+', 'clients'], ['80+', 'industries'], ['15', 'countries'], ['13+', 'years of experience']];
+
 /* the sectors of the projects on this site, each with one of its projects */
 const SECTORS = [
   ['Automotive', '#projects/automotive-tech-simulator'], ['Healthcare', '#projects/masi-mechanical-ventilator'], ['Architecture', '#projects/retractable-led-screen-mount'],
-  ['Scientific research', '#projects/electrochromic-glass-demonstrator'], ['Trade fairs & showrooms', '#showcase'], ['Food processing', '#projects/custom-fruit-processing-tools'],
-  ['Sports', '#projects/swimming-starting-blocks'], ['Art & fashion', '#projects/3d-printed-dress']
+  ['Scientific Research', '#projects/electrochromic-glass-demonstrator'], ['Trade Shows & Showrooms', '#showcase'], ['Food Processing', '#projects/custom-fruit-processing-tools'],
+  ['Sports', '#projects/swimming-starting-blocks'], ['Art & Fashion', '#projects/3d-printed-dress']
 ];
 
 const WHY = [
@@ -314,7 +329,7 @@ const TEAM = [
     'His first project came while he was still at university, when he developed a protective enclosure to prevent vibrations from damaging onboard computers in a fleet of buses.',
     'In 2014, he founded Zolid. Today, he personally leads every project, from the first conversation to delivery.'] },
   { n: 'Javier Chang', r: 'Head of Electronics & Programming', img: 'team-javier', alt: 'Portrait of Javier Chang', d: ['With over 30 years of experience, Javier specialises in developing electronic systems and programming embedded devices for a wide range of industries.'] },
-  { n: 'Felipe Ferrer', r: 'Head of Architecture & Environments', img: 'team-felipe', alt: 'Portrait of Felipe Ferrer', d: ['Columbia-trained architect with 20+ years of experience in architectural design and digital fabrication, including work on Lincoln Center and the Hirshhorn Museum.'] },
+  { n: 'Felipe Ferrer', r: 'Head of Architecture & Environments', img: 'team-felipe', alt: 'Portrait of Felipe Ferrer', d: ['Columbia-trained architect with 20+ years of experience in architecture and digital fabrication, including work on Lincoln Center and the Hirshhorn Museum.'] },
   { n: 'Toshiro Tabuchi', r: 'Lead Mechanical Engineer', img: 'team-toshiro', alt: 'Portrait of Toshiro Tabuchi in a hard hat', d: ['Specialises in structural analysis, prototyping and the development of mechanical systems.'] },
   { n: 'Juan Pablo', r: 'AI & Machine Learning Engineer', img: 'team-juan-pablo', alt: 'Portrait of Juan Pablo', d: ['AI and machine learning engineer with a PhD who builds systems that help machines understand their surroundings and make decisions in real time.'] }
 ];

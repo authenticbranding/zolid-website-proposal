@@ -1,12 +1,12 @@
 /* Review comments, site side. Runs only inside the review frame (mockups/index.html).
    The frame turns comment mode on; a tap on the page sends the point back; saved comments come back as numbered pins.
-   A comment's route is "<version>:<hash>", for example "b:projects/masi-mechanical-ventilator", so A and B keep their own pins. */
+   A comment's route is "<version>:<hash>", for example "b:projects/masi-mechanical-ventilator", so versions A and B keep their own pins. */
 (() => {
   if (window.parent === window) return;
-  const key = () => THEME + ':' + ((location.hash || '#home').slice(1).split('?')[0] || 'home');
+  const key = () => HOME + ':' + ((location.hash || '#home').slice(1).split('?')[0] || 'home');
   const devNow = () => innerWidth < 820 ? 'mob' : 'desk';
   const post = m => parent.postMessage(m, '*');
-  const VERSION = 'r7';   /* pins belong to the version of the page they were left on; earlier ones stay in the list */
+  const VERSION = 'r8';   /* pins belong to the version of the page they were left on; earlier ones stay in the list */
   let comments = [], cFocus = '', cTemp = null;
 
   function layer() {

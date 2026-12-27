@@ -77,6 +77,7 @@ function playCabin() {
 
 /* ---------------- home sections, in the order of the brief ---------------- */
 const SIM = '#projects/automotive-tech-simulator';
+const fact = ([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`;
 const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
   <div class="container ho-in">
     <div class="ho-tx">
@@ -85,18 +86,20 @@ const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
       <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#home?at=selected', 'Explore our projects', 'ghost', DOWN)}</div>
     </div>
     ${cabin(SIM)}
+    ${HOME === 'a' ? `<dl class="ho-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl>` : ''}
   </div>
 </section>`;
 
-/* what we do: five disciplines, one plate each. The object opens, each plate plays alone in the centre with its note, and the object closes over the sectors. */
+/* The section that explains Zolid. The object opens, each layer plays alone in the centre with its note, and the object closes again.
+   a: What we do, with the sentence that says it in view all the time. b: How we work, the client's five stages. */
 const what = () => `<section class="wd" id="what" aria-labelledby="h-what"><div class="run" data-run="what"><div class="pin"><div class="container wd-in">
-    <h2 id="h-what">What we do</h2>
+    <div class="wd-hd"><h2 id="h-what">${HOME === 'a' ? 'What we do' : 'How we work'}</h2>${HOME === 'a' ? '<p class="wd-lead">We develop, engineer and build custom products, machines and interactive spaces.</p>' : ''}</div>
     <div class="wd-mid">${stackArt(ACTS)}
-      <ul class="wd-notes">${ACTS.map(([t, x], i) => `<li data-act="${i}"><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul></div>
+      <ul class="wd-notes">${ACTS.map(([t, x], i) => `<li data-act="${i}"><h3><span>${HOME === 'b' ? `<i>0${i}</i>` : ''}${t.replace('&', '&amp;')}</span></h3><p>${x}</p></li>`).join('')}</ul></div>
     <div class="wd-slot">
-      <p class="wd-say">We design, engineer and build custom products, machines and interactive spaces. One team, from the first sketch to the finished piece.</p>
-      <div class="wd-bars">${ACTS.map(([t], i) => `<button type="button" data-act-go="${i}" aria-label="Show ${t}"><i></i></button>`).join('')}</div>
-      <div class="wd-sec"><h3>Sectors we have worked in</h3><ul>${SECTORS.map(([t, u]) => `<li><a href="${u}">${t.replace('&', '&amp;')}</a></li>`).join('')}</ul></div>
+      ${HOME === 'b' ? '<div class="wd-say"><p>Tell us what you have in mind. It could be a new product, an idea you’ve been sitting on for years or a piece of equipment that could work better.</p><p>Here’s how we get started.</p></div>' : ''}
+      <div class="wd-bars">${ACTS.map(([t], i) => `<button type="button" data-act-go="${i}" aria-label="Show ${t.replace('&', 'and')}"><i></i></button>`).join('')}</div>
+      ${HOME === 'a' ? '<p class="wd-say wd-end">One team, from the first sketch to the finished piece.</p>' : ''}
     </div>
   </div></div></div></section>`;
 
@@ -105,15 +108,17 @@ const WEST = PLACES.map((p, i) => [p[1], i]).sort((a, b) => a[0] - b[0]).map(p =
 const world = () => `<section class="wm" aria-labelledby="h-world">
   <div class="container wm-tx">
     <h2 id="h-world">Where we work</h2>
-    <p class="lead">We are based in Europe, but we adapt to our clients’ needs and travel wherever their projects take us. To date, we have worked with clients across 15 countries.</p>
+    <p class="lead">${HOME === 'a' ? 'We are based in Europe, but we adapt to our clients’ needs and travel wherever their projects take us. To date, we have worked with clients across 15 countries.' : 'Founded in Peru and now based in Europe, we travel wherever our clients need us.'}</p>
   </div>
   <div class="wm-body">
-    <p class="wm-n" aria-label="${PLACES.length} countries"><b aria-hidden="true" data-count>${PLACES.length}</b><span aria-hidden="true">countries</span></p>
+    ${HOME === 'a' ? `<p class="wm-n" aria-label="${PLACES.length} countries"><b aria-hidden="true" data-count>${PLACES.length}</b><span aria-hidden="true">countries</span></p>` : ''}
     <div class="wm-view" data-world><div class="wm-map" role="img" aria-label="World map marking the 15 countries: ${PLACES.map(p => p[0]).join(', ')}">
       <span class="wm-dots"></span>
       ${PLACES.map(([n, x, y, s, dy = 0], i) => `<span class="pt ${s}" data-pt="${WEST.indexOf(i)}" style="left:${x}%;top:${y}%;--dy:${dy}px"><i></i><b>${n}</b></span>`).join('')}
     </div></div>
   </div>
+  ${HOME === 'b' ? `<div class="container wm-more"><dl class="wm-fig">${FIGURES.map(fact).join('')}</dl>
+    <div class="wd-sec"><h3>Some of the industries we’ve worked in</h3><ul>${SECTORS.map(([t, u]) => `<li><a href="${u}">${t.replace('&', '&amp;')}</a></li>`).join('')}</ul></div></div>` : ''}
 </section>`;
 
 const refTag = '<span class="ref">Reference image</span>';
@@ -159,17 +164,6 @@ const how = () => `<section class="hw" aria-labelledby="h-how"><div class="run" 
     <div class="hw-hd"><h2 id="h-how">How we work</h2>${more('#book', 'Discuss your project')}</div>
     <ol class="hw-list">${STEPS.map(([t, x], i) => `<li style="--i:${i}"><div class="hw-art">${stepArt(i)}</div><span class="hw-n" aria-hidden="true">${i + 1}</span><h3>${t.replace('&', '&amp;')}</h3><p>${x}</p></li>`).join('')}</ol>
   </div></div></div></section>`;
-
-/* one place, reserved until a testimonial is approved: quotation, name, role, company and project */
-const testimonials = () => `<section class="tq" aria-labelledby="h-q">
-  <div class="container tq-in">
-    <h2 id="h-q">What our clients say about working with us</h2>
-    <figure class="tq-slot">
-      <blockquote><p>Client testimonial to follow</p></blockquote>
-      <figcaption><span>Name</span><span>Role</span><span>Company</span><span>Link to the project</span></figcaption>
-    </figure>
-  </div>
-</section>`;
 
 const faq = () => `<section class="fq" aria-labelledby="h-faq">
   <div class="container fq-in">
@@ -277,10 +271,10 @@ const showItem = m => { const p = P(m.k); return `<article class="sh" data-card=
   </article>`; };
 const showcase = () => `<section class="shh" data-enter aria-labelledby="h-show"><div class="container">
       <div class="shh-tx"><h1 id="h-show">Showcase &amp; Events</h1>
-        <p class="lead">We design and build pieces for trade fairs, showrooms and product launches, so your visitors can try your technology for themselves.</p>
+        <p class="lead">We develop and build pieces for trade fairs, showrooms and product launches, so your visitors can try your technology for themselves.</p>
         <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#showcase?at=pieces', 'See the pieces', 'ghost', DOWN)}</div></div>
       <div class="ph shh-pic scanin" style="--ar:1.7613">${pic('led-room', 'Wide meeting room with a curved timber wall and the LED screen playing a concert video', true)}<span class="scanin-l"></span></div></div></section>
-  <section class="shs" id="pieces" aria-labelledby="h-pieces"><div class="container"><div class="shs-hd"><h2 id="h-pieces">Five pieces we have built for visitors</h2><p class="lead">An ambitious idea shouldn’t have to be cut back so it can be built. One team handles the design, mechanics, electronics, programming and fabrication.</p></div>
+  <section class="shs" id="pieces" aria-labelledby="h-pieces"><div class="container"><div class="shs-hd"><h2 id="h-pieces">Five pieces we have built for visitors</h2><p class="lead">An ambitious idea shouldn’t have to be cut back so it can be built. One team handles the concept, mechanics, electronics, programming and fabrication.</p></div>
     ${SHOWCASE.map(showItem).join('')}
     <p class="shs-end">${more('#projects', 'See all projects')}${more('#home', 'Go to the homepage')}</p></div></section>` + callShort();
 
@@ -288,7 +282,7 @@ const showcase = () => `<section class="shh" data-enter aria-labelledby="h-show"
 const soon = (h, x) => `<section class="pg" data-enter><div class="container"><h1>${h}</h1><p class="lead">${x}</p><p>Questions? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div></section>`;
 const person = m => `<li><div class="tm-pic">${pic(m.img, m.alt)}</div><div><h2>${m.n}</h2><p class="role">${m.r}</p><div class="tm-d">${m.d.map(x => `<p>${x}</p>`).join('')}</div></div></li>`;
 const VIEWS = {
-  home: () => hero() + what() + world() + why() + selected() + how() + testimonials() + faq() + call(),
+  home: () => HOME === 'a' ? hero() + what() + why() + world() + selected() + how() + faq() + call() : hero() + what() + why() + world() + selected() + faq() + call(),
   projects: () => `<section class="pg slim" data-enter><div class="container pg-two"><div><h1>Projects</h1><p class="lead">Engineering takes many forms. Here are the projects we have brought to life, based on what each client had in mind.</p></div><div class="pg-ev"><p>Planning a trade fair, showroom or product launch?</p>${more('#showcase', 'See Showcase &amp; Events')}</div></div></section>` + all() + callShort(),
   about: () => `<section class="pg slim" data-enter><div class="container"><h1>The people behind Zolid</h1></div></section>
     <section class="tm" aria-label="Team"><div class="container"><ul class="tm-lead">${person(TEAM[0])}</ul><ul class="tm-rest">${TEAM.slice(1).map(person).join('')}</ul></div></section>` + callShort('Are you ready to make your idea a reality?'),
@@ -456,16 +450,22 @@ function deal(r, p, holds) {
 }
 /* the countries light up one after the other, from west to east, and the number counts them. Large screens: all in a row, once number and map
    are in view. Phones: the map is wider than the screen and travels with the scroll, so each country is counted when it comes in;
-   if the visitor stops half way, the count finishes by itself a moment later. */
+   if the visitor stops half way, the count finishes by itself a moment later. In version b there is no number on the map; the figures below run instead. */
 let counting = 0;
 function count() {
-  const n = $('.wm-n'); if (!n || n.dataset.done) return; const pts = $$('[data-pt]').sort((a, b) => a.dataset.pt - b.dataset.pt), out = $('[data-count]', n);
-  if (reduce.matches) { n.dataset.done = 1; pts.forEach(x => x.classList.add('in')); return; }
-  if (!n.dataset.set) { n.dataset.set = 1; out.textContent = 0; }
-  const a = n.getBoundingClientRect(), v = $('[data-world]'), m = v.getBoundingClientRect(), wide = v.firstElementChild.offsetWidth > v.clientWidth + 4, seen = Math.min(m.bottom, innerHeight) - Math.max(m.top, 0);
-  if (m.bottom < innerHeight * 0.6) n.goal = pts.length;
-  else if (seen > m.height * (wide ? 0.4 : 0.55) && (wide || a.bottom < innerHeight)) n.goal = Math.max(n.goal || 0, wide ? pts.filter(x => x.getBoundingClientRect().left < innerWidth * 0.9).length : pts.length);
-  if (n.goal > +out.textContent && !counting) { clearTimeout(n.rest); const step = () => { const k = +out.textContent; if (!n.isConnected) { counting = 0; return; } if (k >= n.goal) { counting = 0; n.rest = setTimeout(() => { n.goal = pts.length; count(); }, 900); return; } pts[k].classList.add('in'); out.textContent = k + 1; if (k + 1 === pts.length) n.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
+  const v = $('[data-world]'); if (!v || v.dataset.done) return; const pts = $$('[data-pt]').sort((a, b) => a.dataset.pt - b.dataset.pt), n = $('.wm-n'), out = n && $('[data-count]', n);
+  if (reduce.matches) { v.dataset.done = 1; pts.forEach(x => x.classList.add('in')); return; }
+  if (!v.dataset.set) { v.dataset.set = 1; v.k = 0; if (out) out.textContent = 0; }
+  const m = v.getBoundingClientRect(), wide = v.firstElementChild.offsetWidth > v.clientWidth + 4, seen = Math.min(m.bottom, innerHeight) - Math.max(m.top, 0);
+  if (m.bottom < innerHeight * 0.6) { v.goal = pts.length; figures(); }
+  else if (seen > m.height * (wide ? 0.4 : 0.55) && (wide || !n || n.getBoundingClientRect().bottom < innerHeight)) v.goal = Math.max(v.goal || 0, wide ? pts.filter(x => x.getBoundingClientRect().left < innerWidth * 0.9).length : pts.length);
+  if (v.goal > v.k && !counting) { clearTimeout(v.rest); const step = () => { if (!v.isConnected) { counting = 0; return; } if (v.k >= v.goal) { counting = 0; v.rest = setTimeout(() => { v.goal = pts.length; count(); }, 900); return; } pts[v.k].classList.add('in'); v.k++; if (out) out.textContent = v.k; if (v.k === 10) figures(); if (v.k === pts.length) v.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
+}
+/* the company figures under the map run up to their value as the map fills */
+function figures() {
+  const el = $('.wm-fig'); if (!el || el.dataset.done) return; el.dataset.done = 1; const t0 = performance.now();
+  const all = $$('dd', el).map(d => { const [, n, tail] = d.textContent.match(/([\d,]+)(.*)/); d.setAttribute('aria-label', d.textContent); return [d, +n.replace(',', ''), tail]; });
+  const step = t => { const p = clamp01((t - t0) / 1500), e = 1 - (1 - p) ** 3; all.forEach(([d, n, tail]) => { d.textContent = Math.round(n * e).toLocaleString('en-US') + tail; }); if (p < 1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step);
 }
 function drive() {
   count();
@@ -481,16 +481,16 @@ function drive() {
   const w = $('[data-world]'); if (w) { const b = w.getBoundingClientRect(), map = w.firstElementChild, extra = map.offsetWidth - w.clientWidth; map.style.setProperty('--x', extra > 4 ? (-extra * clamp01((innerHeight * 0.74 - b.top) / (innerHeight * 0.44))).toFixed(1) + 'px' : '0px'); }
 }
 /* the plates: closed, then one at a time, then closed again. OPENS and SHUTS are the lengths before the first plate and after the last, in plates. */
-const OPENS = 0.7, SHUTS = 0.9, soft = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const OPENS = HOME === 'a' ? 0.7 : 1.1, SHUTS = 0.9, soft = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
 function plates(r, p, holds) {
   const n = ACTS.length, t = holds ? p * (OPENS + n + SHUTS) : 0, x = Math.max(0, Math.min(n - 0.0001, t - OPENS)), k = Math.floor(x), f = x - k;
-  const open = holds ? soft((t - 0.22) / 0.5) * (1 - soft((t - OPENS - n) / 0.45)) : 0, cam = k < n - 1 ? k + soft((f - 0.82) / 0.18) : k;
+  const open = holds ? soft((t - OPENS + 0.48) / 0.5) * (1 - soft((t - OPENS - n) / 0.45)) : 0, cam = k < n - 1 ? k + soft((f - 0.82) / 0.18) : k;
   $$('[data-ly]', r.el).forEach(g => {
     const i = +g.dataset.ly, d = i - cam, y = (i - (n - 1) / 2) * 14 * (1 - open) + d * 190 * open, q = holds ? clamp01((t - OPENS - i + 0.06) / 0.76) : 1;
     g.setAttribute('transform', `translate(0 ${y.toFixed(1)})`); g.style.opacity = (1 - open + open * clamp01(1 - Math.abs(d) * 2.1)).toFixed(3); g.style.setProperty('--q', q.toFixed(4)); g.style.setProperty('--v', open.toFixed(3));
     if (!i) { const c = $('#sketch', g), at = c.getPointAtLength(c.getTotalLength() * clamp01(q / 0.74)); $('.pen', g).setAttribute('transform', `translate(${ISO.at(at.x, at.y, 10)})`); }
   });
-  const now = !holds ? 'all' : t < 0.4 ? 'say' : t > OPENS + n + 0.3 ? 'sec' : t < OPENS - 0.12 || t > OPENS + n ? 'none' : f > 0.88 && k < n - 1 ? 'turn' : 'act';
+  const now = !holds ? 'all' : t < OPENS - 0.3 ? 'say' : t > OPENS + n + 0.3 ? 'sec' : t < OPENS - 0.12 || t > OPENS + n ? 'none' : f > 0.88 && k < n - 1 ? 'turn' : 'act';
   $$('[data-act-go] i', r.el).forEach((b, i) => b.style.setProperty('--p', clamp01((t - OPENS - i) / 0.9).toFixed(3)));
   if (r.now === now && r.k === k) return; r.now = now; r.k = k; r.el.dataset.now = now; $$('[data-act]', r.el).forEach((li, i) => li.classList.toggle('on', now === 'all' || (now === 'act' && i === k)));
 }

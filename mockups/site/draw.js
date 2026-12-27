@@ -1,4 +1,5 @@
-/* Zolid website: line drawings, built in code. Five plates, one per discipline, for "What we do": each one plays with the scroll (--q, 0 to 1).
+/* Zolid website: line drawings, built in code. Five plates for "What we do" (one per ability) and five for the version with stages (one per stage,
+   the same object from first sketch to finished piece): each one plays with the scroll (--q, 0 to 1).
    Four simple shapes for "How we work", which the page shows through a grid of pixels, as part of the ground. */
 const ISO = (() => {
   const C = 0.8660254, r1 = n => Math.round(n * 10) / 10;
@@ -51,11 +52,25 @@ const LAYER_ART = {
   elec: () => ISO.flat(10, `${TRACES.map(d => `<path class="tr" d="${d}"/>`).join('')}${TRACES.map((d, i) => qp(d, 0.08 + (i % 4) * 0.09, 0.42, 'q wide')).join('')}${LAMPS.map(([x, y]) => `<circle class="f" cx="${x}" cy="${y}" r="7"/>`).join('')}${LAMPS.map(([x, y], i) => `<circle class="on-lamp" style="--a:${(0.5 + (i % 4) * 0.09).toFixed(2)}" cx="${x}" cy="${y}" r="7"/>`).join('')}`)
     + ISO.prism([[-34, -34], [34, -34], [34, 34], [-34, 34]], 10, 14, 'chip') + ISO.flat(24, '<rect class="l" x="-22" y="-22" width="44" height="44" rx="4"/><circle class="bit" cx="-13" cy="-13" r="3"/>'),
   mech: () => wheel(-39, 60, 16, 0, 90, 13) + wheel(58.5, 37.5, 10, 0.5, -144, 9),
-  make: () => { const post = x => ISO.prism([[x - 6, -6], [x + 6, -6], [x + 6, 6], [x - 6, 6]], 10, 112);
-    return post(-96) + ISO.flat(10, '<rect class="l" x="-66" y="-66" width="132" height="132" rx="8"/>')
+  make: ghost => { const post = x => ISO.prism([[x - 6, -6], [x + 6, -6], [x + 6, 6], [x - 6, 6]], 10, 112);
+    return post(-96) + ISO.flat(10, '<rect class="l" x="-66" y="-66" width="132" height="132" rx="8"/>') + (ghost ? `<g class="ghost">${ISO.plate(108, 108, 16, 10, 21)}${ISO.cyl(0, 0, 31, 31, 42)}</g>` : '')
     + [0, 1, 2].map(i => `<g class="lay" style="--a:${(0.02 + i * 0.09).toFixed(2)}">${ISO.plate(108, 108, 16, 10 + i * 7, 7, 'made')}</g>`).join('') + [0, 1, 2, 3, 4, 5].map(i => `<g class="lay" style="--a:${(0.3 + i * 0.1).toFixed(2)}">${ISO.cyl(0, 0, 31 + i * 7, 30, 7, `made${i === 5 ? ' top' : ''}`)}</g>`).join('')
-    + `<g class="gan">${ISO.prism([[-96, -5], [96, -5], [96, 5], [-96, 5]], 48, 9)}<g class="car">${ISO.prism([[-13, -13], [13, -13], [13, 13], [-13, 13]], 36, 30, 'head')}<path class="f noz" d="M-9 -30L0 -16L9 -30Z"/></g></g>` + post(96); }
+    + `<g class="gan">${ISO.prism([[-96, -5], [96, -5], [96, 5], [-96, 5]], 48, 9)}<g class="car">${ISO.prism([[-13, -13], [13, -13], [13, 13], [-13, 13]], 36, 30, 'head')}<path class="f noz" d="M-9 -30L0 -16L9 -30Z"/></g></g>` + post(96); },
+  /* the stages: one object, a base with a round top, from the idea to the finished piece */
+  idea: () => ISO.flat(10, `<path class="grid" d="${[-72, -36, 0, 36, 72].map(v => `M-92 ${v}H92M${v} -92V92`).join('')}"/>${qp('M-20 62H80A12 12 0 0 0 92 50V-72A12 12 0 0 0 80 -84H-80A12 12 0 0 0 -92 -72V50A12 12 0 0 0 -80 62H-52L-56 90Z', 0, 0.26, 'q ink')}<path class="q" id="sketch" pathLength="1" style="--a:0;--d:.74" d="M-58 40V14H-32V-46C-32 -62 32 -62 32 -46V14H58V40H-58"/>${qp('M-32 -46C-32 -34 32 -34 32 -46', 0.74, 0.1)}${qp('M-32 14H32M-46 27H-30', 0.82, 0.1, 'q ink')}`)
+    + `<g class="pen"><g transform="rotate(24)"><path class="f fr" d="M-7 -20V-98A7 4 0 0 1 7 -98V-20Z"/><path class="f ft" d="M-7 -20L0 0L7 -20Z"/><path class="lead" d="M-2.4 -7L0 0L2.4 -7Z"/><path class="l" d="M-7 -88H7M-2 -20V-88"/></g></g>`,
+  meas: () => ISO.flat(10, `<path class="grid" d="${[-72, -36, 0, 36, 72].map(v => `M-92 ${v}H92M${v} -92V92`).join('')}"/>${qp('M-54 74H54M-54 66V82M54 66V82', 0.06, 0.22)}${qp('M74 -54V54M66 -54H82M66 54H82', 0.26, 0.22)}`)
+    + ISO.plate(108, 108, 16, 10, 21) + ISO.cyl(0, 0, 31, 31, 42)
+    + qp(`M${ISO.at(66, -66, 10)}V${ISO.at(66, -66, 73).split(' ')[1]}M${ISO.at(60, -72, 73)}L${ISO.at(72, -60, 73)}`, 0.46, 0.2) + qp(`M${ISO.at(-22, 22, 73)}L${ISO.at(22, -22, 73)}`, 0.64, 0.14)
+    + `<g class="ruler">${ISO.prism([[-88, 92], [88, 92], [88, 106], [-88, 106]], 10, 4)}${ISO.flat(14, `<path class="l" d="${[...Array(17)].map((_, i) => `M${-80 + i * 10} 92v${i % 4 ? 5 : 9}`).join('')}"/>`)}</g>`,
+  proto: () => LAYER_ART.make(1),
+  parts: () => `<g class="blow">${bits('')}</g>`,
+  done: () => `<g class="join">${bits('made')}</g>` + qp((([x, y]) => `M${x - 26} ${y}A26 15 0 1 0 ${x + 26} ${y}A26 15 0 1 0 ${x - 26} ${y}`)(ISO.at(0, 0, 73).split(' ').map(Number)), 0.74, 0.2, 'q ring')
 };
-const stackArt = acts => `<svg class="stack" viewBox="-215 -190 430 330" role="img" aria-label="Five plates, one for each discipline: ${acts.map(a => a[0]).join(', ')}. They close into a single object.">${acts.map((a, i) => [a, i]).reverse().map(([a, i]) => `<g class="ly" data-ly="${i}">${ISO.plate(220, 220, 20, 0, 10, 'base')}<g class="in">${LAYER_ART[a[2]]()}</g></g>`).join('')}</svg>`;
+/* the pieces of the object, from its base to its top; --e: how far each one travels when it opens */
+const bits = m => { const w = (e, x) => `<g class="bitx" style="--e:${e}">${x}</g>`;
+  return w(0, ISO.plate(108, 108, 16, 10, 8, m)) + w(34, ISO.plate(88, 88, 8, 18, 3) + ISO.flat(21, `${['M16 -10H26L34 -18V-38', 'M16 10H38', 'M-16 -10H-38', 'M-16 10H-26L-34 18V38', 'M0 16V38'].map((d, i) => qp(d, 0.4 + i * 0.05, 0.25, 'q wide')).join('')}`) + ISO.prism([[-16, -16], [16, -16], [16, 16], [-16, 16]], 21, 5, 'chip'))
+    + w(70, [22, 24, 26].map((z, i) => ISO.flat(z, `<g class="turn" style="--to:120deg"><path class="${i > 1 ? 'f ft' : 'f side'}" d="${gear(32, 12)}"/>${i > 1 ? '<circle class="f hubf" r="8"/>' : ''}</g>`)).join('')) + w(112, ISO.plate(108, 108, 16, 21, 10, m)) + w(146, ISO.cyl(0, 0, 31, 31, 42, m ? 'made top' : '')); };
+const stackArt = acts => `<svg class="stack" viewBox="-215 -190 430 330" role="img" aria-label="Five layers of one object: ${acts.map(a => a[0]).join(', ')}. They close into a single object.">${acts.map((a, i) => [a, i]).reverse().map(([a, i]) => `<g class="ly" data-ly="${i}">${ISO.plate(220, 220, 20, 0, 10, 'base')}<g class="in">${LAYER_ART[a[2]]()}</g></g>`).join('')}</svg>`;
 return { stepArt, stackArt };
 })();
