@@ -113,7 +113,7 @@ const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div cl
 const REV = (document.currentScript.src.split('v=')[1] || '0'), LIVE = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 30.01rem)');
 const can3d = () => LIVE.matches && !!document.getElementById('relief') && !document.documentElement.classList.contains('no3d');
 const LEAD = 'We listen and understand what you need, then develop, engineer and build custom products, equipment and interactive spaces.';
-const rise = (s, hl = []) => `<span class="sr">${s}</span><span aria-hidden="true">${s.split(' ').map(w => `<span class="mk"><span class="up${hl.includes(w) ? ' hl' : ''}">${w}</span></span>`).join(' ')}</span>`; // each word in a window, to come up through it
+const rise = (s, hl = []) => `<span class="sr">${s}</span><span aria-hidden="true">${s.split(' ').map(w => `<span class="mk"><span class="wup${hl.includes(w) ? ' hl' : ''}">${w}</span></span>`).join(' ')}</span>`; // each word in a window, to come up through it
 const what = () => HOME === 'a' ? `<section class="wd w3${can3d() ? ' live' : ''}" id="what" aria-labelledby="h-what"><div class="run" data-run="work"><div class="pin"><div class="w3-cv" aria-hidden="true"></div><div class="container w3-in">
     <div class="wd-hd"><h2 id="h-what">${rise('What we do')}</h2><p class="wd-lead">${rise(LEAD, ['listen', 'understand'])}</p></div>
     <div class="w3-stage" aria-hidden="true"></div>
