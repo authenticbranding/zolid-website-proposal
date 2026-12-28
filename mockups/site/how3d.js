@@ -1,6 +1,6 @@
-/* Zolid website, version a: How we work in 3D. The same piece in its four steps: measured, printed, taken apart and planned, finished and packed.
+/* Zolid website, version a: How we work in 3D. The same piece in its four steps: measured, printed, taken apart and planned, finished and installed.
    One renderer (the one of What we do) draws the four, one after the other, each on the canvas of its card. They keep moving while the card is on the table. */
-import { PI, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, INK, ground, join, cl, ss, mix, back, common, breath, warmUp, T } from './kit3d.js?v=39';
+import { PI, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, INK, ground, join, cl, ss, mix, back, common, breath, warmUp, T, cable } from './kit3d.js?v=40';
 
 const cyc = (t, n) => (t % n) / n, dashed = (on, y0, y1) => { const P = []; for (let y = y0; y < y1; y += 0.16) P.push(0, y, 0, 0, Math.min(y1, y + 0.09), 0); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); const m = new T.LineBasicMaterial({ color: '#f5af2b', transparent: true, toneMapped: false }); on.add(new T.LineSegments(g, m)); return m; };
 
@@ -43,17 +43,20 @@ function plan(scene) {
   } };
 }
 
-/* 4. delivered: the finished pieces go into their case, the lid closes and it leaves */
-function deliver(scene) {
-  const shell = std('#4a4d52', 0.45, 0.5);
-  const G = grp(scene), O = grp(G); ground(G, 3.2, 0.12); const W = 3.5, D = 1.8, H = 0.86, bodyg = grp(O), wall = (w, d, x, z) => box(bodyg, shell, w, H, d, x, 0.06, z, 0.02); wall(W, 0.09, 0, D / 2 - 0.045); wall(W, 0.09, 0, -D / 2 + 0.045); wall(0.09, D - 0.18, W / 2 - 0.045, 0); wall(0.09, D - 0.18, -W / 2 + 0.045, 0); box(bodyg, M.seat, W - 0.18, 0.5, D - 0.18, 0, 0.06, 0, 0.01);
-  [[0.06, D / 2], [H, D / 2]].forEach(([y]) => { [-1, 1].forEach(s => { box(bodyg, M.alu, W + 0.05, 0.07, 0.05, 0, y - 0.01, s * D / 2, 0.012); box(bodyg, M.alu, 0.05, 0.07, D + 0.05, s * W / 2, y - 0.01, 0, 0.012); }); }); [-1, 1].forEach(a => [-1, 1].forEach(b => { box(bodyg, M.alu, 0.07, H, 0.07, a * W / 2, 0.06, b * D / 2, 0.02); cyl(bodyg, M.rubber, 0.09, 0.07, a * (W / 2 - 0.2), 0, b * (D / 2 - 0.2), 20); }));
-  const lamp = glow(0); [-0.9, 0.9].forEach(x => { box(bodyg, M.steel, 0.3, 0.26, 0.05, x, 0.58, D / 2 + 0.03, 0.02); const l = mesh(slab(0.16, 0.03, 0.06, 0.01, 0.004), lamp, x, 0.67, D / 2 + 0.064, bodyg); l.castShadow = false; }); box(bodyg, M.dark, 0.7, 0.06, 0.1, 0, 0.42, D / 2 + 0.07, 0.02); [-0.33, 0.33].forEach(x => box(bodyg, M.dark, 0.06, 0.16, 0.1, x, 0.4, D / 2 + 0.05, 0.02));
-  const lid = grp(O, 0, H + 0.08, -D / 2), lt = grp(lid, 0, 0, D / 2); box(lt, shell, W, 0.24, D, 0, 0, 0, 0.03); [-1, 1].forEach(s => { box(lt, M.alu, W + 0.05, 0.06, 0.05, 0, 0, s * D / 2, 0.012); box(lt, M.alu, 0.05, 0.06, D + 0.05, s * W / 2, 0, 0, 0.012); box(lt, M.alu, W + 0.05, 0.05, 0.05, 0, 0.2, s * D / 2, 0.012); box(lt, M.alu, 0.05, 0.05, D + 0.05, s * W / 2, 0.2, 0, 0.012); });
-  const rings = [0, 1, 2].map(() => glow(0)), pcs = rings.map((r, i) => { const g = grp(O, (i - 1) * 1.06, 0, 0); mesh(slab(0.86, 0.86, 0.24, 0.15, 0.025), M.amber, 0, 0, 0, g); cyl(g, M.alu, 0.26, 0.28, 0, 0.24, 0, 40); cyl(g, r, 0.264, 0.04, 0, 0.4, 0, 40); return g; });
-  return { G, O, wn: 4.9, hn: 3.9, cx: 0, cy: 1.2, set(t) {
-    const c = cyc(t, 8), inn = back(ss(0, 0.1, c)), out = ss(0.9, 1, c); O.scale.setScalar(Math.max(0.001, inn * (1 - out))); O.position.x = (1 - ss(0, 0.1, c)) * -1.4 + out * 1.6;
-    pcs.forEach((g, i) => { const k = ss(0.1 + i * 0.09, 0.28 + i * 0.09, c); g.visible = k > 0; g.position.y = 0.5 + (1 - k) * 2.1; g.scale.setScalar(Math.max(0.001, ss(0, 0.2, k))); g.rotation.y = (1 - k) * -2.2; rings[i].emissiveIntensity = 1.6 * ss(0.8, 1, k); }); const sh = ss(0.5, 0.68, c); lid.rotation.x = -(1 - sh) * 1.72; lamp.emissiveIntensity = ss(0.68, 0.72, c) * (1.4 + 0.6 * Math.sin(t * 7)); O.rotation.y = -0.5 + Math.sin(t * 0.45) * 0.08;
+/* 4. built and installed: the stand goes up, the screen goes in, the finished piece takes its place, and turning it changes the screen */
+function install(scene) {
+  const G = grp(scene), O = grp(G); ground(G, 3, 0.12); const dais = grp(O); mesh(slab(3.3, 2.5, 0.12, 0.42, 0.03), M.dark, 0, 0, 0, dais); mesh(slab(3.14, 2.34, 0.02, 0.35, 0.006), M.steel, 0, 0.112, 0, dais);
+  const stand = grp(O, 0, 0.12, -0.72); [-0.8, 0.8].forEach(x => { box(stand, M.alu, 0.13, 2.3, 0.13, x, 0, 0, 0.02); box(stand, M.black, 0.26, 0.07, 0.5, x, 0, 0, 0.03); }); [0.5, 1.95].forEach(y => box(stand, M.dark, 1.5, 0.1, 0.09, 0, y, 0, 0.02));
+  const PW = 512, PH = 288, pic = canvas(PW, PH, () => { }), pn = grp(O, 0, 0, -0.58); box(pn, M.black, 2.72, 1.56, 0.12, 0, -0.78, 0, 0.05); const sc = screen(2.58, 1.45, pic); sc.position.set(0, 0, 0.068); sc.material.emissiveIntensity = 1.3; pn.add(sc);
+  const pd = grp(O, 0, 0.12, 0.62); box(pd, M.black, 0.84, 0.05, 0.56, 0, 0, 0, 0.03); box(pd, M.white, 0.96, 0.62, 0.68, 0, 0.05, 0, 0.06); box(pd, M.black, 1.02, 0.05, 0.74, 0, 0.67, 0, 0.04);
+  const pz = grp(pd, 0, 0.72, 0); mesh(slab(0.62, 0.62, 0.16, 0.11, 0.02), M.amber, 0, 0, 0, pz); const kn = grp(pz, 0, 0.16, 0), ring = glow(0); cyl(kn, M.alu, 0.185, 0.2, 0, 0, 0, 48); cyl(kn, ring, 0.189, 0.03, 0, 0.04, 0, 48); box(kn, M.black, 0.035, 0.012, 0.12, 0, 0.2, -0.1, 0.004);
+  const wire = cable(O, [[0, 0.15, 0.3], [0, 0.15, -0.12], [0.8, 0.15, -0.2], [0.8, 0.15, -0.6]], 0.026); let was = '';
+  const show = (on, v) => { const x = pic.x; x.globalAlpha = 1; x.fillStyle = '#0c0d0f'; x.fillRect(0, 0, PW, PH); if (on > 0) { x.globalAlpha = on; x.lineCap = 'round'; x.lineWidth = 20; const a = PI * 0.8, b = PI * 2.2; x.strokeStyle = '#34363c'; x.beginPath(); x.arc(150, 156, 82, a, b); x.stroke(); x.strokeStyle = AM; x.beginPath(); x.arc(150, 156, 82, a, mix(a + 0.01, b, v)); x.stroke(); x.fillStyle = INK; x.font = '600 52px Montserrat, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(Math.round(v * 100), 150, 160); for (let i = 0; i < 7; i++) { const h = 24 + 150 * cl(v * 1.25 - 0.16 * Math.abs(i - 3) + 0.12 * Math.sin(i * 2.1)); x.fillStyle = i / 6 <= v ? AM : '#6d6250'; x.fillRect(284 + i * 28, 234 - h, 18, h); } } pic.needsUpdate = true; };
+  return { G, O, wn: 4.3, hn: 4.3, cx: 0, cy: 1.32, set(t) {
+    const c = cyc(t, 8.5), out = ss(0.94, 1, c), k = (a, b) => ss(a, b, c) * (1 - out), few = x => Math.max(0.001, x); // the base stays; the rest comes and goes
+    const up = k(0.01, 0.17); stand.scale.y = few(up); stand.visible = up > 0; const p = k(0.17, 0.32); pn.visible = p > 0; pn.position.y = 1.62 + (1 - p) * 0.85; pn.scale.setScalar(few(ss(0, 0.35, p)));
+    const d = k(0.29, 0.42); pd.visible = d > 0; pd.position.z = 0.62 + (1 - d) * 0.55; pd.scale.setScalar(few(d)); const z = k(0.4, 0.54); pz.visible = z > 0; pz.position.y = 0.72 + (1 - z) * 0.95; pz.scale.setScalar(few(ss(0, 0.25, z))); pz.rotation.y = (1 - z) * -2;
+    wire.k.value = k(0.53, 0.61); wire.t.value = t * 0.6; const on = k(0.6, 0.67), v = 0.22 + 0.68 * k(0.69, 0.79) - 0.42 * k(0.83, 0.91); kn.rotation.y = -(v - 0.22) * 4.4; ring.emissiveIntensity = 1.8 * on; const n = on.toFixed(2) + v.toFixed(3); if (n !== was) { was = n; show(on, v); } O.rotation.y = -0.48 + Math.sin(t * 0.45) * 0.08;
   } };
 }
 
@@ -62,7 +65,7 @@ const FOV = 16, EL = 0.44; let R, sh, scene, cam, objs, making;
 async function build() {
   const e = await common(); R = e.R; sh = e; scene = new T.Scene(); scene.environment = e.env; scene.environmentIntensity = 1.25; cam = new T.PerspectiveCamera(FOV, 1, 4, 80);
   const key = new T.DirectionalLight('#fff4e2', 2.5); key.position.set(-6, 13, 9); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.03; key.shadow.radius = 3; Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -3, near: 2, far: 32 }); scene.add(key, key.target); const front = new T.DirectionalLight('#ffffff', 1.1); front.position.set(4, 4, 13); scene.add(front); const rim = new T.DirectionalLight('#ffb84d', 1.2); rim.position.set(9, 6, -9); scene.add(rim);
-  objs = []; for (const f of [assess, proto, plan, deliver]) { await breath(); const o = f(scene); join(o.O); o.set(1); objs.push(o); } await warmUp(R, scene, cam);
+  objs = []; for (const f of [assess, proto, plan, install]) { await breath(); const o = f(scene); join(o.O); o.set(1); objs.push(o); } await warmUp(R, scene, cam);
 }
 export async function mount(sec) {
   await (making = making || build()); if (!sec.isConnected) return; const li = [...sec.querySelectorAll('.hw-list li')], cv = li.map(l => { const c = document.createElement('canvas'); l.querySelector('.hw-art').append(c); return c; }), x = cv.map(c => c.getContext('2d')), at = li.map(() => 0); let W = 0, H = 0, D = 1, raf = 0, seen = false, last = 0, q = 1, slow = 0;

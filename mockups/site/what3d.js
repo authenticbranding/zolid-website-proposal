@@ -1,7 +1,7 @@
 /* Zolid website, version a: What we do in 3D.
-   The opening line is typed in the middle of the screen and goes up to its place; then dots gather into an idea, and the idea becomes a product; then a line that makes it, then the space that shows it.
+   The opening line rises word by word with the scroll; its two marked words break into dots, the dots draw the idea, and the idea becomes a product; then a line that makes it, then the space that shows it.
    Every beat of the sentence (WORK in data.js) has its own time, and picture and words read the same one: what is being said is what is being built. */
-import { PI, out, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, ui, road, wallpic, beamMat, spot, cable, ground, join, cl, ss, mix, back, rnd, common, breath, warmUp, isDisc, T } from './kit3d.js?v=39';
+import { PI, out, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, ui, road, wallpic, beamMat, spot, cable, ground, join, cl, ss, mix, back, rnd, common, breath, warmUp, isDisc, T } from './kit3d.js?v=40';
 
 /* ---------- 1. a product: opened, filled with what it needs, closed ---------- */
 function product(scene) {
@@ -123,15 +123,15 @@ function dots(scene, idea) {
   const N = 5200, g = new T.BufferGeometry(), A = n => new T.BufferAttribute(new Float32Array(N * n), n), a = { position: A(3), sc: A(2), r: A(1) }; Object.entries(a).forEach(([k, v]) => g.setAttribute(k, v)); const P = idea(); for (let i = 0; i < N; i++) { const p = P[Math.floor(rnd() * P.length)]; a.position.setXYZ(i, ...p); a.r.setX(i, rnd()); }
   const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { morph: { value: 0 }, fade: { value: 1 }, t: { value: 0 }, u: { value: 0 }, px: { value: 1 }, id: { value: 2 }, up: { value: new T.Vector3() }, o: { value: new T.Vector3() }, ob: { value: new T.Matrix4() } },
     vertexShader: `attribute vec2 sc;attribute float r;uniform float morph,fade,t,u,px,id;uniform vec3 up,o;uniform mat4 ob;varying vec4 c;
-      void main(){float m=smoothstep(r*.55,r*.55+.45,morph);
+      void main(){float m=smoothstep(r*.5,r*.5+.5,morph);
       vec3 a=o+vec3(sc.x*u,0.,0.)+up*sc.y*u;vec3 b=(ob*vec4(position,1.)).xyz;float w=sin(m*3.1416);
-      vec3 p=mix(a,b,m)+vec3(cos(r*40.+m*5.),0.,sin(r*40.+m*5.))*w*u*130.*(.3+r)+up*w*u*70.*(r-.35);
+      vec3 p=mix(a,b,m)+vec3(cos(r*40.+m*3.),0.,sin(r*40.+m*3.))*w*u*34.*(.3+r)+up*w*u*(26.+44.*r);
       gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);float tw=.75+.25*sin(t*3.+r*50.);
-      gl_PointSize=id*px*(1.+w*.4);c=vec4(1.,.74,.28,tw*smoothstep(0.,.35,m)*fade);}`,
+      gl_PointSize=id*px*(1.+w*.4);c=vec4(1.,.74,.28,mix(1.,tw,smoothstep(0.,.3,m))*fade);}`,
     fragmentShader: 'varying vec4 c;void main(){if(c.a<.01)discard;gl_FragColor=c;\n#include <colorspace_fragment>\n}'.replace('#include <colorspace_fragment>', '') });
   const pts = new T.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 9; scene.add(pts);
-  const spread = (W, H) => { for (let i = 0; i < N; i++) a.sc.setXY(i, (rnd() - 0.5) * W, (rnd() - 0.5) * H); a.sc.needsUpdate = true; m.uniforms.id.value = W < 700 ? 1.7 : 2.3; }; // where they come from: anywhere on the screen
-  return { pts, u: m.uniforms, spread };
+  const from = (boxes, W, H) => { const A = boxes.map(b => b.w * b.h), all = A.reduce((x, y) => x + y, 0) || 1; for (let i = 0, k = 0, s = A[0]; i < N; i++) { while (k < A.length - 1 && i / N * all > s) s += A[++k]; const b = boxes[k]; a.sc.setXY(i, b.x + (rnd() - 0.5) * b.w - W / 2, H / 2 - b.y + (rnd() - 0.5) * b.h); } a.sc.needsUpdate = true; m.uniforms.id.value = W < 700 ? 1.7 : 2.3; }; // where they come from: the marked words
+  return { pts, u: m.uniforms, from };
 }
 
 /* ---------- the stage ---------- */
@@ -152,41 +152,45 @@ async function build() {
 const typed = el => { const s = el.dataset.t || (el.dataset.t = el.textContent); el.innerHTML = '<span></span><span class="cur"></span><span class="rest"></span>'; const [a, b, c] = el.children; let was = -1; return k => { const n = Math.round(k * s.length); if (n === was) return; was = n; const run = n > 0 && n < s.length; a.textContent = s.slice(0, n); b.textContent = run ? s[n] : ''; c.textContent = s.slice(run ? n + 1 : n); }; };
 
 /* the lengths of the scroll, in units: the opening line, each category, the moment it stays finished, the change to the next one, the three together and the time to read them */
-const INTRO = 2.5, LEN = [2.6, 2.4, 2.8], STAY = 0.45, GAP = 0.5, JOIN = 0.8, REST = 1.7, SMALL = 0.9, TRIO = 0.7;
+/* COME is how much of it happens while the section is still arriving */
+const COME = 1, INTRO = 2.4, LEN = [2.6, 2.4, 2.8], STAY = 0.45, GAP = 0.5, JOIN = 0.9, REST = 1.7, SMALL = 0.9, TRIO = 0.7;
 /* a fast flick of the wheel does not make the scene fly: it plays at most PACE units a second, more only when it is left far behind */
+const LEAVE = 1.65, drift = u => 0.1 - 0.07 * (u + COME); // when the line goes, and how it moves with the scroll until then (in screens)
 const PACE = 1.9, pace = (d, m) => Math.max(-m, Math.min(m, d));
 let making; export async function mount(sec, fail) {
   if (sec.busy) return; sec.busy = true; const near = () => { const b = sec.getBoundingClientRect(); return b.top < innerHeight * 1.15 && b.bottom > -innerHeight * 0.15; };
-  if (!ready) await (making = making || build().finally(() => making = null)); if (!sec.isConnected) return; const $ = (q, r = sec) => r.querySelector(q), $$ = (q, r = sec) => [...r.querySelectorAll(q)], pin = $('.pin'), run = $('.run'), cv = R.domElement; $('.w3-cv').replaceChildren(cv); sec.fail = fail; host = sec;
-  const words = $$('.wd-lead [data-ty]'), long = words.reduce((a, w) => a + w.textContent.length, 0); let sum = 0; const lead = words.map(w => { const f = typed(w), a = sum, b = sum += w.textContent.length; return k => { f(cl((k * long - a) / (b - a))); if (w.className) w.classList.toggle('lit', k * long > b + 3); }; }), nar = $$('.w3-nar'), names = nar.map(n => typed($('b', n))), says = nar.map(n => $$('p span', n).map(s => [typed(s), s])), hd = $('.wd-hd'), list = $('.w3-list'), W8 = WORK.map(w => { const t = w.s.reduce((a, x) => a + x[1], 0); let c = 0; return w.s.map(x => { const o = [c / t, (c + x[1]) / t]; c += x[1]; return o; }); });
-  let mid = 0, W = 0, H = 0, D = 1, q = 1, k = 1, phone = false, stage, slots, S, tot, p = -1, born = 0, t0 = performance.now(), last = t0, idle = [0, 0, 0], slow = 0, raf = 0, seen = false, busy = 0;
+  if (!ready) await (making = making || build().finally(() => making = null)); if (!sec.isConnected) return; const $ = (q, r = sec) => r.querySelector(q), $$ = (q, r = sec) => [...r.querySelectorAll(q)], pin = $('.pin'), run = $('.run'), cv = R.domElement, place = $('.w3-cv'); sec.fail = fail; host = sec;
+  const words = $$('.wd-hd .up'), marks = $$('.wd-hd .hl'), nar = $$('.w3-nar'), names = nar.map(n => typed($('b', n))), says = nar.map(n => $$('p span', n).map(s => [typed(s), s])), hd = $('.wd-hd'), list = $('.w3-list'), W8 = WORK.map(w => { const t = w.s.reduce((a, x) => a + x[1], 0); let c = 0; return w.s.map(x => { const o = [c / t, (c + x[1]) / t]; c += x[1]; return o; }); });
+  /* the first screen has the canvas while it can be seen */
+  const first = document.querySelector('.hx.live .hx-box'), free = () => !first || first.getBoundingClientRect().bottom < 0, claim = () => { sh.by = 'what'; if (cv.parentNode !== place) place.replaceChildren(cv); R.setPixelRatio(D); R.setSize(W, H, false); };
+  let mid = 0, W = 0, H = 0, D = 1, q = 1, k = 1, phone = false, stage, slots, S, tot, u = null, t0 = performance.now(), last = t0, idle = [0, 0, 0], slow = 0, raf = 0, seen = false, busy = 0;
   const px = r => { const b = pin.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, w: r.width, h: r.height, t: r.top - b.top }; };
   function size() {
-    if (!pin.isConnected || !pin.clientWidth || !pin.clientHeight) return; const nw = pin.clientWidth, nh = pin.clientHeight; phone = matchMedia('(max-width: 48rem)').matches; W = nw; H = nh; D = Math.min(devicePixelRatio || 1, phone ? 2 : 1.75) * q; R.setPixelRatio(D); R.setSize(W, H, false); sh.by = 'what'; cam.aspect = W / H; cam.updateProjectionMatrix(); k = H / (2 * FAR * Math.tan(FOV * PI / 360));
-    const ht = hd.style.transform; hd.style.transform = ''; stage = px($('.w3-stage').getBoundingClientRect()); const hb = px(hd.getBoundingClientRect()); hd.style.transform = ht; stage.top = hb.t; slots = $$('.w3-slot').map(s => px(s.getBoundingClientRect()));
+    if (!pin.isConnected || !pin.clientWidth || !pin.clientHeight) return; const nw = pin.clientWidth, nh = pin.clientHeight; phone = matchMedia('(max-width: 48rem)').matches; W = nw; H = nh; D = Math.min(devicePixelRatio || 1, phone ? 2 : 1.75) * q; if (sh.by === 'what') claim(); cam.aspect = W / H; cam.updateProjectionMatrix(); k = H / (2 * FAR * Math.tan(FOV * PI / 360));
+    const ht = hd.style.transform; hd.style.transform = ''; words.forEach(w => { w.style.transform = ''; w.k = -1; }); stage = px($('.w3-stage').getBoundingClientRect()); const hb = px(hd.getBoundingClientRect()); mid = H * 0.5 - hb.y; pts.from(marks.map(m => { const b = px(m.getBoundingClientRect()); b.y += mid + drift(LEAVE) * H; return b; }), W, H); hd.style.transform = ht; pin.style.setProperty('--hd', hb.h + 'px'); slots = $$('.w3-slot').map(s => px(s.getBoundingClientRect()));
     S = []; let c = INTRO; LEN.forEach((l, i) => { S.push(c); c += l + STAY + (i < 2 ? GAP : 0); }); tot = c + (phone ? 0.25 : JOIN + REST);
     const wx = W / k / 2 + 1.5, wy = H / k / 2 + 2, sc = key.shadow.camera; Object.assign(sc, { left: -Math.min(wx, 11), right: Math.min(wx, 11), top: wy, bottom: -wy, near: 2, far: 45 }); sc.updateProjectionMatrix(); const ms = phone ? 1024 : 2048; if (key.shadow.mapSize.x !== ms) { key.shadow.mapSize.set(ms, ms); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } }
-    pts.spread(W, H); mid = H * 0.5 - hb.y;
   }
   const lay = (o, x, y, s) => { o.G.position.set((x - W / 2) / k, 0, 0).addScaledVector(UP, (H / 2 - y) / k); o.G.scale.setScalar(s / k); o.k2 = (s / k) ** 2; };
   function draw(t, dt) {
-    if (sh.by !== 'what') size();
-    const goal = run.goal === undefined ? 0 : run.goal, was = p; p = p < 0 || Math.abs(goal - p) > 0.5 ? goal : p + pace((goal - p) * (1 - Math.exp(-dt / 200)), dt / 1000 / tot * PACE * Math.max(1, Math.abs(goal - p) * tot / 1.3)); const u = p * tot, time = (t - t0) / 1000; if (Math.abs(p - was) > 1e-5) busy = t + 400;
-    if (!born && (p > 0 || pin.getBoundingClientRect().top < innerHeight * 0.4)) born = t; const c = ss(S[0] + LEN[0] + STAY, S[1], u) + ss(S[1] + LEN[1] + STAY, S[2], u), e = phone ? 0 : ss(S[2] + LEN[2] + STAY, S[2] + LEN[2] + STAY + JOIN, u);
-    const L = Math.max(cl(u / 1.3), born ? cl((t - born - 250) / 3000) : 0) * 1.08; lead.forEach(f => f(L)); hd.style.transform = `translateY(${(mid * (1 - ss(1.6, 2.25, u)) - (phone ? Math.min(1, c) * H : 0)).toFixed(1)}px)`;
-    const full = phone ? { t: stage.top, h: stage.t + stage.h - stage.top } : stage;
+    const top = pin.getBoundingClientRect().top, goal = (run.goal || 0) * tot - COME * cl(top / H), was = u; u = u === null || Math.abs(goal - u) > tot * 0.5 ? goal : u + pace((goal - u) * (1 - Math.exp(-dt / 180)), dt / 1000 * PACE * Math.max(1, Math.abs(goal - u) / 1.3)); const time = (t - t0) / 1000; if (Math.abs(u - was) > 1e-4) busy = t + 400;
+    const c = ss(S[0] + LEN[0] + STAY, S[1], u) + ss(S[1] + LEN[1] + STAY, S[2], u), end = S[2] + LEN[2] + STAY, e = phone ? 0 : ss(end, end + JOIN, u);
+    /* the opening line: up it comes, word by word; it is read; it leaves upwards and the two marks become dots. It returns above the three. */
+    const n = words.length, back3 = phone ? 0 : (u - end - 0.35) / 0.75, again = back3 > 0; hd.style.transform = again ? '' : `translateY(${(mid + drift(u) * H).toFixed(1)}px)`;
+    words.forEach((w, i) => { const f = i / n, a = again ? out((back3 - f * 0.6) / 0.4) : out((u + 0.62 - f * 0.75) / 0.42), z = again ? 0 : ss(LEAVE + f * 0.22, LEAVE + 0.3 + f * 0.22, u), v = Math.round((a - z) * 500) / 500 + (z ? 2 : 0); if (w.k === v) return; w.k = v; w.style.transform = a - z > 0.998 ? '' : `translateY(${((1 - a) * 105 - z * 105).toFixed(1)}%)`; w.style.opacity = (a * (1 - z)).toFixed(3); });
+    marks.forEach((m, i) => { const k = again ? ss(0.75 + i * 0.15, 1 + i * 0.15, back3) : ss(0.36 + i * 0.2, 0.62 + i * 0.2, u), v = !again && u > LEAVE ? 0 : k; const lit = v > 0.5 || !again && u > LEAVE; if (m.m === v && m.lit === lit) return; m.m = v; m.lit = lit; m.style.setProperty('--m', v.toFixed(3)); m.classList.toggle('lit', lit); });
     objs.forEach((o, i) => {
-      const w = (u - S[i] + (i ? 0.2 : 0)) / (LEN[i] + (i ? 0.2 : 0)), q = cl(w), far = i - c, near = Math.abs(far) < 0.98 && (i > 0 || u > 1.9) || e > 0, b = W8[i].map(([x, y]) => cl((q - x) / (y - x))); o.G.visible = near;
+      const w = (u - S[i] + (i ? 0.2 : 0)) / (LEN[i] + (i ? 0.2 : 0)), q = cl(w), far = i - c, near = Math.abs(far) < 0.98 && (i > 0 || u > LEAVE) || e > 0, b = W8[i].map(([x, y]) => cl((q - x) / (y - x))); o.G.visible = near;
       const off = phone ? Math.abs(far) : Math.abs(far) * 2.6, vis = (1 - cl(off)) * (1 - cl(e * 3)); nar[i].style.opacity = phone ? (Math.abs(far) < 0.98 ? 1 : 0) : vis.toFixed(3); nar[i].style.transform = phone ? `translateY(${(far * H).toFixed(1)}px)` : ''; nar[i].style.visibility = vis > 0.004 ? 'visible' : 'hidden';
       names[i](cl((w + 0.05) / 0.07)); says[i].forEach(([f, el], j) => { f(cl(b[j] / 0.55)); const now = b[j] > 0 && b[j] < 1 || (j === b.length - 1 && b[j] === 1); if (el.now !== now) { el.now = now; el.classList.toggle('now', now); } });
       if (!near) { if (o.off) o.off(); return; } if (q >= 1) idle[i] += dt / 1000; o.narrow = phone; o.set(b, q, time, idle[i]);
-      const st = phone && i ? full : stage, sy = st.t + st.h / 2, s0 = Math.min((st.w || stage.w) / o.wn, st.h / o.hn) * SMALL; const cyo = o.cy * Math.cos(EL);
+      const st = stage, sy = st.t + st.h / 2, s0 = Math.min((st.w || stage.w) / o.wn, st.h / o.hn) * SMALL; const cyo = o.cy * Math.cos(EL);
       let x = W / 2 + (phone ? 0 : far * W * 1.02), y = sy + (phone ? far * H + (i ? Math.max(0, st.h - s0 * o.hn) * 0.12 : 0) : 0), s = s0; if (e > 0) { const z = slots[i], s1 = Math.min(z.w / o.wn, z.h / o.hn) * [0.86, 1.16, 1.1][i] * TRIO; x = mix(x, z.x, e); y = mix(y, z.y + Math.max(0, z.h - s1 * o.hn) * 0.26, e); s = mix(s, s1, e); }
       lay(o, x, y + cyo * s, s); o.O.updateWorldMatrix(true, false);
     });
     list.style.opacity = e ? ss(0.55, 1, e).toFixed(3) : 0;
-    const U = pts.u, mo = cl((u - 1.95) / 0.95); U.morph.value = mo; U.t.value = time; U.u.value = 1 / k; U.px.value = D; U.up.value.copy(UP); U.ob.value.copy(objs[0].O.matrixWorld); const b0 = W8[0], a = cl((u - S[0]) / LEN[0]); U.fade.value = 1 - ss(b0[2][0], b0[2][1], a); pts.pts.visible = U.fade.value > 0 && mo > 0 && u < S[0] + LEN[0]; 
-    R.render(scene, cam);
+    const U = pts.u, mo = cl((u - LEAVE) / 1.05); U.morph.value = mo; U.t.value = time; U.u.value = 1 / k; U.px.value = D; U.up.value.copy(UP); U.ob.value.copy(objs[0].O.matrixWorld); const b0 = W8[0], a = cl((u - S[0]) / LEN[0]); U.fade.value = 1 - ss(b0[2][0], b0[2][1], a); pts.pts.visible = U.fade.value > 0 && mo > 0 && u < S[0] + LEN[0];
+    if (!free()) return; if (sh.by !== 'what') claim(); R.render(scene, cam);
   }
   /* everything is prepared once, before it is needed: the materials in the background, then one object per frame */
   async function warm() {

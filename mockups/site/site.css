@@ -120,9 +120,18 @@ html[data-theme="b"]:not([data-route="book"]) body:not(.scrolled):not(.menu-on) 
 .ho.hx { display: block; padding: 0; min-height: 0 !important; } .hx .pin { min-height: min(100svh, 1200px); padding-block: calc(var(--nav-h) + var(--space-md)) var(--space-lg); }
 .hx .hx-box { width: min(124%, (100svh - 124px) * 1.12); aspect-ratio: 1.12; margin-block: 0; } .hx .cabin { justify-items: end; } .hx-box { margin-right: -4%; }
 .hx .hx-box img, .hx .hx-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: none; opacity: 1; }
-.hx .hx-draw { display: none; } .hx.live .hx-done { display: none; } .hx.live .hx-draw { display: block; animation: hx-draw 1100ms var(--ease-out) both; } .hx-box.on .hx-draw { visibility: hidden; }
-.hx .hx-box canvas { -webkit-mask: linear-gradient(black 93%, transparent); mask: linear-gradient(black 93%, transparent); }
-@keyframes hx-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+/* its opening: the drawing is traced from top to bottom, then a line of light goes down and leaves metal behind it. Each picture sits in a window that slides one way
+   while the picture slides the other, so only transforms move: it stays smooth while the 3D is being prepared. The canvas then fades in over the same image. */
+.hx-w, .hx-line { display: none; } .hx.live .hx-done { display: none; } .hx.live .hx-w { display: block; position: absolute; inset: 0; overflow: hidden; } .hx.live .hx-box { -webkit-mask: linear-gradient(black 93%, transparent); mask: linear-gradient(black 93%, transparent); }
+.hx-w, .hx-w2 img { will-change: transform; } .hx-w { transform: translateY(-100%); } .hx.live .hx-w img { transform: translateY(100%); }
+.hx-box.hx-go .hx-w1 { animation: hx-a 900ms var(--ease-in-out) both, hx-c 1500ms var(--ease-in-out) 1150ms forwards; } .hx.live .hx-box.hx-go .hx-w1 img { animation: hx-b 900ms var(--ease-in-out) both, hx-d 1500ms var(--ease-in-out) 1150ms forwards; }
+.hx-box.hx-go .hx-w2 { animation: hx-a 1500ms var(--ease-in-out) 1150ms both; } .hx.live .hx-box.hx-go .hx-w2 img { animation: hx-b 1500ms var(--ease-in-out) 1150ms both; }
+.hx.live .hx-line { display: block; position: absolute; inset: 0; transform: translateY(-100%); opacity: 0; } .hx-line::after { content: ""; position: absolute; inset: auto 4% 0; height: 2px; background: linear-gradient(90deg, transparent, var(--color-accent) 22%, var(--color-accent) 78%, transparent); }
+.hx.live .hx-box.hx-go .hx-line { animation: hx-a 1500ms var(--ease-in-out) 1150ms both, hx-l 1500ms linear 1150ms both; }
+@keyframes hx-a { from { transform: translateY(-100%); } to { transform: none; } } @keyframes hx-b { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes hx-c { from { transform: none; } to { transform: translateY(100%); } } @keyframes hx-d { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes hx-l { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+.hx .hx-box canvas { opacity: 0; } .hx .hx-box.on canvas { opacity: 1; transition: opacity 260ms linear; } .hx.live .hx-box.on .hx-w { visibility: hidden; transition: visibility 0s 300ms; }
 .hx.live .run { height: 260svh; } .hx.live .pin { min-height: 100svh; }
 
 /* the cabin: a transparent film on the page's own black, so it has no edge. The film keeps clear space around the cabin, so its box runs a little wider than the column. */
@@ -192,10 +201,10 @@ html[data-theme="b"]:not([data-route="book"]) body:not(.scrolled):not(.menu-on) 
 /* What we do, version a. Without 3D: the three side by side, each with its picture */
 .w3 .run { height: auto; } .w3:not(.live) .pin { top: 0 !important; } .w3 .pin { position: relative; min-height: 0; padding-block: var(--section-gap); }
 .w3 .wd-lead { max-width: 46rem; } .w3 .wd-lead { color: var(--color-ink); }
-/* the two words that matter, marked as with a highlighter once they are written */
-.wd-lead .ln { display: block; }
-.wd-lead .hl { font-weight: inherit; padding: 0.04em 0.22em 0.08em; margin-inline: -0.06em; border-radius: 3px; background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat 0 0 / 100% 100%; color: var(--color-accent-ink); }
-.w3.live .wd-lead .hl { background-size: 0% 100%; color: inherit; transition: background-size 620ms var(--ease-in-out), color 320ms var(--ease-out) 160ms; } .w3.live .wd-lead .hl.lit { background-size: 100% 100%; color: var(--color-accent-ink); }
+/* each word comes up through its own window; the two that matter are marked as with a highlighter */
+.mk { display: inline-block; vertical-align: top; } .up { display: inline-block; } .w3.live .mk { overflow: clip; padding-block: 0.09em; margin-block: -0.09em; } .w3.live .up { will-change: transform; }
+.wd-lead .hl { position: relative; z-index: 0; margin-inline: -0.1em; padding: 0 0.2em; border-radius: 3px; color: var(--color-accent-ink); } .wd-lead .hl::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-accent); transform: scaleX(var(--m, 1)); transform-origin: 0 50%; }
+.w3.live .wd-lead .hl { --m: 0; color: inherit; transition: color 220ms var(--ease-out); } .w3.live .wd-lead .hl.lit { color: var(--color-accent-ink); }
 .w3-in { position: relative; text-align: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 .w3-cv, .w3-nars, .w3-stage { display: none; }
 .w3-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(var(--space-lg), 4vw, var(--space-2xl)); row-gap: var(--space-2xl); }
@@ -208,15 +217,15 @@ body.holding .totop { opacity: 0; visibility: hidden; }
 /* with 3D: the section holds, the scene is behind the words, and each sentence is written while it happens */
 .w3.live .run { height: 1100svh; } .w3.live .pin { position: sticky; height: 100svh; padding-block: calc(var(--nav-h) + var(--space-md)) clamp(var(--space-md), 4svh, var(--space-2xl)); overflow: clip; align-items: stretch; }
 .w3.live .w3-cv { display: block; position: absolute; inset: 0; } .w3-cv canvas { width: 100%; height: 100%; display: block; }
-.w3.live .w3-in { grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; }
-.w3.live .w3-stage { display: block; grid-area: 2 / 1; margin-block: var(--space-xs); }
-.w3.live .w3-nars { display: grid; grid-area: 3 / 1; }
+.w3.live .w3-in { grid-template-rows: minmax(0, 53svh) auto; align-content: center; gap: 0; } .w3.live .wd-hd { position: absolute; inset: 0 0 auto; padding-inline: inherit; z-index: 2; }
+.w3.live .w3-stage { display: block; grid-area: 1 / 1; margin-bottom: var(--space-sm); }
+.w3.live .w3-nars { display: grid; grid-area: 2 / 1; }
 .w3-nar { grid-area: 1 / 1; visibility: hidden; display: grid; align-content: start; justify-items: center; gap: var(--space-xs); }
 .w3-nar b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.625rem, min(2.35vw, 4.4svh), 2.5rem); line-height: 1.15; letter-spacing: -0.025em; }
 .w3-nar p { font-size: clamp(1.0625rem, min(1.5vw, 2.8svh), 1.5rem); line-height: 1.45; font-weight: 500; letter-spacing: -0.012em; max-width: 40em; text-wrap: balance; }
 .w3-nar p > span { color: var(--color-muted); transition: color 320ms var(--ease-out); } .w3-nar p > .now { color: var(--color-ink); }
 .w3 .rest { opacity: 0; } .w3 .cur { background: var(--color-accent); color: transparent; border-radius: 1px; }
-.w3.live .w3-list { grid-area: 2 / 1 / 4 / 2; opacity: 0; row-gap: 0; grid-template-rows: minmax(0, 36svh) auto auto; align-content: center; } .w3.live .w3-slot img { display: none; }
+.w3.live .w3-list { position: absolute; inset: calc(var(--hd, 8rem) + var(--space-md)) 0 0; padding-inline: inherit; opacity: 0; row-gap: 0; grid-template-rows: minmax(0, 36svh) auto auto; align-content: center; } .w3.live .w3-slot img { display: none; }
 /* ---------- where we work: the map across the page ---------- */
 .wm { overflow: clip; }
 .wm { position: relative; }

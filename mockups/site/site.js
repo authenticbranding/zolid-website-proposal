@@ -90,18 +90,19 @@ const heroText = () => `<div class="ho-tx">
 /* version a: a retractable screen mount in 3D (hero3d.js). It opens by itself, from drawing to metal, and the scroll brings the screen down. Without 3D: its picture. */
 const hero = () => HOME === 'a' ? `<section class="ho hx${can3d() ? ' live' : ''}" data-enter aria-labelledby="h-hero"><div class="run" data-run="hero"><div class="pin"><div class="container ho-in">
     ${heroText()}
-    <figure class="cabin"><a class="cabin-a" href="#projects/retractable-led-screen-mount" aria-label="Retractable LED Screen Mount: view the project"><span class="stagebox hx-box" role="img" aria-label="A steel mast whose folding arms bring a large LED screen down and turn it towards the visitor"><img class="hx-draw" src="${IMG}hero-draw.webp?v=1" alt="" width="1344" height="1200" fetchpriority="high"><img class="hx-done" src="${IMG}hero-done.webp?v=1" alt="" width="1344" height="1200" loading="lazy"></span></a></figure>
+    <figure class="cabin"><a class="cabin-a" href="#projects/retractable-led-screen-mount" aria-label="Retractable LED Screen Mount: view the project"><span class="stagebox hx-box" role="img" aria-label="A steel mast whose folding arms bring a large LED screen down and turn it towards the visitor"><span class="hx-w hx-w1"><img src="${IMG}hero-draw.webp?v=1" alt="" width="1344" height="1200" fetchpriority="high"></span><span class="hx-w hx-w2"><img src="${IMG}hero-metal.webp?v=1" alt="" width="1344" height="1200" fetchpriority="high"></span><i class="hx-line"></i><img class="hx-done" src="${IMG}hero-done.webp?v=1" alt="" width="1344" height="1200" loading="lazy"></span></a></figure>
   </div></div></div></section>` : `<section class="ho" data-enter aria-labelledby="h-hero">
   <div class="container ho-in">
     ${heroText()}
     ${cabin(SIM)}
   </div>
 </section>`;
-/* it is fetched at once and starts when its drawing has been traced (hx-draw in the css); the other 3D sections wait until it has opened */
+/* the pictures start as soon as they have arrived; the 3D is prepared meanwhile and takes over when they have finished. The other 3D sections wait for it. */
 let opened = Promise.resolve();
 function hero3d() {
   const s = $('.hx.live'); if (!s) { opened = Promise.resolve(); return; } const drop = () => { if (!s.isConnected) return; s.classList.remove('live'); pins(); drive(); };
-  opened = Promise.all([import('./hero3d.js?v=' + REV), new Promise(r => setTimeout(r, 1150))]).then(([m]) => s.isConnected && m.mount(s, drop)).catch(e => { console.warn(e); drop(); });
+  const box = $('.hx-box', s), shown = Promise.all($$('.hx-w img', box).map(x => x.decode().catch(() => { }))).then(() => new Promise(r => { box.classList.add('hx-go'); setTimeout(r, scrollY > innerHeight ? 0 : 2750); }));
+  opened = import('./hero3d.js?v=' + REV).then(m => s.isConnected && m.mount(s, drop, shown)).catch(e => { console.warn(e); drop(); });
 }
 /* version a: the experience in four figures, on their own right under the first screen */
 const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div class="container"><dl class="reels wm-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl></div></section>`;
@@ -111,8 +112,10 @@ const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div cl
    b: How we work, the client's five stages; each layer plays alone in the centre with its note, and the object closes again. */
 const REV = (document.currentScript.src.split('v=')[1] || '0'), LIVE = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 30.01rem)');
 const can3d = () => LIVE.matches && !!document.getElementById('relief') && !document.documentElement.classList.contains('no3d');
+const LEAD = 'We listen and understand what you need, then develop, engineer and build custom products, equipment and interactive spaces.';
+const rise = (s, hl = []) => `<span class="sr">${s}</span><span aria-hidden="true">${s.split(' ').map(w => `<span class="mk"><span class="up${hl.includes(w) ? ' hl' : ''}">${w}</span></span>`).join(' ')}</span>`; // each word in a window, to come up through it
 const what = () => HOME === 'a' ? `<section class="wd w3${can3d() ? ' live' : ''}" id="what" aria-labelledby="h-what"><div class="run" data-run="work"><div class="pin"><div class="w3-cv" aria-hidden="true"></div><div class="container w3-in">
-    <div class="wd-hd"><h2 id="h-what">What we do</h2><p class="wd-lead"><span class="sr">We listen to you and understand what you need. Then we develop, engineer and build it.</span><span aria-hidden="true"><span data-ty>We </span><b class="hl" data-ty>listen</b><span data-ty> to you and </span><b class="hl" data-ty>understand</b><span data-ty> what you need. </span><span class="ln" data-ty>Then we develop, engineer and build it.</span></span></p></div>
+    <div class="wd-hd"><h2 id="h-what">${rise('What we do')}</h2><p class="wd-lead">${rise(LEAD, ['listen', 'understand'])}</p></div>
     <div class="w3-stage" aria-hidden="true"></div>
     <div class="w3-nars" aria-hidden="true">${WORK.map(w => `<div class="w3-nar"><b>${w.n}</b><p>${w.s.map(x => `<span>${x[0]}</span>`).join('')}</p></div>`).join('')}</div>
     <ul class="w3-list">${WORK.map(w => `<li><div class="w3-slot"><img src="${IMG}${w.img}.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div><h3>${w.n}</h3><p>${w.s.map(x => x[0]).join('')}</p></li>`).join('')}</ul>

@@ -65,13 +65,13 @@ const join = root => { const all = []; root.traverse(g => { if (g.isGroup) all.p
   by.forEach((ms, mat) => { if (ms.length < 2) return; const parts = ms.map(m => { m.updateMatrix(); const q = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); return q.applyMatrix4(m.matrix); }), G = new T.BufferGeometry(); [['position', 3], ['normal', 3], ['uv', 2]].forEach(([k, n]) => { const a = new Float32Array(parts.reduce((s, p) => s + p.attributes[k].array.length, 0)); let i = 0; parts.forEach(p => { a.set(p.attributes[k].array, i); i += p.attributes[k].array.length; }); G.setAttribute(k, new T.BufferAttribute(a, n)); }); ms.forEach(m => g.remove(m)); mesh(G, mat, 0, 0, 0, g); }); }); };
 
 /* words and light: a renderer, its camera's look and its lights are the same in the three scenes */
-const engine = () => { const cv = document.createElement('canvas'), R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.localClippingEnabled = true; R.debug.checkShaderErrors = false; R.setClearColor(0, 0); return R; };
+const engine = () => { const cv = document.createElement('canvas'), R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.debug.checkShaderErrors = false; R.setClearColor(0, 0); return R; };
 /* a breath between two heavy steps, so that whatever moves on the page keeps moving */
 const breath = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
-/* a scene is prepared before it is needed: its materials in the background, then a few objects per frame (their shapes and pictures go to the graphics card) */
+/* a scene is prepared before it is needed: its materials in the background, then a few objects per frame (their shapes and pictures go to the graphics card), on one point in the corner, so that whoever has the canvas is not disturbed */
 const warmUp = async (R, scene, cam, again = () => { }, n = 3) => {
-  const all = f => { const hid = []; scene.traverse(o => { if (!o.visible) { hid.push(o); o.visible = true; } }); const r = f(); hid.forEach(o => o.visible = false); return r; }, list = []; scene.traverse(o => { if (o.material && o.geometry) list.push(o); }); const mask = list.map(o => o.layers.mask), done = all(() => R.compileAsync(scene, cam)); again(); await done;
-  for (let i = 0; i < list.length; i += n) { await breath(); list.forEach((o, k) => o.layers.mask = k >= i && k < i + n ? 1 : 0); all(() => R.render(scene, cam)); list.forEach((o, k) => o.layers.mask = mask[k]); again(); }
+  const all = f => { const hid = []; scene.traverse(o => { if (!o.visible) { hid.push(o); o.visible = true; } }); const r = f(); hid.forEach(o => o.visible = false); return r; }, list = [], vp = new T.Vector4(); scene.traverse(o => { if (o.material && o.geometry) list.push(o); }); const mask = list.map(o => o.layers.mask), done = all(() => R.compileAsync(scene, cam)); again(); await done;
+  for (let i = 0; i < list.length; i += n) { await breath(); list.forEach((o, k) => o.layers.mask = k >= i && k < i + n ? 1 : 0); R.getViewport(vp); R.setScissor(0, 0, 1, 1); R.setScissorTest(true); R.setViewport(0, 0, 1, 1); all(() => R.render(scene, cam)); R.setScissorTest(false); R.setViewport(vp); list.forEach((o, k) => o.layers.mask = mask[k]); again(); }
 };
 const isDisc = m => m && m.map === DISC;
 
@@ -86,7 +86,7 @@ export async function studio(R) {
 }
 export const bake = R => { const t = softboxes(R), w = t.width, h = t.height, o = new Uint16Array(w * h * 4); R.readRenderTargetPixels(t, 0, 0, w, h, o); return { w, h, d: [...o].map(v => +T.DataUtils.fromHalfFloat(v).toPrecision(5)) }; };
 
-/* What we do and How we work are never on the screen together: they share one renderer. Whoever comes back sets its size again. */
+/* The three scenes are never on the screen together: they share one renderer, so the materials are prepared once. `by` says who has it; whoever comes back takes the canvas and sets its size again. */
 let shared; const common = () => shared = shared || (async () => { const R = engine(); await breath(); return { R, env: await studio(R) }; })();
 
 export { PI, out, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, ui, road, wallpic, beamMat, spot, cable, ground, join, cl, ss, mix, back, rnd, INK, engine, common, breath, warmUp, isDisc, T };
