@@ -283,9 +283,9 @@ const HOME = document.documentElement.dataset.home === 'b' ? 'b' : 'a';
 
 /* What we do, version a. Each sentence is told in beats: the words and how long they last. The 3D scene (what3d.js) reads the same beats, so picture and words go together. */
 const WORK = [
-  { n: 'Custom products', img: 'what-1', s: [['We take your idea,', 0.8], [' or a product you already have,', 1.1], [' and develop everything it needs:', 0.9], [' mechanics,', 1.2], [' electronics,', 1.1], [' software', 1.2], [' and manufacturing.', 1.7]] },
-  { n: 'Custom equipment', img: 'what-2', s: [['When nothing on the market does the job,', 1], [' we engineer and manufacture', 1.2], [' equipment that does,', 1.1], [' with the electronics', 1], [' and software', 0.8], [' to control it.', 3]] },
-  { n: 'Interactive spaces', img: 'what-3', s: [['We build showrooms,', 1.1], [' displays', 0.9], [' and simulators,', 0.9], [' and develop the software and electronics', 1.1], [' that let people control', 1.7], [' the screens,', 0.8], [' lights', 0.8], [' and moving parts.', 1.4]] }
+  { n: 'Custom products', img: 'what-1', s: [['We start from your idea,', 0.9], [' or a product you already have,', 1.1], [' and develop every part of it:', 0.9], [' the mechanism,', 1.2], [' the circuits,', 1.1], [' the screen', 1.2], [' and the housing.', 1.6]] },
+  { n: 'Custom equipment', img: 'what-2', s: [['When nothing on the market does the job,', 1], [' we build the equipment that does,', 1.3], [' automate it,', 1], [' wire it,', 0.9], [' program it', 0.8], [' and test it until it runs on its own.', 3]] },
+  { n: 'Interactive spaces', img: 'what-3', s: [['We build showrooms,', 1.1], [' displays', 0.9], [' and simulators', 0.9], [' with controls anyone can use.', 1.1], [' One touch changes', 1.7], [' the screens,', 0.8], [' the lights', 0.8], [' and everything that moves.', 1.4]] }
 ];
 /* How we work, version b: the client's five stages, one per layer of the object: title, one sentence, the plate that stands for it (draw.js) */
 const ACTS = [

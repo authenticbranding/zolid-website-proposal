@@ -82,16 +82,27 @@ const REEL = [...'01234567890123456789'].join('<br>');
 const fact = ([n, t], i) => `<div style="--i:${i}"><dt>${t}</dt><dd><span class="sr">${n}</span><span aria-hidden="true">${[...n].map((c, k) => /\d/.test(c) ? `<span class="dg" style="--k:${k};--to:${10 + +c}"><b>${c}</b><i><em>${REEL}</em></i></span>` : c).join('')}</span></dd></div>`;
 /* they roll each time they come back into view, so the movement is not lost to whoever was reading above */
 const rolls = () => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= 0.6) e.target.classList.add('rolled'); else if (!e.isIntersecting) e.target.classList.remove('rolled'); }), { threshold: [0, 0.6] }); $$('.reels').forEach(x => o.observe(x)); };
-const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
-  <div class="container ho-in">
-    <div class="ho-tx">
+const heroText = () => `<div class="ho-tx">
       <h1 id="h-hero">When standard solutions don’t work, we develop and build what does.</h1>
       <p class="lead">${HOME === 'a' ? 'We turn your idea or technical challenge into a working product, built to your specifications and ready to use.' : 'We create products tailored to your needs and specifications to bring your ideas and dreams to life.'}</p>
       <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#home?at=selected', 'Explore our projects', 'ghost', DOWN)}</div>
-    </div>
+    </div>`;
+/* version a: a retractable screen mount in 3D (hero3d.js). It opens by itself, from drawing to metal, and the scroll brings the screen down. Without 3D: its picture. */
+const hero = () => HOME === 'a' ? `<section class="ho hx${can3d() ? ' live' : ''}" data-enter aria-labelledby="h-hero"><div class="run" data-run="hero"><div class="pin"><div class="container ho-in">
+    ${heroText()}
+    <figure class="cabin"><a class="cabin-a" href="#projects/retractable-led-screen-mount" aria-label="Retractable LED Screen Mount: view the project"><span class="stagebox hx-box" role="img" aria-label="A steel mast whose folding arms bring a large LED screen down and turn it towards the visitor"><img class="hx-draw" src="${IMG}hero-draw.webp?v=1" alt="" width="1344" height="1200" fetchpriority="high"><img class="hx-done" src="${IMG}hero-done.webp?v=1" alt="" width="1344" height="1200" loading="lazy"></span></a></figure>
+  </div></div></div></section>` : `<section class="ho" data-enter aria-labelledby="h-hero">
+  <div class="container ho-in">
+    ${heroText()}
     ${cabin(SIM)}
   </div>
 </section>`;
+/* it is fetched at once and starts when its drawing has been traced (hx-draw in the css); the other 3D sections wait until it has opened */
+let opened = Promise.resolve();
+function hero3d() {
+  const s = $('.hx.live'); if (!s) { opened = Promise.resolve(); return; } const drop = () => { if (!s.isConnected) return; s.classList.remove('live'); pins(); drive(); };
+  opened = Promise.all([import('./hero3d.js?v=' + REV), new Promise(r => setTimeout(r, 1150))]).then(([m]) => s.isConnected && m.mount(s, drop)).catch(e => { console.warn(e); drop(); });
+}
 /* version a: the experience in four figures, on their own right under the first screen */
 const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div class="container"><dl class="reels wm-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl></div></section>`;
 
@@ -101,7 +112,7 @@ const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div cl
 const REV = (document.currentScript.src.split('v=')[1] || '0'), LIVE = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 30.01rem)');
 const can3d = () => LIVE.matches && !!document.getElementById('relief') && !document.documentElement.classList.contains('no3d');
 const what = () => HOME === 'a' ? `<section class="wd w3${can3d() ? ' live' : ''}" id="what" aria-labelledby="h-what"><div class="run" data-run="work"><div class="pin"><div class="w3-cv" aria-hidden="true"></div><div class="container w3-in">
-    <div class="wd-hd"><h2 id="h-what">What we do</h2><p class="wd-lead"><span class="sr">We listen to what you need, then develop, engineer and build custom products, equipment and interactive spaces.</span><span aria-hidden="true"><b data-ty>We listen to what you need,</b><span data-ty> then develop, engineer and build custom products, equipment and interactive spaces.</span></span></p></div>
+    <div class="wd-hd"><h2 id="h-what">What we do</h2><p class="wd-lead"><span class="sr">We listen to you and understand what you need. Then we develop, engineer and build it.</span><span aria-hidden="true"><span data-ty>We </span><b class="hl" data-ty>listen</b><span data-ty> to you and </span><b class="hl" data-ty>understand</b><span data-ty> what you need. </span><span class="ln" data-ty>Then we develop, engineer and build it.</span></span></p></div>
     <div class="w3-stage" aria-hidden="true"></div>
     <div class="w3-nars" aria-hidden="true">${WORK.map(w => `<div class="w3-nar"><b>${w.n}</b><p>${w.s.map(x => `<span>${x[0]}</span>`).join('')}</p></div>`).join('')}</div>
     <ul class="w3-list">${WORK.map(w => `<li><div class="w3-slot"><img src="${IMG}${w.img}.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div><h3>${w.n}</h3><p>${w.s.map(x => x[0]).join('')}</p></li>`).join('')}</ul>
@@ -117,9 +128,15 @@ const what = () => HOME === 'a' ? `<section class="wd w3${can3d() ? ' live' : ''
 /* the 3D is fetched when the section is two screens away; if it cannot run, the section goes back to its pictures */
 function work3d() {
   const s = $('.w3.live'); if (!s) return; const drop = () => { if (!s.isConnected) return; s.classList.remove('live'); pins(); drive(); };
-  new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); new Promise(r => { setTimeout(r, 2600); new IntersectionObserver(es => es.some(e => e.isIntersecting) && r(), { rootMargin: '30% 0px' }).observe(s); }).then(() => import('./what3d.js?v=' + REV)).then(m => s.isConnected && m.mount(s, drop)).catch(e => { console.warn(e); drop(); }); }, { rootMargin: '200% 0px' }).observe(s);
+  new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); new Promise(r => { opened.then(() => setTimeout(r, 300)); new IntersectionObserver(es => es.some(e => e.isIntersecting) && r(), { rootMargin: '30% 0px' }).observe(s); }).then(() => import('./what3d.js?v=' + REV)).then(m => s.isConnected && m.mount(s, drop)).catch(e => { console.warn(e); drop(); }); }, { rootMargin: '200% 0px' }).observe(s);
 }
-LIVE.addEventListener('change', () => { const s = $('.w3'); if (!s) return; if (!can3d()) s.classList.remove('live'); else if (!s.classList.contains('live')) { s.classList.add('live'); if (!s.w3) work3d(); } pins(); drive(); });
+LIVE.addEventListener('change', () => { const h = $('.hx'); if (h) { h.classList.toggle('live', can3d()); if (can3d() && !h.hx) hero3d(); } const s = $('.w3'); if (!s) { pins(); drive(); return; } if (!can3d()) s.classList.remove('live'); else if (!s.classList.contains('live')) { s.classList.add('live'); if (!s.w3) work3d(); } pins(); drive(); });
+
+/* the four steps of How we work, also in 3D; without it their drawings stay */
+function how3d() {
+  const s = $('.hw'); if (!s || !can3d()) return;
+  new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); opened.then(() => import('./how3d.js?v=' + REV)).then(m => s.isConnected && can3d() && m.mount(s)).catch(e => console.warn(e)); }, { rootMargin: '200% 0px' }).observe(s);
+}
 
 /* where the projects have been: the countries, and nothing else, on a map the width of the page */
 const WEST = PLACES.map((p, i) => [p[1], i]).sort((a, b) => a[0] - b[0]).map(p => p[1]); // the order in which they are counted: from west to east
@@ -394,7 +411,7 @@ function render() {
   $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', p ? 'true' : 'page') : a.removeAttribute('aria-current'));
   menu(false);
   if (key === 'book') { bstep = 0; booking = {}; bookDraw(); }
-  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rolls(); rails(); pins(); drive(); work3d();
+  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rolls(); rails(); pins(); drive(); hero3d(); work3d(); how3d();
   const xp = $('[data-xp]'); if (xp) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); countSpeed(xp); } }, { threshold: 0.4 }).observe($('.xp-pic', xp));
   if (!(r.at && land(r.at))) { scrollTo({ top: 0, behavior: 'instant' }); if (!first) view.focus({ preventScroll: true }); }
 }
@@ -480,17 +497,19 @@ function count() {
   if (v.goal > v.k && !counting) { clearTimeout(v.rest); const step = () => { if (!v.isConnected) { counting = 0; return; } if (v.k >= v.goal) { counting = 0; v.rest = setTimeout(() => { v.goal = pts.length; count(); }, 900); return; } pts[v.k].classList.add('in'); v.k++; if (out) out.textContent = v.k; if (v.k === pts.length) v.dataset.done = 1; counting = setTimeout(step, wide ? 80 : 170); }; counting = setTimeout(step, 120); }
 }
 function drive() {
-  count();
+  count(); let hold = false; // while a scene is held, nothing floats over it
   runs.forEach(r => {
     const way = r.el.offsetHeight - r.pin.offsetHeight, holds = way > 40, p = held(r);
     if (r.kind === 'why') {
       const k = Math.min(WHY.length - 1, Math.floor(p * WHY.length)); r.el.style.setProperty('--p', holds ? (p * WHY.length - k).toFixed(3) : 1);
       if (r.k === k && r.h === holds) return; r.k = k; r.h = holds;
       $$('[data-i]', r.el).forEach((li, i) => { li.classList.toggle('on', !holds || i === k); li.classList.toggle('past', holds && i < k); $('button', li).setAttribute('aria-expanded', !holds || i === k); });
-    } else if (r.kind === 'work') { r.el.goal = p; const b = r.el.getBoundingClientRect(); document.body.classList.toggle('holding', holds && b.top < innerHeight / 2 && b.bottom > innerHeight * 0.6); }
+    } else if (r.kind === 'hero') { r.el.goal = p; hold = hold || holds && p > 0 && p < 1; }
+    else if (r.kind === 'work') { r.el.goal = p; const b = r.el.getBoundingClientRect(); hold = hold || holds && b.top < innerHeight / 2 && b.bottom > innerHeight * 0.6; }
     else if (r.kind === 'how') deal(r, p, holds);
     else plates(r, p, holds);
   });
+  document.body.classList.toggle('holding', hold);
   const w = $('[data-world]'); if (w) { const b = w.getBoundingClientRect(), map = w.firstElementChild, extra = map.offsetWidth - w.clientWidth; map.style.setProperty('--x', extra > 4 ? (-extra * clamp01((innerHeight * 0.74 - b.top) / (innerHeight * 0.44))).toFixed(1) + 'px' : '0px'); }
 }
 /* the plates: closed, then one at a time, then closed again. OPENS and SHUTS are the lengths before the first plate and after the last, in plates. */

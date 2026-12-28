@@ -1,69 +1,7 @@
 /* Zolid website, version a: What we do in 3D.
-   The dots spell "We listen to what you need", gather into an idea, and the idea becomes a product; then a line that makes it, then the space that shows it.
+   The opening line is typed in the middle of the screen and goes up to its place; then dots gather into an idea, and the idea becomes a product; then a line that makes it, then the space that shows it.
    Every beat of the sentence (WORK in data.js) has its own time, and picture and words read the same one: what is being said is what is being built. */
-import * as T from './vendor/three.module.min.js';
-
-const PI = Math.PI, cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
-const out = x => 1 - Math.pow(1 - cl(x), 3), back = x => { x = cl(x) - 1; return 1 + 2.2 * x * x * x + 1.2 * x * x; };
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-/* ---------- materials ---------- */
-const std = (color, metalness, roughness, o) => new T.MeshStandardMaterial({ color, metalness, roughness, ...o });
-const M = {
-  alu: std('#c4c6c9', 0.95, 0.3), steel: std('#8d9094', 0.95, 0.36), dark: std('#3a3c40', 0.7, 0.42), black: std('#1a1b1e', 0.35, 0.55), rubber: std('#1b1c1f', 0, 0.9),
-  amber: std('#f0a21c', 0.62, 0.32), paint: std('#f2a51e', 0.12, 0.38), white: std('#e9e6df', 0.04, 0.5), old: std('#8b887f', 0.05, 0.78), gold: std('#f6bd55', 1, 0.28),
-  glass: new T.MeshPhysicalMaterial({ color: '#0b0c0f', metalness: 0.1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 }),
-  wall: std('#5a5c61', 0.05, 0.82), floor: std('#34363a', 0.35, 0.42), skin: std('#efece6', 0, 0.62), seat: std('#26272b', 0.05, 0.7)
-};
-const glow = (i = 1) => new T.MeshStandardMaterial({ color: '#17130a', emissive: '#ffb52e', emissiveIntensity: i, roughness: 0.5 });
-
-/* ---------- shapes ---------- */
-const rr = (w, d, r, P = T.Shape) => { const s = new P(), x = w / 2, y = d / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, PI / 2, PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, PI, PI * 1.5); return s; };
-const up = (shape, h, b = 0.025, seg = 10) => { const g = new T.ExtrudeGeometry(shape, { depth: Math.max(0.001, h - 2 * b), bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 3, curveSegments: seg }); g.translate(0, 0, b); g.rotateX(-PI / 2); return g; };
-const slab = (w, d, h, r = 0.06, b = 0.02) => up(rr(w, d, Math.min(r, w / 2.01, d / 2.01)), h, Math.min(b, h / 2.2));
-const mesh = (g, m, x = 0, y = 0, z = 0, on) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; if (on) on.add(o); return o; };
-const box = (on, m, w, h, d, x, y, z, r = 0.04) => mesh(slab(w, d, h, r, Math.min(0.02, h / 3)), m, x, y, z, on);
-const cyl = (on, m, r, h, x, y, z, n = 40, r2 = r) => mesh(new T.CylinderGeometry(r2, r, h, n), m, x, y + h / 2, z, on);
-const grp = (on, x = 0, y = 0, z = 0) => { const g = new T.Group(); g.position.set(x, y, z); if (on) on.add(g); return g; };
-const wheel = (r, n, h, m, on, x, y, z) => { // a gear with real teeth and its holes
-  const s = new T.Shape(), q = 2 * PI / n, a = r / n * 2.1; for (let i = 0; i < n; i++) [[-0.27, -1.1], [-0.13, 1], [0.13, 1], [0.27, -1.1]].forEach(([o, k], j) => { const t = (i + o) * q, R = r + a * k, f = i || j ? 'lineTo' : 'moveTo'; s[f](Math.cos(t) * R, Math.sin(t) * R); });
-  const hole = (x, y, R) => { const p = new T.Path(); p.absarc(x, y, R, 0, 2 * PI, true); s.holes.push(p); }; hole(0, 0, r * 0.16); if (r > 0.3) for (let i = 0; i < 5; i++) hole(Math.cos(i * 1.2566) * r * 0.56, Math.sin(i * 1.2566) * r * 0.56, r * 0.17);
-  return mesh(up(s, h, 0.012, 14), m, x, y, z, on);
-};
-const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; t.x = x; return t; };
-/* a lit screen: the picture is its light */
-const screen = (w, h, tex) => { const m = new T.MeshStandardMaterial({ color: '#08090b', roughness: 0.18, metalness: 0.1, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0 }); return Object.assign(new T.Mesh(new T.PlaneGeometry(w, h), m), { receiveShadow: false }); };
-const AM = '#f5af2b', INK = '#f3f1ec';
-const ui = (x, w, h, t = 0, big = 0) => { // what the software shows: a reading, its curve and its levels
-  x.fillStyle = '#0d0e11'; x.fillRect(0, 0, w, h); const u = w / 32; x.fillStyle = INK; x.fillRect(2 * u, 2 * u, 7 * u, 1.1 * u); x.fillStyle = '#6d6f75'; x.fillRect(2 * u, 4 * u, 11 * u, 0.7 * u);
-  x.strokeStyle = '#25272c'; x.lineWidth = 1; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(2 * u, h * (0.38 + i * 0.12)); x.lineTo(w * 0.66, h * (0.38 + i * 0.12)); x.stroke(); }
-  x.beginPath(); const f = i => h * (0.64 - 0.13 * Math.sin(i * 0.42 + t * 1.6) - 0.08 * Math.sin(i * 0.93 - t)); for (let i = 0; i <= 40; i++) x.lineTo(2 * u + i / 40 * (w * 0.66 - 2 * u), f(i * 0.5)); x.strokeStyle = AM; x.lineWidth = u * 0.62; x.lineJoin = 'round'; x.stroke();
-  x.lineTo(w * 0.66, h * 0.88); x.lineTo(2 * u, h * 0.88); x.fillStyle = 'rgba(245,175,43,.16)'; x.fill();
-  for (let i = 0; i < 4; i++) { const k = 0.25 + 0.6 * Math.abs(Math.sin(i * 1.7 + t * 0.7)); x.fillStyle = '#25272c'; x.fillRect(w * 0.73, h * (0.36 + i * 0.14), w * 0.21, h * 0.07); x.fillStyle = i === 1 ? AM : INK; x.fillRect(w * 0.73, h * (0.36 + i * 0.14), w * 0.21 * k, h * 0.07); }
-};
-const road = (x, w, h, t) => { // what the simulator shows
-  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#15171c'); g.addColorStop(0.5, '#5d4417'); g.addColorStop(0.501, '#101114'); g.addColorStop(1, '#1b1c20'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-  const c = w / 2 + Math.sin(t * 0.7) * w * 0.05; x.fillStyle = '#2b2d32'; x.beginPath(); x.moveTo(c - 6, h * 0.5); x.lineTo(c + 6, h * 0.5); x.lineTo(w * 0.86, h); x.lineTo(w * 0.14, h); x.fill(); x.fillStyle = AM;
-  for (let i = 0; i < 7; i++) { const k = ((i / 7 + t * 0.35) % 1) ** 2.2, k2 = Math.min(1, k + 0.05 * (k + 0.1) * 3), y = h * (0.5 + 0.5 * k), y2 = h * (0.5 + 0.5 * k2), m = mix(c, w / 2, k), s = 1 + k * w * 0.014; x.beginPath(); x.moveTo(m - s, y); x.lineTo(m + s, y); x.lineTo(m + s * 1.3, y2); x.lineTo(m - s * 1.3, y2); x.fill(); }
-};
-const wallpic = (x, w, h, t) => { x.fillStyle = '#0d0e11'; x.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) for (let j = 0; j < 12; j++) { const v = Math.sin(i * 0.42 + t) + Math.sin(j * 0.6 - t * 0.7 + i * 0.16), s = Math.max(0, v * 0.5 + 0.28) * w / 34; x.fillStyle = v > 1.05 ? AM : v > 0.2 ? '#cfa14a' : '#74613a'; x.fillRect((i + 0.5) * w / 26 - s / 2, (j + 0.5) * h / 12 - s / 2, s, s); } };
-const beamMat = () => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { k: { value: 0 } },
-  vertexShader: 'varying float h;varying vec3 n,v;void main(){h=uv.y;vec4 m=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',
-  fragmentShader: 'uniform float k;varying float h;varying vec3 n,v;void main(){float e=pow(abs(dot(normalize(n),normalize(v))),1.6);gl_FragColor=vec4(1.,.76,.36,1.)*k*e*(.05+.5*h*h);}' });
-const spot = (on, x, y, z, r, len) => { const m = beamMat(), o = new T.Mesh(new T.ConeGeometry(r, len, 40, 1, true), m); o.position.set(x, y - len / 2, z); o.renderOrder = 5; on.add(o); return m.uniforms.k; };
-/* cables: the light runs along them */
-const cable = (on, pts, r = 0.035) => { const c = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p)), false, 'catmullrom', 0.08), m = new T.ShaderMaterial({ uniforms: { k: { value: 0 }, t: { value: 0 } }, vertexShader: 'varying float u;void main(){u=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'uniform float k,t;varying float u;void main(){if(u>k)discard;float p=pow(.5+.5*sin((u*3.-t)*6.2832),6.);gl_FragColor=vec4(mix(vec3(.55,.36,.07),vec3(1.,.8,.38),p),1.);}' }); const o = new T.Mesh(new T.TubeGeometry(c, 90, r, 8), m); on.add(o); return m.uniforms; };
-/* the ground under each object: its shadow and a soft light */
-const discTex = () => canvas(128, 128, (x, w) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.5, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
-let DISC; const ground = (on, r, k = 0.13) => {
-  const a = new T.Mesh(new T.PlaneGeometry(r * 2.4, r * 2.4), new T.MeshBasicMaterial({ map: DISC, color: '#c9c4ba', transparent: true, opacity: k, depthWrite: false })); a.rotation.x = -PI / 2; a.position.y = -0.012; a.renderOrder = -2; on.add(a);
-  const b = new T.Mesh(new T.CircleGeometry(r, 48), new T.ShadowMaterial({ opacity: 0.55, depthWrite: false })); b.rotation.x = -PI / 2; b.position.y = -0.006; b.receiveShadow = true; b.renderOrder = -1; on.add(b); return { a, b };
-};
-
-/* parts of one group with one material become one mesh: the same picture with far fewer orders to the graphics card */
-const join = root => { const all = []; root.traverse(g => { if (g.isGroup) all.push(g); }); all.forEach(g => { const by = new Map(); g.children.forEach(c => { if (c.isMesh && !c.isInstancedMesh && c.visible && !c.children.length && c.castShadow) by.set(c.material, [...(by.get(c.material) || []), c]); });
-  by.forEach((ms, mat) => { if (ms.length < 2) return; const parts = ms.map(m => { m.updateMatrix(); const q = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); return q.applyMatrix4(m.matrix); }), G = new T.BufferGeometry(); [['position', 3], ['normal', 3], ['uv', 2]].forEach(([k, n]) => { const a = new Float32Array(parts.reduce((s, p) => s + p.attributes[k].array.length, 0)); let i = 0; parts.forEach(p => { a.set(p.attributes[k].array, i); i += p.attributes[k].array.length; }); G.setAttribute(k, new T.BufferAttribute(a, n)); }); ms.forEach(m => g.remove(m)); mesh(G, mat, 0, 0, 0, g); }); }); };
+import { PI, out, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, ui, road, wallpic, beamMat, spot, cable, ground, join, cl, ss, mix, back, rnd, common, breath, warmUp, isDisc, T } from './kit3d.js?v=39';
 
 /* ---------- 1. a product: opened, filled with what it needs, closed ---------- */
 function product(scene) {
@@ -181,47 +119,28 @@ function space(scene) {
 }
 
 /* ---------- the dots ---------- */
-const PHRASE = ['We listen', 'to what you need'], PHRASE_S = ['We listen', 'to what', 'you need'];
 function dots(scene, idea) {
-  const N = 5200, g = new T.BufferGeometry(), A = n => new T.BufferAttribute(new Float32Array(N * n), n), a = { position: A(3), txt: A(3), sc: A(2), r: A(1) }; Object.entries(a).forEach(([k, v]) => g.setAttribute(k, v)); const P = idea(); for (let i = 0; i < N; i++) { const p = P[Math.floor(rnd() * P.length)]; a.position.setXYZ(i, ...p); a.r.setX(i, rnd()); }
-  const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { form: { value: 0 }, morph: { value: 0 }, fade: { value: 1 }, t: { value: 0 }, u: { value: 0 }, px: { value: 1 }, cell: { value: 4 }, id: { value: 2 }, up: { value: new T.Vector3() }, o: { value: new T.Vector3() }, ob: { value: new T.Matrix4() } },
-    vertexShader: `attribute vec3 txt;attribute vec2 sc;attribute float r;uniform float form,morph,fade,t,u,px,cell,id;uniform vec3 up,o;uniform mat4 ob;varying vec4 c;
-      void main(){float has=step(.5,txt.z),f=smoothstep(r*.6,r*.6+.4,form),m=smoothstep(r*.55,r*.55+.45,morph);
-      vec2 s=mix(sc,txt.xy,f*has);vec3 a=o+vec3(s.x*u,0.,0.)+up*s.y*u;vec3 b=(ob*vec4(position,1.)).xyz;float w=sin(m*3.1416);
+  const N = 5200, g = new T.BufferGeometry(), A = n => new T.BufferAttribute(new Float32Array(N * n), n), a = { position: A(3), sc: A(2), r: A(1) }; Object.entries(a).forEach(([k, v]) => g.setAttribute(k, v)); const P = idea(); for (let i = 0; i < N; i++) { const p = P[Math.floor(rnd() * P.length)]; a.position.setXYZ(i, ...p); a.r.setX(i, rnd()); }
+  const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { morph: { value: 0 }, fade: { value: 1 }, t: { value: 0 }, u: { value: 0 }, px: { value: 1 }, id: { value: 2 }, up: { value: new T.Vector3() }, o: { value: new T.Vector3() }, ob: { value: new T.Matrix4() } },
+    vertexShader: `attribute vec2 sc;attribute float r;uniform float morph,fade,t,u,px,id;uniform vec3 up,o;uniform mat4 ob;varying vec4 c;
+      void main(){float m=smoothstep(r*.55,r*.55+.45,morph);
+      vec3 a=o+vec3(sc.x*u,0.,0.)+up*sc.y*u;vec3 b=(ob*vec4(position,1.)).xyz;float w=sin(m*3.1416);
       vec3 p=mix(a,b,m)+vec3(cos(r*40.+m*5.),0.,sin(r*40.+m*5.))*w*u*130.*(.3+r)+up*w*u*70.*(r-.35);
-      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);float z=mix(cell,id,m);float tw=.75+.25*sin(t*3.+r*50.);
-      gl_PointSize=z*px*(1.+w*.4);vec3 ink=mix(vec3(.95,.945,.925),vec3(.961,.686,.169),step(1.5,txt.z));
-      vec3 am=vec3(1.,.74,.28);c=vec4(mix(ink,am,max(m,1.-f)),mix(mix(.2*tw*step(r,.3),1.,f*has)*mix(1.,.0,(1.-has)*f),tw,m)*fade);}`,
+      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);float tw=.75+.25*sin(t*3.+r*50.);
+      gl_PointSize=id*px*(1.+w*.4);c=vec4(1.,.74,.28,tw*smoothstep(0.,.35,m)*fade);}`,
     fragmentShader: 'varying vec4 c;void main(){if(c.a<.01)discard;gl_FragColor=c;\n#include <colorspace_fragment>\n}'.replace('#include <colorspace_fragment>', '') });
   const pts = new T.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 9; scene.add(pts);
-  const spell = (W, H, cx, cy, w, h) => { // the phrase, read off a canvas and laid out on the page's own grid of dots
-    const lines = W < 700 ? PHRASE_S : PHRASE, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); x.font = '600 100px Montserrat, sans-serif'; const wide = Math.max(...lines.map(l => x.measureText(l).width)), fs = Math.min(w / wide * 100, h / (lines.length * 1.12), 150), cell = fs / 21, k = 4; c.width = Math.ceil(wide * fs / 100 / cell) * k + 8 * k; c.height = Math.ceil(lines.length * fs * 1.12 / cell) * k + 4 * k; x.font = `600 ${fs / cell * k}px Montserrat, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l, c.width / 2, (i + 0.5) * fs * 1.12 / cell * k + 2 * k));
-    const d = x.getImageData(0, 0, c.width, c.height).data, L = []; for (let j = 0; j < c.height / k; j++) for (let i = 0; i < c.width / k; i++) { let s = 0; for (let b = 0; b < k; b++) for (let a = 0; a < k; a++) s += d[((j * k + b) * c.width + i * k + a) * 4 + 3]; if (s / (k * k) > 118) L.push([(i + 0.5 - c.width / k / 2) * cell + cx - W / 2, H / 2 - cy - (j + 0.5 - c.height / k / 2) * cell, (j - 2) * cell < fs * 1.12 ? 2 : 1]); }
-    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } for (let i = 0; i < N; i++) { const p = L[i]; a.txt.setXYZ(i, p ? p[0] : 0, p ? p[1] : 0, p ? p[2] : 0); a.sc.setXY(i, (rnd() - 0.5) * W, (rnd() - 0.5) * H); } a.txt.needsUpdate = a.sc.needsUpdate = true; m.uniforms.cell.value = cell * 0.8; m.uniforms.id.value = W < 700 ? 1.7 : 2.3;
-  };
-  return { pts, u: m.uniforms, spell };
+  const spread = (W, H) => { for (let i = 0; i < N; i++) a.sc.setXY(i, (rnd() - 0.5) * W, (rnd() - 0.5) * H); a.sc.needsUpdate = true; m.uniforms.id.value = W < 700 ? 1.7 : 2.3; }; // where they come from: anywhere on the screen
+  return { pts, u: m.uniforms, spread };
 }
-
-/* what the metal reflects: a small studio of soft boxes. Working it out takes a second, so it comes ready from img/studio.webp (light on top, its strength below); it is worked out only if the file fails. */
-const softboxes = () => { const st = new T.Scene(), room = new T.Mesh(new T.SphereGeometry(20, 32, 16), new T.MeshBasicMaterial({ color: '#1c1d20', side: T.BackSide })); st.add(room); [[0, 12, 2, 12, 7, 9], [-13, 5, 4, 5, 11, 5], [13, 6, -3, 4, 10, 4], [0, 4, -14, 16, 3, 3], [5, 3, 15, 5, 3, 2.4]].forEach(([x, y, z, w, h, k], i) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(i === 2 ? '#ffd79a' : '#ffffff').multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); }); const pm = new T.PMREMGenerator(R), t = pm.fromScene(st, 0.03, 0.1, 100, { size: 128 }); pm.dispose(); return t; };
-async function studio() {
-  try {
-    const b = await createImageBitmap(await (await fetch(IMG + 'studio.webp?v=1')).blob(), { colorSpaceConversion: 'none' }), w = b.width, h = b.height / 2, c = document.createElement('canvas'); c.width = w; c.height = h * 2; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0); const d = x.getImageData(0, 0, w, h * 2).data, o = new Uint16Array(w * h * 4), one = T.DataUtils.toHalfFloat(1);
-    for (let i = 0; i < w * h; i++) { const e = 2 ** (d[(w * h + i) * 4] / 8 - 24) / 255; for (let k = 0; k < 3; k++) o[i * 4 + k] = T.DataUtils.toHalfFloat(d[i * 4 + k] * e); o[i * 4 + 3] = one; }
-    const t = new T.DataTexture(o, w, h, T.RGBAFormat, T.HalfFloatType, T.CubeUVReflectionMapping, T.ClampToEdgeWrapping, T.ClampToEdgeWrapping, T.LinearFilter, T.LinearFilter); t.colorSpace = T.LinearSRGBColorSpace; t.needsUpdate = true; return t;
-  } catch (e) { return softboxes().texture; }
-}
-export const bake = () => { const t = softboxes(), w = t.width, h = t.height, o = new Uint16Array(w * h * 4); R.readRenderTargetPixels(t, 0, 0, w, h, o); return { w, h, d: [...o].map(v => +T.DataUtils.fromHalfFloat(v).toPrecision(5)) }; };
 
 /* ---------- the stage ---------- */
-let R, scene, cam, objs, pts, key, host, ready = false; const FOV = 20, FAR = 34, EL = 0.44, UP = new T.Vector3(0, Math.cos(EL), -Math.sin(EL));
-/* a breath between two heavy steps, so that whatever moves on the page keeps moving */
-const breath = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+let R, sh, scene, cam, objs, pts, key, host, ready = false; const FOV = 20, FAR = 34, EL = 0.44, UP = new T.Vector3(0, Math.cos(EL), -Math.sin(EL));
 async function build() {
-  const cv = document.createElement('canvas'); R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.localClippingEnabled = true; R.debug.checkShaderErrors = false; R.setClearColor(0, 0);
-  scene = new T.Scene(); cam = new T.PerspectiveCamera(FOV, 1, 5, 90); cam.position.set(0, Math.sin(EL) * FAR, Math.cos(EL) * FAR); cam.lookAt(0, 0, 0); DISC = discTex();
+  const e0 = await common(); R = e0.R; sh = e0; const cv = R.domElement;
+  scene = new T.Scene(); cam = new T.PerspectiveCamera(FOV, 1, 5, 90); cam.position.set(0, Math.sin(EL) * FAR, Math.cos(EL) * FAR); cam.lookAt(0, 0, 0);
   await breath();
-  scene.environment = await studio(); scene.environmentIntensity = 1.05;
+  scene.environment = e0.env; scene.environmentIntensity = 1.05;
   await breath();
   key = new T.DirectionalLight('#fff4e2', 2.5); key.position.set(-7, 15, 9); key.castShadow = true; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03; key.shadow.radius = 4; scene.add(key, key.target); const front = new T.DirectionalLight('#ffffff', 1.15); front.position.set(3, 4, 14); scene.add(front); const rim = new T.DirectionalLight('#ffb84d', 1.1); rim.position.set(9, 6, -10); scene.add(rim);
   objs = []; for (const f of [product, equipment, space]) { await breath(); const o = f(scene); join(o.O); objs.push(o); } pts = dots(scene, objs[0].idea);
@@ -232,52 +151,54 @@ async function build() {
 /* words that appear as if typed: what is written, the block that writes, and the room for the rest */
 const typed = el => { const s = el.dataset.t || (el.dataset.t = el.textContent); el.innerHTML = '<span></span><span class="cur"></span><span class="rest"></span>'; const [a, b, c] = el.children; let was = -1; return k => { const n = Math.round(k * s.length); if (n === was) return; was = n; const run = n > 0 && n < s.length; a.textContent = s.slice(0, n); b.textContent = run ? s[n] : ''; c.textContent = s.slice(run ? n + 1 : n); }; };
 
-const INTRO = 1.55, LEN = [2.5, 2.2, 2.7], GAP = 0.5, JOIN = 0.7, REST = 0.45;
+/* the lengths of the scroll, in units: the opening line, each category, the moment it stays finished, the change to the next one, the three together and the time to read them */
+const INTRO = 2.5, LEN = [2.6, 2.4, 2.8], STAY = 0.45, GAP = 0.5, JOIN = 0.8, REST = 1.7, SMALL = 0.9, TRIO = 0.7;
+/* a fast flick of the wheel does not make the scene fly: it plays at most PACE units a second, more only when it is left far behind */
+const PACE = 1.9, pace = (d, m) => Math.max(-m, Math.min(m, d));
 let making; export async function mount(sec, fail) {
   if (sec.busy) return; sec.busy = true; const near = () => { const b = sec.getBoundingClientRect(); return b.top < innerHeight * 1.15 && b.bottom > -innerHeight * 0.15; };
   if (!ready) await (making = making || build().finally(() => making = null)); if (!sec.isConnected) return; const $ = (q, r = sec) => r.querySelector(q), $$ = (q, r = sec) => [...r.querySelectorAll(q)], pin = $('.pin'), run = $('.run'), cv = R.domElement; $('.w3-cv').replaceChildren(cv); sec.fail = fail; host = sec;
-  const lead = $$('.wd-lead [data-ty]').map(typed), nar = $$('.w3-nar'), names = nar.map(n => typed($('b', n))), says = nar.map(n => $$('p span', n).map(s => [typed(s), s])), hd = $('.wd-hd'), list = $('.w3-list'), W8 = WORK.map(w => { const t = w.s.reduce((a, x) => a + x[1], 0); let c = 0; return w.s.map(x => { const o = [c / t, (c + x[1]) / t]; c += x[1]; return o; }); });
-  let W = 0, H = 0, D = 1, q = 1, k = 1, phone = false, stage, slots, S, tot, p = -1, born = 0, t0 = performance.now(), last = t0, idle = [0, 0, 0], slow = 0, raf = 0, seen = false, busy = 0;
+  const words = $$('.wd-lead [data-ty]'), long = words.reduce((a, w) => a + w.textContent.length, 0); let sum = 0; const lead = words.map(w => { const f = typed(w), a = sum, b = sum += w.textContent.length; return k => { f(cl((k * long - a) / (b - a))); if (w.className) w.classList.toggle('lit', k * long > b + 3); }; }), nar = $$('.w3-nar'), names = nar.map(n => typed($('b', n))), says = nar.map(n => $$('p span', n).map(s => [typed(s), s])), hd = $('.wd-hd'), list = $('.w3-list'), W8 = WORK.map(w => { const t = w.s.reduce((a, x) => a + x[1], 0); let c = 0; return w.s.map(x => { const o = [c / t, (c + x[1]) / t]; c += x[1]; return o; }); });
+  let mid = 0, W = 0, H = 0, D = 1, q = 1, k = 1, phone = false, stage, slots, S, tot, p = -1, born = 0, t0 = performance.now(), last = t0, idle = [0, 0, 0], slow = 0, raf = 0, seen = false, busy = 0;
   const px = r => { const b = pin.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, w: r.width, h: r.height, t: r.top - b.top }; };
   function size() {
-    if (!pin.isConnected || !pin.clientWidth || !pin.clientHeight) return; const nw = pin.clientWidth, nh = pin.clientHeight; phone = matchMedia('(max-width: 48rem)').matches; W = nw; H = nh; D = Math.min(devicePixelRatio || 1, phone ? 2 : 1.75) * q; R.setPixelRatio(D); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); k = H / (2 * FAR * Math.tan(FOV * PI / 360));
+    if (!pin.isConnected || !pin.clientWidth || !pin.clientHeight) return; const nw = pin.clientWidth, nh = pin.clientHeight; phone = matchMedia('(max-width: 48rem)').matches; W = nw; H = nh; D = Math.min(devicePixelRatio || 1, phone ? 2 : 1.75) * q; R.setPixelRatio(D); R.setSize(W, H, false); sh.by = 'what'; cam.aspect = W / H; cam.updateProjectionMatrix(); k = H / (2 * FAR * Math.tan(FOV * PI / 360));
     const ht = hd.style.transform; hd.style.transform = ''; stage = px($('.w3-stage').getBoundingClientRect()); const hb = px(hd.getBoundingClientRect()); hd.style.transform = ht; stage.top = hb.t; slots = $$('.w3-slot').map(s => px(s.getBoundingClientRect()));
-    S = []; let c = INTRO; LEN.forEach((l, i) => { S.push(c); c += l + (i < 2 ? GAP : 0); }); tot = c + (phone ? 0.25 : JOIN + REST);
+    S = []; let c = INTRO; LEN.forEach((l, i) => { S.push(c); c += l + STAY + (i < 2 ? GAP : 0); }); tot = c + (phone ? 0.25 : JOIN + REST);
     const wx = W / k / 2 + 1.5, wy = H / k / 2 + 2, sc = key.shadow.camera; Object.assign(sc, { left: -Math.min(wx, 11), right: Math.min(wx, 11), top: wy, bottom: -wy, near: 2, far: 45 }); sc.updateProjectionMatrix(); const ms = phone ? 1024 : 2048; if (key.shadow.mapSize.x !== ms) { key.shadow.mapSize.set(ms, ms); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } }
-    if (stage.h > 40) pts.spell(W, H, W / 2, stage.t + stage.h * 0.5 + (phone ? 30 : 40), Math.min(W * (phone ? 0.86 : 0.74), 1180), stage.h * 0.86);
+    pts.spread(W, H); mid = H * 0.5 - hb.y;
   }
   const lay = (o, x, y, s) => { o.G.position.set((x - W / 2) / k, 0, 0).addScaledVector(UP, (H / 2 - y) / k); o.G.scale.setScalar(s / k); o.k2 = (s / k) ** 2; };
   function draw(t, dt) {
-    const goal = run.goal === undefined ? 0 : run.goal, was = p; p = p < 0 || Math.abs(goal - p) > 0.5 ? goal : p + (goal - p) * (1 - Math.exp(-dt / 120)); const u = p * tot, time = (t - t0) / 1000; if (Math.abs(p - was) > 1e-5) busy = t + 400;
-    if (seen && !born) born = t; const c = ss(S[0] + LEN[0], S[1], u) + ss(S[1] + LEN[1], S[2], u), e = phone ? 0 : ss(S[2] + LEN[2], S[2] + LEN[2] + JOIN, u);
-    const L = cl((u - 0.75) / 0.62); lead[0](cl(L / 0.24)); lead[1](cl((L - 0.24) / 0.76)); hd.style.transform = phone ? `translateY(${(-Math.min(1, c) * H).toFixed(1)}px)` : '';
+    if (sh.by !== 'what') size();
+    const goal = run.goal === undefined ? 0 : run.goal, was = p; p = p < 0 || Math.abs(goal - p) > 0.5 ? goal : p + pace((goal - p) * (1 - Math.exp(-dt / 200)), dt / 1000 / tot * PACE * Math.max(1, Math.abs(goal - p) * tot / 1.3)); const u = p * tot, time = (t - t0) / 1000; if (Math.abs(p - was) > 1e-5) busy = t + 400;
+    if (!born && (p > 0 || pin.getBoundingClientRect().top < innerHeight * 0.4)) born = t; const c = ss(S[0] + LEN[0] + STAY, S[1], u) + ss(S[1] + LEN[1] + STAY, S[2], u), e = phone ? 0 : ss(S[2] + LEN[2] + STAY, S[2] + LEN[2] + STAY + JOIN, u);
+    const L = Math.max(cl(u / 1.3), born ? cl((t - born - 250) / 3000) : 0) * 1.08; lead.forEach(f => f(L)); hd.style.transform = `translateY(${(mid * (1 - ss(1.6, 2.25, u)) - (phone ? Math.min(1, c) * H : 0)).toFixed(1)}px)`;
     const full = phone ? { t: stage.top, h: stage.t + stage.h - stage.top } : stage;
     objs.forEach((o, i) => {
-      const w = (u - S[i] + (i ? 0.2 : 0)) / (LEN[i] + (i ? 0.2 : 0)), q = cl(w), far = i - c, near = Math.abs(far) < 0.98 && (i > 0 || u > 0.9) || e > 0, b = W8[i].map(([x, y]) => cl((q - x) / (y - x))); o.G.visible = near;
+      const w = (u - S[i] + (i ? 0.2 : 0)) / (LEN[i] + (i ? 0.2 : 0)), q = cl(w), far = i - c, near = Math.abs(far) < 0.98 && (i > 0 || u > 1.9) || e > 0, b = W8[i].map(([x, y]) => cl((q - x) / (y - x))); o.G.visible = near;
       const off = phone ? Math.abs(far) : Math.abs(far) * 2.6, vis = (1 - cl(off)) * (1 - cl(e * 3)); nar[i].style.opacity = phone ? (Math.abs(far) < 0.98 ? 1 : 0) : vis.toFixed(3); nar[i].style.transform = phone ? `translateY(${(far * H).toFixed(1)}px)` : ''; nar[i].style.visibility = vis > 0.004 ? 'visible' : 'hidden';
       names[i](cl((w + 0.05) / 0.07)); says[i].forEach(([f, el], j) => { f(cl(b[j] / 0.55)); const now = b[j] > 0 && b[j] < 1 || (j === b.length - 1 && b[j] === 1); if (el.now !== now) { el.now = now; el.classList.toggle('now', now); } });
       if (!near) { if (o.off) o.off(); return; } if (q >= 1) idle[i] += dt / 1000; o.narrow = phone; o.set(b, q, time, idle[i]);
-      const st = phone && i ? full : stage, sy = st.t + st.h / 2, s0 = Math.min((st.w || stage.w) / o.wn, st.h / o.hn); const cyo = o.cy * Math.cos(EL);
-      let x = W / 2 + (phone ? 0 : far * W * 1.02), y = sy + (phone ? far * H + (i ? Math.max(0, st.h - s0 * o.hn) * 0.12 : 0) : 0), s = s0; if (e > 0) { const z = slots[i], s1 = Math.min(z.w / o.wn, z.h / o.hn) * [0.86, 1.16, 1.1][i]; x = mix(x, z.x, e); y = mix(y, z.y + Math.max(0, z.h - s1 * o.hn) * 0.26, e); s = mix(s, s1, e); }
+      const st = phone && i ? full : stage, sy = st.t + st.h / 2, s0 = Math.min((st.w || stage.w) / o.wn, st.h / o.hn) * SMALL; const cyo = o.cy * Math.cos(EL);
+      let x = W / 2 + (phone ? 0 : far * W * 1.02), y = sy + (phone ? far * H + (i ? Math.max(0, st.h - s0 * o.hn) * 0.12 : 0) : 0), s = s0; if (e > 0) { const z = slots[i], s1 = Math.min(z.w / o.wn, z.h / o.hn) * [0.86, 1.16, 1.1][i] * TRIO; x = mix(x, z.x, e); y = mix(y, z.y + Math.max(0, z.h - s1 * o.hn) * 0.26, e); s = mix(s, s1, e); }
       lay(o, x, y + cyo * s, s); o.O.updateWorldMatrix(true, false);
     });
     list.style.opacity = e ? ss(0.55, 1, e).toFixed(3) : 0;
-    const U = pts.u, mo = cl((u - 0.5) / 0.95); U.form.value = born ? cl((t - born) / 1700) : 0; U.morph.value = mo; U.t.value = time; U.u.value = 1 / k; U.px.value = D; U.up.value.copy(UP); U.ob.value.copy(objs[0].O.matrixWorld); const b0 = W8[0], a = cl((u - S[0]) / LEN[0]); U.fade.value = 1 - ss(b0[2][0], b0[2][1], a); pts.pts.visible = U.fade.value > 0 && u < S[0] + LEN[0]; if (mo > 0) { U.id.value = phone ? 1.7 : 2.3; }
+    const U = pts.u, mo = cl((u - 1.95) / 0.95); U.morph.value = mo; U.t.value = time; U.u.value = 1 / k; U.px.value = D; U.up.value.copy(UP); U.ob.value.copy(objs[0].O.matrixWorld); const b0 = W8[0], a = cl((u - S[0]) / LEN[0]); U.fade.value = 1 - ss(b0[2][0], b0[2][1], a); pts.pts.visible = U.fade.value > 0 && mo > 0 && u < S[0] + LEN[0]; 
     R.render(scene, cam);
   }
   /* everything is prepared once, before it is needed: the materials in the background, then one object per frame */
   async function warm() {
-    if (scene.warm) return; scene.warm = 1; const again = () => { if (raf && host === sec) draw(performance.now(), 0); }, all = f => { const hid = []; scene.traverse(o => { if (!o.visible) { hid.push(o); o.visible = true; } }); const r = f(); hid.forEach(o => o.visible = false); return r; };
-    const list = []; scene.traverse(o => { if (o.material && o.geometry) list.push(o); }); const mask = list.map(o => o.layers.mask), done = all(() => R.compileAsync(scene, cam)); again(); await done;
-    for (let i = 0; i < list.length; i += 3) { await breath(); list.forEach((o, k) => o.layers.mask = k >= i && k < i + 3 ? 1 : 0); all(() => R.render(scene, cam)); list.forEach((o, k) => o.layers.mask = mask[k]); again(); }
+    if (scene.warm) return; scene.warm = 1; await warmUp(R, scene, cam, () => { if (raf && host === sec) draw(performance.now(), 0); });
   }
   function loop(t) {
     if (host !== sec || !sec.isConnected) { raf = 0; return; } raf = seen ? requestAnimationFrame(loop) : 0; const dt = Math.min(100, t - last); last = t; draw(t, dt);
     if (t < busy && dt < 100) { slow = dt > 27 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 22 && q > 0.55) { slow = 0; q -= 0.2; size(); } }
   }
   size(); const early = near(); if (!early) await warm(); if (host !== sec || !sec.isConnected) return; size();
-  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { threshold: 0 }).observe(pin);
-  new ResizeObserver(() => { if (host === sec) { size(); draw(performance.now(), 16); } }).observe(pin); (document.fonts ? document.fonts.load('600 100px Montserrat') : Promise.resolve()).then(() => { if (host === sec) size(); }); draw(performance.now(), 16);
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { size(); last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: '20% 0px' }).observe(pin);
+  new ResizeObserver(() => { if (host === sec) { size(); draw(performance.now(), 16); } }).observe(pin); document.fonts && document.fonts.ready.then(() => { if (host === sec) size(); }); draw(performance.now(), 16);
   if (early) warm(); // whoever is already here does not wait for it
-  sec.w3 = { still(i, w, h) { objs.forEach((o, j) => o.G.visible = i === j); pts.pts.visible = false; const o = objs[i]; o.G.traverse(m => { if (m.material && m.material.map === DISC) m.visible = false; }); W = w; H = h; R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); k = h / (2 * FAR * Math.tan(FOV * PI / 360)); const b = W8[i].map(() => 1); for (let n = 0; n < 2; n++) { o.set(b, 1, 3, 2.4); const s = Math.min(w / o.wn, h / o.hn) * 0.86; lay(o, w / 2, h / 2 + o.cy * Math.cos(EL) * s, s); o.G.updateWorldMatrix(true, true); } R.render(scene, cam); return R.domElement.toDataURL('image/png'); }, stop() { host = null; }, info: R.info.render, all: R.info };
+  sec.w3 = { still(i, w, h) { objs.forEach((o, j) => o.G.visible = i === j); pts.pts.visible = false; const o = objs[i]; o.G.traverse(m => { if (isDisc(m.material)) m.visible = false; }); W = w; H = h; R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); k = h / (2 * FAR * Math.tan(FOV * PI / 360)); const b = W8[i].map(() => 1); for (let n = 0; n < 2; n++) { o.set(b, 1, 3, 2.4); const s = Math.min(w / o.wn, h / o.hn) * 0.86; lay(o, w / 2, h / 2 + o.cy * Math.cos(EL) * s, s); o.G.updateWorldMatrix(true, true); } R.render(scene, cam); return R.domElement.toDataURL('image/png'); }, stop() { host = null; }, info: R.info.render, all: R.info };
 }
