@@ -316,10 +316,10 @@ const WHY = HOME === 'a' ? [
 
 /* title and one sentence; the drawing of each step is in draw.js */
 const STEPS = [
-  ['Technical assessment & site visit', 'We check what is feasible and review your technical requirements. If we need to see the equipment or space in person, we arrange a site visit.'],
-  ['Engineering & development', 'We work out how the parts fit together, which materials to use and how to manufacture them.'],
-  ['Prototyping & testing', 'We build a prototype, test it with you and make adjustments based on the results.'],
-  ['Delivery & installation', 'We deliver the finished work, install it if needed and show your team how to use it.']
+  ['Technical', 'Assessment', 'We explore what’s possible, assess your requirements and visit your location when needed.', 'meas'],
+  ['Prototyping', '& Testing', 'We build prototypes, test them together with you and make adjustments along the way.', 'proto'],
+  ['Engineering', 'for Production', 'We refine the product, select materials and plan how each part is made and assembled.', 'parts'],
+  ['Manufacturing', '& Implementation', 'We build, assemble and deliver your solution, with installation and training when needed.', 'done']
 ];
 
 /* n: name shown, r: role, d: the work that person handles */

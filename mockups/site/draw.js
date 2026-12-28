@@ -1,6 +1,6 @@
 /* Zolid website: line drawings, built in code. Five plates for "What we do" (one per ability) and five for the version with stages (one per stage,
    the same object from first sketch to finished piece): each one plays with the scroll (--q, 0 to 1).
-   Four simple shapes for "How we work", which the page shows through a grid of pixels, as part of the ground. */
+   "How we work" shows four of them, without their plate. */
 const ISO = (() => {
   const C = 0.8660254, r1 = n => Math.round(n * 10) / 10;
   const at = (x, y, z = 0) => `${r1((x - y) * C)} ${r1((x + y) / 2 - z)}`;
@@ -21,21 +21,6 @@ const ISO = (() => {
 })();
 
 const { stepArt, stackArt } = (() => {
-/* ---------- how we work: 240 x 160. s1, s2, s3: light, middle and dark side; w: a thick line ---------- */
-const box = (x, y, w, d, h) => { const p = (a, b, c) => `${(x + (a - b) * 0.866).toFixed(1)} ${(y + (a + b) / 2 - c).toFixed(1)}`;
-  return `<path class="s2" d="M${p(-w, d, h)}L${p(w, d, h)}L${p(w, d, 0)}L${p(-w, d, 0)}Z"/><path class="s3" d="M${p(w, d, h)}L${p(w, -d, h)}L${p(w, -d, 0)}L${p(w, d, 0)}Z"/><path class="s1" d="M${p(-w, -d, h)}L${p(w, -d, h)}L${p(w, d, h)}L${p(-w, d, h)}Z"/>`; };
-const STEP_ART = [
-  /* the place, marked on its floor */
-  () => '<path class="w s3" d="M120 78L212 118L120 156L28 118Z"/><path class="s1 up" d="M120 120C98 90 80 72 80 44A40 40 0 0 1 160 44C160 72 142 90 120 120ZM120 60A15 15 0 1 0 120 30A15 15 0 1 0 120 60Z" fill-rule="evenodd"/>',
-  /* the parts, one above the other */
-  () => box(120, 116, 44, 44, 22) + box(120, 78, 44, 44, 8) + box(120, 44, 44, 44, 8),
-  /* a test result between its limits */
-  () => '<path class="w s3" d="M14 26H226M14 134H226"/><path class="w s1" d="M14 80C30 20 52 20 68 80S106 140 122 80S158 34 174 80S208 104 226 76"/>',
-  /* the finished piece on its way */
-  () => '<path class="s2" d="M22 30H146V116H22Z"/><path class="s1" d="M152 58H188L214 88V116H152Z"/><path class="s1" d="M44 134A17 17 0 1 0 78 134A17 17 0 1 0 44 134ZM162 134A17 17 0 1 0 196 134A17 17 0 1 0 162 134Z"/>'
-];
-const stepArt = i => `<svg class="art" viewBox="0 0 240 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${STEP_ART[i]()}</svg>`;
-
 /* ---------- what we do: five plates, from the top of the object to its base. Contents play with --q. ---------- */
 const qp = (d, a, t, c = 'q') => `<path class="${c}" pathLength="1" style="--a:${a};--d:${t}" d="${d}"/>`;
 const gear = (r, n, turn = 0) => { let d = ''; for (let i = 0; i < n; i++) [[-0.17, 4.5], [0.17, 4.5], [0.31, -4.5], [0.69, -4.5]].forEach(([o, h], j) => { const a = ((i + o + turn) / n) * Math.PI * 2; d += `${i || j ? 'L' : 'M'}${(Math.cos(a) * (r + h)).toFixed(1)} ${(Math.sin(a) * (r + h)).toFixed(1)}`; }); return d + 'Z'; };
@@ -72,5 +57,7 @@ const bits = m => { const w = (e, x) => `<g class="bitx" style="--e:${e}">${x}</
   return w(0, ISO.plate(108, 108, 16, 10, 8, m)) + w(34, ISO.plate(88, 88, 8, 18, 3) + ISO.flat(21, `${['M16 -10H26L34 -18V-38', 'M16 10H38', 'M-16 -10H-38', 'M-16 10H-26L-34 18V38', 'M0 16V38'].map((d, i) => qp(d, 0.4 + i * 0.05, 0.25, 'q wide')).join('')}`) + ISO.prism([[-16, -16], [16, -16], [16, 16], [-16, 16]], 21, 5, 'chip'))
     + w(70, [22, 24, 26].map((z, i) => ISO.flat(z, `<g class="turn" style="--to:120deg"><path class="${i > 1 ? 'f ft' : 'f side'}" d="${gear(32, 12)}"/>${i > 1 ? '<circle class="f hubf" r="8"/>' : ''}</g>`)).join('')) + w(112, ISO.plate(108, 108, 16, 21, 10, m)) + w(146, ISO.cyl(0, 0, 31, 31, 42, m ? 'made top' : '')); };
 const stackArt = acts => `<svg class="stack" viewBox="-215 -190 430 330" role="img" aria-label="Five layers of one object: ${acts.map(a => a[0]).join(', ')}. They close into a single object.">${acts.map((a, i) => [a, i]).reverse().map(([a, i]) => `<g class="ly" data-ly="${i}">${ISO.plate(220, 220, 20, 0, 10, 'base')}<g class="in">${LAYER_ART[a[2]]()}</g></g>`).join('')}</svg>`;
+/* how we work: the same piece in its four steps, measured, printed, opened and finished. It plays once, when its card arrives. */
+const stepArt = k => `<svg class="stack" viewBox="-158 -172 316 246" aria-hidden="true">${LAYER_ART[k]()}</svg>`;
 return { stepArt, stackArt };
 })();

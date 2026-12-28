@@ -166,7 +166,7 @@ const why = () => `<section class="wy" aria-labelledby="h-why" data-why><div cla
 /* how we work: four cards dealt from left to right while the section holds; at the end the four are on the table */
 const how = () => `<section class="hw" aria-labelledby="h-how"><div class="run" data-run="how"><div class="pin"><div class="container">
     <div class="hw-hd"><h2 id="h-how">How we work</h2>${more('#book', 'Discuss your project')}</div>
-    <ol class="hw-list">${STEPS.map(([t, x], i) => `<li style="--i:${i}"><div class="hw-art">${stepArt(i)}</div><span class="hw-n" aria-hidden="true">${i + 1}</span><h3>${t.replace('&', '&amp;')}</h3><p>${x}</p></li>`).join('')}</ol>
+    <ol class="hw-list">${STEPS.map(([a, b, x, art], i) => `<li style="--i:${i}"><div class="hw-art">${stepArt(art)}</div><span class="hw-n" aria-hidden="true">${i + 1}</span><h3>${a} <br>${b.replace('&', '&amp;')}</h3><p>${x}</p></li>`).join('')}</ol>
   </div></div></div></section>`;
 
 const faq = () => `<section class="fq" aria-labelledby="h-faq">
