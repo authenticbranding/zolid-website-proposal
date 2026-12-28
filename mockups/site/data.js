@@ -281,15 +281,14 @@ const SHOWCASE = [
    The page says which one it is in <html data-home>. */
 const HOME = document.documentElement.dataset.home === 'b' ? 'b' : 'a';
 
-/* The layers of the object under the hero: title, one sentence, the plate that stands for it (draw.js). From the top of the object to its base.
-   a: what Zolid does, one ability per layer. b: how Zolid works, one stage per layer, numbered from 00. */
-const ACTS = HOME === 'a' ? [
-  ['Concepts', 'We turn your idea into sketches and 3D models, so you can see it before we build it.', 'form'],
-  ['Software', 'We program the screens and controls people use to operate your product.', 'code'],
-  ['Electronics', 'We build the circuits that power your product and connect its sensors, screens and lights.', 'elec'],
-  ['Mechanics', 'We engineer your product’s frame, its casing and all its moving parts.', 'mech'],
-  ['Manufacturing', 'We machine and 3D print the parts, then assemble and test the finished product.', 'make']
-] : [
+/* What we do, version a. Each sentence is told in beats: the words and how long they last. The 3D scene (what3d.js) reads the same beats, so picture and words go together. */
+const WORK = [
+  { n: 'Custom products', img: 'what-1', s: [['We take your idea,', 0.8], [' or a product you already have,', 1.1], [' and develop everything it needs:', 0.9], [' mechanics,', 1.2], [' electronics,', 1.1], [' software', 1.2], [' and manufacturing.', 1.7]] },
+  { n: 'Custom equipment', img: 'what-2', s: [['When nothing on the market does the job,', 1], [' we engineer and manufacture', 1.2], [' equipment that does,', 1.1], [' with the electronics', 1], [' and software', 0.8], [' to control it.', 3]] },
+  { n: 'Interactive spaces', img: 'what-3', s: [['We build showrooms,', 1.1], [' displays', 0.9], [' and simulators,', 0.9], [' and develop the software and electronics', 1.1], [' that let people control', 1.7], [' the screens,', 0.8], [' lights', 0.8], [' and moving parts.', 1.4]] }
+];
+/* How we work, version b: the client's five stages, one per layer of the object: title, one sentence, the plate that stands for it (draw.js) */
+const ACTS = [
   ['Discovery & Understanding', 'We listen to your ideas, understand your challenges and get to know what matters to you.', 'idea'],
   ['Technical Assessment', 'We explore what’s possible, assess your requirements and visit your location when needed.', 'meas'],
   ['Prototyping & Testing', 'We build and test prototypes with you, making adjustments along the way.', 'proto'],

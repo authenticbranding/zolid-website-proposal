@@ -95,18 +95,31 @@ const hero = () => `<section class="ho" data-enter aria-labelledby="h-hero">
 /* version a: the experience in four figures, on their own right under the first screen */
 const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div class="container"><dl class="reels wm-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl></div></section>`;
 
-/* The section that explains Zolid. The object opens, each layer plays alone in the centre with its note, and the object closes again.
-   a: What we do, with the sentence that says it in view all the time. b: How we work, the client's five stages. */
-const what = () => `<section class="wd" id="what" aria-labelledby="h-what"><div class="run" data-run="what"><div class="pin"><div class="container wd-in">
-    <div class="wd-hd"><h2 id="h-what">${HOME === 'a' ? 'What we do' : 'How we work'}</h2>${HOME === 'a' ? '<p class="wd-lead">We develop, engineer and build custom products, machines and interactive spaces.</p>' : ''}</div>
+/* The section that explains Zolid.
+   a: What we do, told in 3D while the page scrolls (what3d.js). Without 3D, with reduced motion or on a very low screen: the three side by side, each with its picture.
+   b: How we work, the client's five stages; each layer plays alone in the centre with its note, and the object closes again. */
+const REV = (document.currentScript.src.split('v=')[1] || '0'), LIVE = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 30.01rem)');
+const can3d = () => LIVE.matches && !!document.getElementById('relief') && !document.documentElement.classList.contains('no3d');
+const what = () => HOME === 'a' ? `<section class="wd w3${can3d() ? ' live' : ''}" id="what" aria-labelledby="h-what"><div class="run" data-run="work"><div class="pin"><div class="w3-cv" aria-hidden="true"></div><div class="container w3-in">
+    <div class="wd-hd"><h2 id="h-what">What we do</h2><p class="wd-lead"><span class="sr">We listen to what you need, then develop, engineer and build custom products, equipment and interactive spaces.</span><span aria-hidden="true"><b data-ty>We listen to what you need,</b><span data-ty> then develop, engineer and build custom products, equipment and interactive spaces.</span></span></p></div>
+    <div class="w3-stage" aria-hidden="true"></div>
+    <div class="w3-nars" aria-hidden="true">${WORK.map(w => `<div class="w3-nar"><b>${w.n}</b><p>${w.s.map(x => `<span>${x[0]}</span>`).join('')}</p></div>`).join('')}</div>
+    <ul class="w3-list">${WORK.map(w => `<li><div class="w3-slot"><img src="${IMG}${w.img}.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div><h3>${w.n}</h3><p>${w.s.map(x => x[0]).join('')}</p></li>`).join('')}</ul>
+  </div></div></div></section>` : `<section class="wd" id="what" aria-labelledby="h-what"><div class="run" data-run="what"><div class="pin"><div class="container wd-in">
+    <div class="wd-hd"><h2 id="h-what">How we work</h2></div>
     <div class="wd-mid">${stackArt(ACTS)}
-      <ul class="wd-notes">${ACTS.map(([t, x], i) => `<li data-act="${i}"><h3><span>${HOME === 'b' ? `<i>0${i}</i>` : ''}${t.replace('&', '&amp;')}</span></h3><p>${x}</p></li>`).join('')}</ul></div>
+      <ul class="wd-notes">${ACTS.map(([t, x], i) => `<li data-act="${i}"><h3><span><i>0${i}</i>${t.replace('&', '&amp;')}</span></h3><p>${x}</p></li>`).join('')}</ul></div>
     <div class="wd-slot">
-      ${HOME === 'b' ? '<div class="wd-say"><p>Tell us what you have in mind. It could be a new product, an idea you’ve been sitting on for years or a piece of equipment that could work better.</p><p>Here’s how we get started.</p></div>' : ''}
+      <div class="wd-say"><p>Tell us what you have in mind. It could be a new product, an idea you’ve been sitting on for years or a piece of equipment that could work better.</p><p>Here’s how we get started.</p></div>
       <div class="wd-bars">${ACTS.map(([t], i) => `<button type="button" data-act-go="${i}" aria-label="Show ${t.replace('&', 'and')}"><i></i></button>`).join('')}</div>
-      ${HOME === 'a' ? '<p class="wd-say wd-end">One team, from the first sketch to the finished piece.</p>' : ''}
     </div>
   </div></div></div></section>`;
+/* the 3D is fetched when the section is two screens away; if it cannot run, the section goes back to its pictures */
+function work3d() {
+  const s = $('.w3.live'); if (!s) return; const drop = () => { if (!s.isConnected) return; s.classList.remove('live'); pins(); drive(); };
+  new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); new Promise(r => { setTimeout(r, 2600); new IntersectionObserver(es => es.some(e => e.isIntersecting) && r(), { rootMargin: '30% 0px' }).observe(s); }).then(() => import('./what3d.js?v=' + REV)).then(m => s.isConnected && m.mount(s, drop)).catch(e => { console.warn(e); drop(); }); }, { rootMargin: '200% 0px' }).observe(s);
+}
+LIVE.addEventListener('change', () => { const s = $('.w3'); if (!s) return; if (!can3d()) s.classList.remove('live'); else if (!s.classList.contains('live')) { s.classList.add('live'); if (!s.w3) work3d(); } pins(); drive(); });
 
 /* where the projects have been: the countries, and nothing else, on a map the width of the page */
 const WEST = PLACES.map((p, i) => [p[1], i]).sort((a, b) => a[0] - b[0]).map(p => p[1]); // the order in which they are counted: from west to east
@@ -381,7 +394,7 @@ function render() {
   $$('[data-nav]').forEach(a => a.dataset.nav === key ? a.setAttribute('aria-current', p ? 'true' : 'page') : a.removeAttribute('aria-current'));
   menu(false);
   if (key === 'book') { bstep = 0; booking = {}; bookDraw(); }
-  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rolls(); rails(); pins(); drive();
+  setupReveal(); clearTimeout(counting); counting = 0; playCabin(); rolls(); rails(); pins(); drive(); work3d();
   const xp = $('[data-xp]'); if (xp) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); countSpeed(xp); } }, { threshold: 0.4 }).observe($('.xp-pic', xp));
   if (!(r.at && land(r.at))) { scrollTo({ top: 0, behavior: 'instant' }); if (!first) view.focus({ preventScroll: true }); }
 }
@@ -443,6 +456,7 @@ document.addEventListener('click', e => {
 const probe = document.createElement('i'); probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden'; document.body.append(probe);
 let runs = [];
 function pins() {
+  document.body.classList.remove('holding');
   runs = $$('.run').map(el => { const pin = $('.pin', el), top = Math.min(0, probe.offsetHeight - pin.offsetHeight); pin.style.top = top + 'px'; return { el, pin, top, kind: el.dataset.run, k: -1 }; });
 }
 const held = r => { const b = r.el.getBoundingClientRect(), way = b.height - r.pin.offsetHeight; return way < 40 ? 1 : clamp01((r.top - b.top) / way); };
@@ -473,13 +487,14 @@ function drive() {
       const k = Math.min(WHY.length - 1, Math.floor(p * WHY.length)); r.el.style.setProperty('--p', holds ? (p * WHY.length - k).toFixed(3) : 1);
       if (r.k === k && r.h === holds) return; r.k = k; r.h = holds;
       $$('[data-i]', r.el).forEach((li, i) => { li.classList.toggle('on', !holds || i === k); li.classList.toggle('past', holds && i < k); $('button', li).setAttribute('aria-expanded', !holds || i === k); });
-    } else if (r.kind === 'how') deal(r, p, holds);
+    } else if (r.kind === 'work') { r.el.goal = p; const b = r.el.getBoundingClientRect(); document.body.classList.toggle('holding', holds && b.top < innerHeight / 2 && b.bottom > innerHeight * 0.6); }
+    else if (r.kind === 'how') deal(r, p, holds);
     else plates(r, p, holds);
   });
   const w = $('[data-world]'); if (w) { const b = w.getBoundingClientRect(), map = w.firstElementChild, extra = map.offsetWidth - w.clientWidth; map.style.setProperty('--x', extra > 4 ? (-extra * clamp01((innerHeight * 0.74 - b.top) / (innerHeight * 0.44))).toFixed(1) + 'px' : '0px'); }
 }
 /* the plates: closed, then one at a time, then closed again. OPENS and SHUTS are the lengths before the first plate and after the last, in plates. */
-const OPENS = HOME === 'a' ? 0.7 : 1.1, SHUTS = 0.9, soft = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const OPENS = 1.1, SHUTS = 0.9, soft = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
 function plates(r, p, holds) {
   const n = ACTS.length, t = holds ? p * (OPENS + n + SHUTS) : 0, x = Math.max(0, Math.min(n - 0.0001, t - OPENS)), k = Math.floor(x), f = x - k;
   const open = holds ? soft((t - OPENS + 0.48) / 0.5) * (1 - soft((t - OPENS - n) / 0.45)) : 0, cam = k < n - 1 ? k + soft((f - 0.82) / 0.18) : k;

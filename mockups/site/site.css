@@ -136,7 +136,7 @@ html[data-theme="b"]:not([data-route="book"]) body:not(.scrolled):not(.menu-on) 
 .stack .f { fill: var(--color-face); } .stack .fr { fill: var(--color-face-r); } .stack .ft { fill: var(--color-face-t); }
 
 /* ---------- what we do, or how we work: one layer at a time, in the centre ---------- */
-.wd .run { height: 480svh; } [data-home="a"] .wd .run { height: 420svh; }
+.wd .run { height: 480svh; }
 .wd-hd { display: grid; justify-items: center; gap: var(--space-sm); }
 .wd-lead { font-size: clamp(1.125rem, min(1.55vw, 2.7svh), 1.5rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.012em; text-wrap: balance; color: var(--color-ink-2); }
 .wd .pin { overflow: clip; }
@@ -168,7 +168,7 @@ html[data-theme="b"]:not([data-route="book"]) body:not(.scrolled):not(.menu-on) 
 .wd-notes .on :is(h3, p) { opacity: 1; transform: none; transition-duration: 420ms, 620ms; } .wd-notes .on h3::after, .wd-notes .on p::before { transform: none; }
 .wd-slot { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: start; width: 100%; }
 .wd-slot > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 360ms var(--ease-out), visibility 360ms; }
-[data-now="say"] .wd-say:not(.wd-end), [data-now="sec"] .wd-end, :is([data-now="act"], [data-now="turn"]) .wd-bars { opacity: 1; visibility: visible; }
+[data-now="say"] .wd-say, :is([data-now="act"], [data-now="turn"]) .wd-bars { opacity: 1; visibility: visible; }
 .wd-say { font-size: clamp(1.1875rem, min(1.7vw, 3svh), 1.625rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.015em; max-width: 34em; text-wrap: balance; }
 .wd-say p { text-wrap: balance; } .wd-say p + p { margin-top: var(--space-xs); color: var(--color-num); }
 /* stages: the number over the title */
@@ -180,6 +180,30 @@ html[data-theme="b"]:not([data-route="book"]) body:not(.scrolled):not(.menu-on) 
 [data-now="all"] .wd-slot { gap: var(--space-xl); } [data-now="all"] .wd-slot > * { grid-area: auto; opacity: 1; visibility: visible; } [data-now="all"] .wd-bars { display: none; }
 [data-now="all"] .wd-notes { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-lg); width: 100%; margin-top: var(--space-lg); } [data-now="all"] .wd-notes li { position: static; transform: none; display: block; } [data-now="all"] .wd-notes :is(h3, p) { display: block; } [data-now="all"] .wd-notes h3 { font-size: var(--text-xl); }
 
+/* What we do, version a. Without 3D: the three side by side, each with its picture */
+.w3 .run { height: auto; } .w3 .pin { position: relative; min-height: 0; padding-block: var(--section-gap); }
+.w3 .wd-lead { max-width: 46rem; } .w3 .wd-lead b { font-weight: inherit; color: var(--color-ink); }
+.w3-in { position: relative; text-align: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.w3-cv, .w3-nars, .w3-stage { display: none; }
+.w3-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(var(--space-lg), 4vw, var(--space-2xl)); row-gap: var(--space-2xl); }
+.w3-list li { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; justify-items: center; }
+.w3-slot { width: 100%; } .w3-slot img { width: 100%; height: auto; display: block; background: none; }
+.w3-list h3 { font-size: clamp(1.375rem, 1.75vw, 1.875rem); letter-spacing: -0.02em; margin-top: var(--space-md); }
+.w3-list p { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: clamp(0.9375rem, 1.1vw, 1.125rem); line-height: 1.5; max-width: 26em; text-wrap: pretty; }
+/* the button back to the top would lie on the words */
+body.holding .totop { opacity: 0; visibility: hidden; }
+/* with 3D: the section holds, the scene is behind the words, and each sentence is written while it happens */
+.w3.live .run { height: 620svh; } .w3.live .pin { position: sticky; height: 100svh; padding-block: calc(var(--nav-h) + var(--space-md)) clamp(var(--space-md), 4svh, var(--space-2xl)); overflow: clip; align-items: stretch; }
+.w3.live .w3-cv { display: block; position: absolute; inset: 0; } .w3-cv canvas { width: 100%; height: 100%; display: block; }
+.w3.live .w3-in { grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; }
+.w3.live .w3-stage { display: block; grid-area: 2 / 1; margin-block: var(--space-xs); }
+.w3.live .w3-nars { display: grid; grid-area: 3 / 1; }
+.w3-nar { grid-area: 1 / 1; visibility: hidden; display: grid; align-content: start; justify-items: center; gap: var(--space-xs); }
+.w3-nar b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.625rem, min(2.35vw, 4.4svh), 2.5rem); line-height: 1.15; letter-spacing: -0.025em; }
+.w3-nar p { font-size: clamp(1.0625rem, min(1.5vw, 2.8svh), 1.5rem); line-height: 1.45; font-weight: 500; letter-spacing: -0.012em; max-width: 40em; text-wrap: balance; }
+.w3-nar p > span { color: var(--color-muted); transition: color 320ms var(--ease-out); } .w3-nar p > .now { color: var(--color-ink); }
+.w3 .rest { opacity: 0; } .w3 .cur { background: var(--color-accent); color: transparent; border-radius: 1px; }
+.w3.live .w3-list { grid-area: 2 / 1 / 4 / 2; opacity: 0; row-gap: 0; grid-template-rows: minmax(0, 1fr) auto auto; } .w3.live .w3-slot img { display: none; }
 /* ---------- where we work: the map across the page ---------- */
 .wm { overflow: clip; }
 .wm { position: relative; }
@@ -659,7 +683,7 @@ html[data-theme="b"] { --color-error-text: oklch(76% 0.13 25); }
   .ho h1 { font-size: clamp(1.625rem, 8.3vw, 2.5rem); max-width: 17ch; }
   /* the cabin comes first, so its film is seen as the page opens */
   .ho { padding-top: calc(var(--nav-h) + var(--space-xs)); } .ho-in { row-gap: var(--space-sm); } .ho .cabin { order: -1; } .ho .stagebox { width: min(118%, 47svh); margin: 0 -9%; }
-  .wd .run { height: 440svh; } [data-home="a"] .wd .run { height: 390svh; }
+  .wd .run { height: 440svh; }
   .st-a .wm-fig { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } .st-a .wm-fig > div { grid-column: auto !important; } .st-a dt { font-size: var(--text-md, 1rem); }
   .wm-fig { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: var(--space-lg); } .wm-fig > div { grid-column: span 2; } .wm-fig > div:nth-child(-n + 2) { grid-column: span 3; } .wm-fig dt { font-size: var(--text-sm); }
   .stack { --sw: 1.6; }
@@ -721,5 +745,12 @@ html[data-theme="b"] { --color-error-text: oklch(76% 0.13 25); }
 #cshield { position: fixed; inset: 0; z-index: 600; cursor: crosshair; background: color-mix(in oklab, var(--brand-amber) 5%, transparent); box-shadow: inset 0 0 0 3px var(--brand-amber); }
 #cshield span { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: var(--brand-amber); color: var(--brand-charcoal); font-size: 13px; font-weight: 600; padding: var(--space-xs) var(--space-md); border-radius: 30px; pointer-events: none; white-space: nowrap; }
 /* phones: the layer gives way to the texts around it */
+@media (max-width: 48rem) {
+  .w3 .pin { padding-block: var(--section-gap-s); } .w3-list { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); } .w3-list li { grid-template-rows: auto; }
+  .w3.live .run { height: 640svh; } .w3.live .pin { padding-block: calc(var(--nav-h) + var(--space-sm)) var(--space-lg); }
+  .w3.live .w3-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .w3.live .wd-lead { font-size: clamp(1rem, min(4.4vw, 2.5svh), 1.25rem); }
+  .w3-nar { gap: var(--space-2xs); } .w3-nar b { font-size: clamp(1.5rem, min(7vw, 4svh), 2.25rem); } .w3-nar p { font-size: clamp(1rem, min(4.5vw, 2.7svh), 1.375rem); line-height: 1.4; }
+}
 @media (max-width: 40rem) { .wd-in { --sh: min(calc(100svh - var(--nav-h) - 23rem), 74vw); } }
-@media (max-width: 40rem) and (max-height: 38rem) { .wd-lead { font-size: 1rem; } .wd-say { font-size: 1.0625rem; } [data-home="b"] .wd-notes p { font-size: 0.9375rem; } }
+@media (max-width: 40rem) and (max-height: 38rem) { .wd-say { font-size: 1.0625rem; } [data-home="b"] .wd-notes p { font-size: 0.9375rem; } }
