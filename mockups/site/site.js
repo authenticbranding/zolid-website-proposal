@@ -8,7 +8,7 @@ const P = k => PROJECTS.find(p => p.k === k);
 const SELECTED = PROJECTS.filter(p => p.sel);
 const ALL = CATEGORIES.map(([t, ks]) => [t, ks.map(P)]);
 const ORDER = ALL.flatMap(c => c[1]);
-const src = n => IMG + n + '.jpg?v=13';
+const src = n => IMG + n + '.jpg?v=14';
 const UP = '<i class="ar" aria-hidden="true">↗</i>', DOWN = '<i class="ar" aria-hidden="true">↓</i>';
 const pic = (n, alt, eager = false) => `<img src="${src(n)}" alt="${alt}" ${eager === 'ahead' ? 'fetchpriority="low"' : eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`; // 'ahead': pictures behind a wipe, which a lazy image would only start to load once uncovered
 const btn = (href, t, cls = '', icon = UP) => `<a class="btn ${cls}" href="${href}">${t} ${icon}</a>`;
@@ -83,26 +83,40 @@ const fact = ([n, t], i) => `<div style="--i:${i}"><dt>${t}</dt><dd><span class=
 /* they roll each time they come back into view, so the movement is not lost to whoever was reading above */
 const rolls = () => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= 0.6) e.target.classList.add('rolled'); else if (!e.isIntersecting) e.target.classList.remove('rolled'); }), { threshold: [0, 0.6] }); $$('.reels').forEach(x => o.observe(x)); };
 const heroText = () => `<div class="ho-tx">
-      <h1 id="h-hero">When standard solutions don’t work, we develop and build what does.</h1>
+      <h1 id="h-hero">We develop and build custom solutions that fit your needs.</h1>
       <p class="lead">${HOME === 'a' ? 'We turn your idea or technical challenge into a working product, built to your specifications and ready to use.' : 'We create products tailored to your needs and specifications to bring your ideas and dreams to life.'}</p>
       <div class="acts">${btn('#book', 'Book a 15-minute call')}${btn('#home?at=selected', 'Explore our projects', 'ghost', DOWN)}</div>
     </div>`;
-/* version a: a retractable screen mount in 3D (hero3d.js). It opens by itself, from drawing to metal, and the scroll brings the screen down. Without 3D: its picture. */
+/* version a: a retractable screen mount in 3D (hero3d.js). It opens by itself, from sketch to metal, and the scroll finishes it, builds it into a meeting room and brings the screen down. Without 3D: its picture. */
 const hero = () => HOME === 'a' ? `<section class="ho hx${can3d() ? ' live' : ''}" data-enter aria-labelledby="h-hero"><div class="run" data-run="hero"><div class="pin"><div class="container ho-in">
     ${heroText()}
-    <figure class="cabin"><a class="cabin-a" href="#projects/retractable-led-screen-mount" aria-label="Retractable LED Screen Mount: view the project"><span class="stagebox hx-box" role="img" aria-label="A steel mast whose folding arms bring a large LED screen down and turn it towards the visitor"><span class="hx-w hx-w1"><img src="${IMG}hero-draw.webp?v=1" alt="" width="1344" height="1200" fetchpriority="high"></span><span class="hx-w hx-w2"><img src="${IMG}hero-metal.webp?v=1" alt="" width="1344" height="1200" fetchpriority="high"></span><i class="hx-line"></i><img class="hx-done" src="${IMG}hero-done.webp?v=1" alt="" width="1344" height="1200" loading="lazy"></span></a></figure>
+    <figure class="cabin"><a class="cabin-a" href="#projects/retractable-led-screen-mount" aria-label="Retractable LED Screen Mount: view the project"><span class="stagebox hx-box" role="img" aria-label="A retractable LED screen mount, from its sketch to a meeting room: the mechanism is closed inside a wooden wall and the screen comes out of it, down to the people"><img class="hx-done" src="${IMG}hero-done.webp?v=3" alt="" width="1344" height="1200" loading="lazy"></span></a></figure>
   </div></div></div></section>` : `<section class="ho" data-enter aria-labelledby="h-hero">
   <div class="container ho-in">
     ${heroText()}
     ${cabin(SIM)}
   </div>
 </section>`;
-/* the pictures start as soon as they have arrived; the 3D is prepared meanwhile and takes over when they have finished. The other 3D sections wait for it. */
+/* The sketch of the first screen: its strokes are traced one after the other on a small canvas, like a hand would do, while the 3D is prepared; then the 3D takes its place from the ground up. The other 3D sections wait for it. */
 let opened = Promise.resolve();
+const TRACE = 2100;
+function trace(box, D) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.className = 'hx-sk'; box.append(c); let done, t0 = 0, cut = 0, k = 0, off = false; const end = new Promise(r => done = r);
+  const L = D.s.map(a => { const p = [[a[0], a[1]]]; let n = 0; for (let i = 2; i < a.length; i += 2) { const [u, v] = p[p.length - 1]; p.push([u + a[i], v + a[i + 1]]); n += Math.hypot(a[i], a[i + 1]); } return { p, n }; }), N = L.length, all = L.reduce((s, l) => s + Math.sqrt(l.n), 0); let c0 = 0; L.forEach(l => { l.a = c0 / all * 0.78; c0 += Math.sqrt(l.n); l.b = Math.min(1, l.a + 0.05 + l.n / 5200); });
+  const line = (p, n, f, j) => { let left = n * f; x.beginPath(); x.moveTo(p[0][0] + j, p[0][1] - j); for (let i = 1; i < p.length && left > 0; i++) { const [a, b] = p[i - 1], [u, v] = p[i], d = Math.hypot(u - a, v - b), q = Math.min(1, left / (d || 1)); x.lineTo(a + (u - a) * q + j, b + (v - b) * q - j * 0.6); left -= d; } x.stroke(); };
+  const draw = () => {
+    const w = box.clientWidth, h = box.clientHeight, r = Math.min(devicePixelRatio || 1, 2); if (!w) return; if (c.width !== Math.round(w * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } const s = c.width / D.w; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(s, 0, 0, s, 0, 0); x.lineCap = x.lineJoin = 'round'; x.save(); x.beginPath(); x.rect(0, 0, D.w, D.h * (1 - cut)); x.clip(); const px = r / s;
+    x.strokeStyle = 'rgba(245,242,234,.26)'; x.lineWidth = 0.8 * px; D.g.forEach(([a, b, u, v, dash], i) => { const f = Math.min(1, Math.max(0, (k - i * 0.03) / 0.3)); if (!f) return; x.setLineDash(dash ? [26, 8, 4, 8] : []); x.beginPath(); x.moveTo(a, b); x.lineTo(a + (u - a) * f, b + (v - b) * f); x.stroke(); }); x.setLineDash([]);
+    L.forEach((l, i) => { const f = Math.min(1, (k - l.a) / (l.b - l.a)); if (f <= 0) return; x.strokeStyle = '#efebe2'; x.lineWidth = (l.n > 260 ? 1.55 : 1.15) * px; line(l.p, l.n, f, 0); if (l.n > 150) { x.strokeStyle = 'rgba(239,235,226,.3)'; x.lineWidth = 0.8 * px; line(l.p, l.n, f, 2.6 - i % 3 * 2.2); } }); x.restore();
+    if (cut > 0 && cut < 1) { const y = D.h * (1 - cut), g = x.createLinearGradient(0, 0, D.w, 0); g.addColorStop(0.12, 'rgba(245,175,43,0)'); g.addColorStop(0.35, '#f5af2b'); g.addColorStop(0.65, '#f5af2b'); g.addColorStop(0.9, 'rgba(245,175,43,0)'); x.strokeStyle = g; x.lineWidth = 2 * px; x.beginPath(); x.moveTo(0, y); x.lineTo(D.w, y); x.stroke(); }
+  };
+  const step = t => { if (off || !c.isConnected) return done(); t0 = t0 || t; k = scrollY > innerHeight ? 1 : Math.min(1, (t - t0) / TRACE); draw(); if (k < 1) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); new ResizeObserver(() => k >= 1 && !off && draw()).observe(box);
+  return { end, cut(e, last) { cut = e; if (last) { off = true; c.remove(); } else draw(); } };
+}
 function hero3d() {
-  const s = $('.hx.live'); if (!s) { opened = Promise.resolve(); return; } const drop = () => { if (!s.isConnected) return; s.classList.remove('live'); pins(); drive(); };
-  const box = $('.hx-box', s), shown = Promise.all($$('.hx-w img', box).map(x => x.decode().catch(() => { }))).then(() => new Promise(r => { box.classList.add('hx-go'); setTimeout(r, scrollY > innerHeight ? 0 : 2750); }));
-  opened = import('./hero3d.js?v=' + REV).then(m => s.isConnected && m.mount(s, drop, shown)).catch(e => { console.warn(e); drop(); });
+  const s = $('.hx.live'); if (!s) { opened = Promise.resolve(); return; } const box = $('.hx-box', s), drop = () => { if (!s.isConnected) return; $$('.hx-sk', box).forEach(c => c.remove()); s.classList.remove('live'); pins(); drive(); };
+  const sk = fetch(IMG + 'hero-lines.json?v=' + REV).then(r => r.json()).then(d => trace(box, d)).catch(() => ({ end: 0, cut() { } }));
+  opened = import('./hero3d.js?v=' + REV).then(async m => { const t = await sk; return s.isConnected && m.mount(s, drop, t.end, t.cut); }).catch(e => { console.warn(e); drop(); });
 }
 /* version a: the experience in four figures, on their own right under the first screen */
 const stats = () => `<section class="st-a" aria-label="Zolid in figures"><div class="container"><dl class="reels wm-fig">${FIGURES.filter(f => f[1] !== 'countries').map(fact).join('')}</dl></div></section>`;
@@ -118,7 +132,7 @@ const what = () => HOME === 'a' ? `<section class="wd w3${can3d() ? ' live' : ''
     <div class="wd-hd"><h2 id="h-what">${rise('What we do')}</h2><p class="wd-lead">${rise(LEAD, ['listen', 'understand'])}</p></div>
     <div class="w3-stage" aria-hidden="true"></div>
     <div class="w3-nars" aria-hidden="true">${WORK.map(w => `<div class="w3-nar"><b>${w.n}</b><p>${w.s.map(x => `<span>${x[0]}</span>`).join('')}</p></div>`).join('')}</div>
-    <ul class="w3-list">${WORK.map(w => `<li><div class="w3-slot"><img src="${IMG}${w.img}.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></div><h3>${w.n}</h3><p>${w.s.map(x => x[0]).join('')}</p></li>`).join('')}</ul>
+    <ul class="w3-list">${WORK.map(w => `<li><div class="w3-slot"><img src="${IMG}${w.img}.webp?v=2" alt="" width="960" height="720" loading="lazy" decoding="async"></div><h3>${w.n}</h3><p>${w.s.map(x => x[0]).join('')}</p></li>`).join('')}</ul>
   </div></div></div></section>` : `<section class="wd" id="what" aria-labelledby="h-what"><div class="run" data-run="what"><div class="pin"><div class="container wd-in">
     <div class="wd-hd"><h2 id="h-what">How we work</h2></div>
     <div class="wd-mid">${stackArt(ACTS)}
@@ -193,7 +207,7 @@ const all = () => `<section class="ot" id="all" aria-label="All projects by cate
 /* Why Zolid: five commitments in large type. The section holds while they open one after the other. */
 const why = () => `<section class="wy" aria-labelledby="h-why" data-why><div class="run" data-run="why"><div class="pin"><div class="container">
     <div class="wy-hd"><h2 id="h-why">Why Zolid?</h2>${more('#about', 'Meet the team')}</div>
-    <ol class="wy-list">${WHY.map(([t, x], i) => `<li data-i="${i}"><h3><button type="button" data-why-go="${i}"><span class="wy-n">${i + 1}</span><span class="wy-t">${t}</span></button></h3><div class="wy-p"><div><p>${x}</p><span class="wy-big" aria-hidden="true">${i + 1}</span></div></div></li>`).join('')}</ol>
+    <ol class="wy-list">${WHY.map(([t, x, ...l], i) => `<li data-i="${i}"><h3><button type="button" data-why-go="${i}"><span class="wy-n">${i + 1}</span><span class="wy-t">${t}</span></button></h3><div class="wy-p"><div><p>${x}${l.length ? `<span class="wy-l">${l.map(k => more(k[1], k[0])).join('')}</span>` : ''}</p><span class="wy-big" aria-hidden="true">${i + 1}</span></div></div></li>`).join('')}</ol>
   </div></div></div></section>`;
 
 /* how we work: four cards dealt from left to right while the section holds; at the end the four are on the table */
@@ -266,34 +280,37 @@ document.addEventListener('keydown', e => {
   const all = $$('[data-xt]', b.parentElement); e.preventDefault(); pickTab(all[(all.indexOf(b) + d + all.length) % all.length], true);
 });
 document.addEventListener('input', e => { if (e.target.matches('[data-tint]')) e.target.closest('[data-xp]').style.setProperty('--tint', e.target.value / 100); });
-function block(b, p, i) {
-  const paras = a => a.map(x => `<p>${x}</p>`).join('');
-  if (b.p) return `<section class="pt-tx"><div class="container"><div class="col">${b.h ? `<h2>${b.h}</h2>${paras(b.p)}` : `<p class="big">${b.p[0]}</p>${paras(b.p.slice(1))}`}</div></div></section>`;
+const paras = a => a.map(x => `<p>${x}</p>`).join('');
+const part = (id, h, x) => `<section class="pt-tx" aria-labelledby="${id}"><div class="container pt-two"><h2 id="${id}">${h}</h2><div class="col">${x}</div></div></section>`;
+/* one block of what we built: text and lists go in the reading column, figures and the cabin take the page's width */
+function block(b) {
+  if (b.p) return `${b.h ? `<h3>${b.h}</h3>` : ''}${paras(b.p)}`;
+  if (b.list) return `<h3>${b.h}</h3><dl class="parts">${b.list.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl>`;
   if (b.explore) return explore(b);
-  if (b.list) return `<section class="pt-tx"><div class="container"><div class="col"><h2>${b.h}</h2><dl class="parts">${b.list.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></div></div></section>`;
-  if (b.results) return `<section class="pt-res" aria-label="Results"><div class="container"><dl>${b.results.map(r => r.length === 3
+  return `<section class="pt-res" aria-label="Results"><div class="container"><dl>${b.results.map(r => r.length === 3
     ? `<div><dt>${r[2]}</dt><dd class="ba"><span><small>Before</small>${r[0]}</span><i class="ar" aria-hidden="true">→</i><span class="af"><small>After</small>${r[1]}</span></dd></div>`
     : `<div><dt>${r[1]}</dt><dd>${r[0]}</dd></div>`).join('')}</dl>${b.by ? `<p class="by">${b.by}</p>` : ''}</div></section>`;
-  return `<section class="pt-pics"><div class="container"><div class="jr${b.row.length === 1 && b.row[0][1] > 3 ? ' pano' : b.row.length === 1 ? ' one' : ''}">${b.row.map(r => fig(r, p.n)).join('')}</div></div></section>`;
 }
+const row = (w, p) => `<div class="jr${w.length === 1 && w[0][1] > 3 ? ' pano' : w.length === 1 ? ' one' : ''}">${w.map(r => fig(r, p.n)).join('')}</div>`;
+/* the client's article format: name and short description, the challenge, what we built, project gallery, featured in, book a call */
 function projectView(p) {
   const nx = ORDER[(ORDER.indexOf(p) + 1) % ORDER.length], [hf, har] = p.hero || ['', 1];
   const media = p.viewer ? cabin('')
     : `<div class="ph scanin" style="--ar:${har}">${pic(hf, p.alt, true)}<span class="scanin-l"></span>${p.ref ? refTag : ''}</div>`;
-  const links = !p.links ? '' : `<section class="pt-links" aria-labelledby="h-links"><div class="container"><div class="col"><h2 id="h-links">${typeof p.links === 'string' ? p.links : 'In the press'}</h2>
-      ${typeof p.links === 'string' ? '<p class="slot line"><span class="slot-in">Link to follow</span></p>'
-      : `<ul>${p.links.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span>${s}</span><b>${t}</b>${UP}</a></li>`).join('')}</ul>`}</div></div></section>`;
+  const links = !p.links ? '' : part('h-links', 'Featured in', `<ul class="pt-links">${p.links.map(([s, t, u]) => `<li><a href="${u}" target="_blank" rel="noopener"><span>${s}</span><b>${t}</b>${UP}</a></li>`).join('')}</ul>`);
+  const made = p.made || [], text = made.filter(b => b.p || b.list), wide = made.filter(b => b.results || b.explore);
   return `<article class="pj">
     <header class="pj-hd ${p.viewer ? 'view' : har <= 1 ? 'tall' : ''}" data-enter><div class="container">
       <div class="pj-tx">${backLink(p)}
         <h1>${p.n}</h1>
-        ${p.with ? `<p class="lead">${p.with}</p>` : `<p class="lead">${p.card}</p>`}
+        <p class="lead">${p.sm || p.card}</p>
         ${p.facts ? `<dl class="facts">${p.facts.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}</div>
       <div class="pj-pic">${media}</div></div></header>
-    ${p.body.map((b, i) => block(b, p, i)).join('')}${links}
-    <section class="pj-end" aria-label="What next"><div class="container">
-      <a class="nx" href="#projects/${nx.k}"><span>Next project</span><b>${nx.n}</b></a>
-      <div>${btn('#book', 'Discuss a similar project')}${backLink(p)}</div></div></section>
+    ${p.ch ? part('h-ch', 'The challenge', paras(p.ch)) : ''}${p.made ? part('h-made', 'What we built', text.map(block).join('')) + wide.map(block).join('') : ''}
+    ${p.gal ? `<section class="pt-pics" aria-labelledby="h-gal"><div class="container"><h2 id="h-gal">Project gallery</h2>${p.gal.map(w => row(w, p)).join('')}</div></section>` : ''}${links}
+    <section class="pj-end" aria-labelledby="h-end"><div class="container">
+      <div class="pj-call"><h2 id="h-end">Working on something similar?</h2>${btn('#book', 'Book a call')}</div>
+      <div class="pj-go">${backLink(p)}<a class="nx" href="#projects/${nx.k}"><span>Next project</span><b>${nx.n}</b></a></div></div></section>
   </article>`;
 }
 

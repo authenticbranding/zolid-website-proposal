@@ -65,7 +65,7 @@ const join = root => { const all = []; root.traverse(g => { if (g.isGroup) all.p
   by.forEach((ms, mat) => { if (ms.length < 2) return; const parts = ms.map(m => { m.updateMatrix(); const q = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); return q.applyMatrix4(m.matrix); }), G = new T.BufferGeometry(); [['position', 3], ['normal', 3], ['uv', 2]].forEach(([k, n]) => { const a = new Float32Array(parts.reduce((s, p) => s + p.attributes[k].array.length, 0)); let i = 0; parts.forEach(p => { a.set(p.attributes[k].array, i); i += p.attributes[k].array.length; }); G.setAttribute(k, new T.BufferAttribute(a, n)); }); ms.forEach(m => g.remove(m)); mesh(G, mat, 0, 0, 0, g); }); }); };
 
 /* words and light: a renderer, its camera's look and its lights are the same in the three scenes */
-const engine = () => { const cv = document.createElement('canvas'), R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.debug.checkShaderErrors = false; R.setClearColor(0, 0); return R; };
+const engine = () => { const cv = document.createElement('canvas'), R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.localClippingEnabled = true; R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.debug.checkShaderErrors = false; R.setClearColor(0, 0); return R; };
 /* a breath between two heavy steps, so that whatever moves on the page keeps moving */
 const breath = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 /* a scene is prepared before it is needed: its materials in the background, then a few objects per frame (their shapes and pictures go to the graphics card), on one point in the corner, so that whoever has the canvas is not disturbed */
@@ -89,4 +89,11 @@ export const bake = R => { const t = softboxes(R), w = t.width, h = t.height, o 
 /* The three scenes are never on the screen together: they share one renderer, so the materials are prepared once. `by` says who has it; whoever comes back takes the canvas and sets its size again. */
 let shared; const common = () => shared = shared || (async () => { const R = engine(); await breath(); return { R, env: await studio(R) }; })();
 
-export { PI, out, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, ui, road, wallpic, beamMat, spot, cable, ground, join, cl, ss, mix, back, rnd, INK, engine, common, breath, warmUp, isDisc, T };
+
+/* a person, as a simple figure that faces -z: the body, the legs and the arms can be moved */
+function figure(on, x, y, z, ry, mt, size = 1.12) {
+  const dress = std('#3b3d42', 0, 0.75), skin = std('#f1ede5', 0, 0.6), cap = (o, m, r, l, a, b, c, rx = 0) => { const q = mesh(new T.CapsuleGeometry(r, l, 6, 16), m, a, b, c, o); q.rotation.x = rx; return q; };
+  const p = grp(on, x, y, z); p.rotation.y = ry; p.scale.setScalar(size); p.x = x; p.z = z; const b = grp(p), to = cap(b, mt, 0.15, 0.34, 0, 1.06, 0); to.scale.z = 0.72; const sk = mesh(new T.CylinderGeometry(0.15, 0.18, 0.34, 24), mt, 0, 0.78, 0, b); sk.scale.z = 0.8; cap(b, skin, 0.045, 0.05, 0, 1.38, 0); mesh(new T.SphereGeometry(0.115, 24, 18), skin, 0, 1.53, -0.01, b);
+  const leg = [-0.085, 0.085].map(q => { const l = grp(p, q, 0.74); cap(l, dress, 0.066, 0.56, 0, -0.34, 0); cap(l, skin, 0.045, 0.1, 0, -0.695, -0.05, PI / 2); return l; }), arm = [-1, 1].map(q => { const a = grp(b, q * 0.19, 1.24, 0); cap(a, mt, 0.045, 0.2, 0, -0.13, 0); const f = grp(a, 0, -0.27); cap(f, skin, 0.037, 0.2, 0, -0.12, 0); a.f = f; return a; }); return Object.assign(p, { b, leg, arm });
+}
+export { figure, PI, out, std, M, glow, rr, up, slab, mesh, box, cyl, grp, wheel, canvas, screen, AM, ui, road, wallpic, beamMat, spot, cable, ground, join, cl, ss, mix, back, rnd, INK, engine, common, breath, warmUp, isDisc, T };
